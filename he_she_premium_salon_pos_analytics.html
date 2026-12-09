@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HE &amp; SHE PREMIUM SALON &amp; STUDIO | POS &amp; Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080A',
+              900: '#0B0D10',
+              800: '#13161C',
+              700: '#1B2029',
+              600: '#262D3A',
+            },
+            gold: {
+              300: '#F8E396',
+              400: '#F3D06B',
+              500: '#D4AF37',
+              600: '#B59024',
+              700: '#8E6F16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & Luxury Touches */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.65); }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F8E396 0%, #D4AF37 50%, #B59024 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 60%, #B59024 100%);
+      color: #0B0D10;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(212, 175, 55, 0.4);
+    }
+    .gold-btn:active { transform: translateY(0); }
+
+    /* Print Styles for Thermal / A4 Receipt */
+    @media print {
+      body * { visibility: hidden !important; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+      #receiptPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 340px !important;
+        margin: 0 auto !important;
+        padding: 12px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-obsidian-900 dark:text-[#F5F5F7] min-h-screen flex flex-col selection:bg-gold-500 selection:text-obsidian-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-obsidian-950/90 backdrop-blur-md border-b border-slate-200 dark:border-obsidian-700 px-4 py-2.5 shadow-sm">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity with Custom HE & SHE Inline SVG Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-obsidian-900 border border-gold-500/40 flex items-center justify-center shadow-inner shrink-0 p-1">
+          <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heSheGold" x1="0" y1="0" x2="120" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8E396"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9A7618"/>
+              </linearGradient>
+            </defs>
+            <!-- Left & Right Diagonal Shears / Scissors Blades -->
+            <path d="M12 24 L42 66 L36 70 L10 28 Z" fill="url(#heSheGold)" opacity="0.9"/>
+            <path d="M108 24 L78 66 L84 70 L110 28 Z" fill="url(#heSheGold)" opacity="0.9"/>
+            <!-- Woman Flowing Hair & Face Silhouette (Left) -->
+            <path d="M56 12 C42 16 36 30 41 42 L37 48 L41 51 L40 56 C41 60 45 61 50 60 C55 64 53 74 44 76 C35 78 30 70 33 63 C27 68 29 81 42 83 C56 85 62 72 58 58 C53 45 47 32 56 12 Z" stroke="url(#heSheGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Man Styled Pompadour Hair & Bearded Profile (Right) -->
+            <path d="M58 22 C66 12 84 13 86 24 C87 29 82 31 77 29 C70 26 61 27 59 35 C58 41 61 45 64 44 C64 38 69 36 72 40 C74 44 71 49 74 52 C78 55 83 52 84 49 C84 56 80 62 74 61 C69 60 66 54 63 50 C63 59 66 68 74 71 C81 73 85 66 84 59" stroke="url(#heSheGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M81 32 L85 41 L80 43" stroke="url(#heSheGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Shoulder Arch & Signature Handlebar Mustache -->
+            <path d="M22 92 C32 86 42 84 48 86" stroke="url(#heSheGold)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M98 92 C88 86 78 84 72 86" stroke="url(#heSheGold)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M60 88 C55 84 47 86 45 91 C43 95 48 98 53 96 C57 94 59 91 60 90 C61 91 63 94 67 96 C72 98 77 95 75 91 C73 86 65 84 60 88 Z" fill="url(#heSheGold)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wider gold-gradient-text leading-none">HE &amp; SHE</h1>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-500/30 font-semibold">POS Studio</span>
+          </div>
+          <p class="text-[11px] tracking-[0.2em] text-slate-500 dark:text-slate-400 uppercase font-medium mt-0.5">Premium Salon &amp; Studio • PIN 625601</p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 bg-slate-100 dark:bg-obsidian-800 p-1 rounded-xl border border-slate-200 dark:border-obsidian-700 overflow-x-auto max-w-full">
+        <button onclick="switchTab('pos')" id="tab-pos" class="nav-tab active-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <span>🧾</span> POS Billing
+        </button>
+        <button onclick="switchTab('catalog')" id="tab-catalog" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <span>✂️</span> Services &amp; Combos
+        </button>
+        <button onclick="switchTab('analytics')" id="tab-analytics" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <span>📊</span> Analytics &amp; Bills
+        </button>
+        <button onclick="switchTab('operations')" id="tab-operations" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition whitespace-nowrap">
+          <span>👑</span> Queue, CRM &amp; Expenses
+        </button>
+      </nav>
+
+      <!-- Right Quick Info & Theme Toggle -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden xl:flex flex-col text-right text-xs">
+          <span class="text-slate-500 dark:text-slate-400">Founder: <strong class="text-slate-800 dark:text-gold-400">Thamim</strong></span>
+          <span class="text-slate-400 dark:text-slate-500 text-[11px]">@he_she_salons • +91 86109 47770</span>
+        </div>
+        <button onclick="toggleTheme()" title="Toggle Light / Dark Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-700 hover:border-gold-500/50 transition text-sm">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION WORKSPACE -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5">
+
+    <!-- =========================================================
+         VIEW 1: POS BILLING COUNTER
+         ========================================================= -->
+    <section id="view-pos" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      
+      <!-- Left Column (7 cols): Service & Combo Selector -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <!-- Search & Quick Stats Bar -->
+        <div class="bg-white dark:bg-obsidian-800 rounded-2xl p-4 border border-slate-200 dark:border-obsidian-700 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <div class="relative w-full sm:flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <input type="text" id="posSearchInput" oninput="renderPosCatalog()" placeholder="Search haircut, beard, facial, bridal, or combo offer..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500 transition" />
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button onclick="openCustomItemModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-obsidian-700 hover:bg-gold-500/20 text-xs font-semibold border border-slate-200 dark:border-obsidian-600 transition whitespace-nowrap">
+              + Custom Charge
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="posCategoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Services & Combos Grid -->
+        <div id="posCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          <!-- Service & Combo cards rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Right Column (5 cols): Live Cart & Checkout Terminal -->
+      <div class="lg:col-span-5 bg-white dark:bg-obsidian-800 rounded-2xl border border-slate-200 dark:border-obsidian-700 shadow-xl flex flex-col sticky top-20 overflow-hidden">
+        <!-- Cart Header -->
+        <div class="px-5 py-3.5 bg-slate-50 dark:bg-obsidian-950/60 border-b border-slate-200 dark:border-obsidian-700 flex items-center justify-between">
+          <div>
+            <h2 class="font-serif font-bold text-base tracking-wide text-slate-900 dark:text-gold-400">CURRENT INVOICE</h2>
+            <p id="invoiceNumberPreview" class="text-[11px] text-slate-500 dark:text-slate-400">Invoice #HS-1001 • Walk-in Billing</p>
+          </div>
+          <button onclick="clearCart()" class="text-xs text-rose-500 hover:text-rose-400 font-semibold px-2.5 py-1 rounded-lg hover:bg-rose-500/10 transition">
+            Clear All
+          </button>
+        </div>
+
+        <!-- Customer & Stylist Details -->
+        <div class="p-4 border-b border-slate-200 dark:border-obsidian-700 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50/50 dark:bg-obsidian-900/40">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Client Name</label>
+            <input type="text" id="billCustomerName" placeholder="e.g., Arjun Kumar" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Phone (+91)</label>
+            <input type="tel" id="billCustomerPhone" oninput="lookupCustomerByPhone(this.value)" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+            <p id="crmMatchBadge" class="text-[11px] text-emerald-500 font-medium mt-1 hidden"></p>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Client Segment</label>
+            <select id="billCustomerSegment" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500">
+              <option value="He">He (Men)</option>
+              <option value="She">She (Women)</option>
+              <option value="Couple / Family">Couple / Family</option>
+              <option value="Kids">Kids</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Assigned Stylist</label>
+            <select id="billStylistSelect" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500">
+              <!-- Populated from staff list -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="p-4 max-h-[300px] overflow-y-auto divide-y divide-slate-100 dark:divide-obsidian-700/80">
+          <!-- Cart line items rendered via JS -->
+        </div>
+
+        <!-- Discounts, GST & Payment Controls -->
+        <div class="p-4 bg-slate-50 dark:bg-obsidian-950/70 border-t border-slate-200 dark:border-obsidian-700 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Extra Discount</label>
+              <div class="flex rounded-xl overflow-hidden border border-slate-200 dark:border-obsidian-600 bg-white dark:bg-obsidian-800">
+                <input type="number" id="billDiscountValue" min="0" value="0" oninput="renderCart()" class="w-full px-2.5 py-1.5 text-sm bg-transparent focus:outline-none" />
+                <select id="billDiscountType" onchange="renderCart()" class="px-2 py-1.5 text-xs font-semibold bg-slate-100 dark:bg-obsidian-700 border-l border-slate-200 dark:border-obsidian-600 focus:outline-none">
+                  <option value="flat">₹</option>
+                  <option value="percent">%</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">GST Tax</label>
+              <select id="billGstRate" onchange="renderCart()" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none">
+                <option value="0">0% (No GST)</option>
+                <option value="5">5% GST</option>
+                <option value="18">18% GST</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Payment Mode Pills -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Payment Mode</label>
+              <button type="button" onclick="openUpiQrModal()" class="text-[11px] font-semibold text-gold-600 dark:text-gold-400 hover:underline">Show UPI QR</button>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="paymentModeGroup">
+              <button type="button" onclick="setPaymentMode('Cash')" data-mode="Cash" class="pay-mode-btn active-pay py-2 rounded-xl text-xs font-semibold border transition">💵 Cash</button>
+              <button type="button" onclick="setPaymentMode('UPI')" data-mode="UPI" class="pay-mode-btn py-2 rounded-xl text-xs font-semibold border transition">📱 UPI</button>
+              <button type="button" onclick="setPaymentMode('Card')" data-mode="Card" class="pay-mode-btn py-2 rounded-xl text-xs font-semibold border transition">💳 Card</button>
+              <button type="button" onclick="setPaymentMode('Split')" data-mode="Split" class="pay-mode-btn py-2 rounded-xl text-xs font-semibold border transition">⚖️ Split</button>
+            </div>
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="pt-2 border-t border-slate-200 dark:border-obsidian-700 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-500 dark:text-slate-400">
+              <span>Regular Value</span>
+              <span id="summaryRegularTotal">₹0</span>
+            </div>
+            <div class="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+              <span>Combo &amp; Offer Savings</span>
+              <span id="summaryOfferSavings">- ₹0</span>
+            </div>
+            <div class="flex justify-between text-slate-500 dark:text-slate-400">
+              <span>Extra Discount &amp; Tax</span>
+              <span id="summaryAdjTotal">₹0</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-obsidian-700 text-base font-bold">
+              <span>Grand Total</span>
+              <span id="summaryGrandTotal" class="text-xl font-extrabold text-gold-600 dark:text-gold-400">₹0</span>
+            </div>
+          </div>
+
+          <!-- Checkout CTA -->
+          <button onclick="completeCheckout()" class="w-full py-3.5 rounded-xl gold-btn text-sm tracking-wide uppercase shadow-lg flex items-center justify-center gap-2">
+            <span>✨ Generate Bill &amp; Print Receipt</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: SERVICES, PRICING & OFFER COMBO BUILDER
+         ========================================================= -->
+    <section id="view-catalog" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left (5 cols): Add / Edit Service & Combo Builder Forms -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Form 1: Add / Edit Individual Service -->
+          <div class="bg-white dark:bg-obsidian-800 rounded-2xl p-5 border border-slate-200 dark:border-obsidian-700 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 id="serviceFormTitle" class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">ADD INDIVIDUAL SERVICE</h3>
+              <button onclick="resetServiceForm()" id="cancelEditServiceBtn" class="hidden text-xs text-slate-400 hover:text-white">Cancel Edit</button>
+            </div>
+            <form onsubmit="saveServiceItem(event)" class="space-y-3">
+              <input type="hidden" id="editServiceId" />
+              <div>
+                <label class="block text-xs font-semibold mb-1">Service Name *</label>
+                <input type="text" id="srvName" required placeholder="e.g., Signature Haircut & Styling" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Category *</label>
+                  <select id="srvCategory" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500">
+                    <option value="Men (He)">Men (He)</option>
+                    <option value="Women (She)">Women (She)</option>
+                    <option value="Unisex / Hair & Spa">Unisex / Hair &amp; Spa</option>
+                    <option value="Bridal & Grooming">Bridal &amp; Grooming</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Duration (Mins)</label>
+                  <input type="number" id="srvDuration" value="30" min="5" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Regular Price (₹) *</label>
+                  <input type="number" id="srvRegularPrice" required min="1" placeholder="500" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Offer Price (₹) <span class="text-[10px] text-slate-400">(Optional)</span></label>
+                  <input type="number" id="srvOfferPrice" min="0" placeholder="399" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl gold-btn text-xs uppercase tracking-wider">Save Service</button>
+            </form>
+          </div>
+
+          <!-- Form 2: Offer Combo Builder -->
+          <div class="bg-white dark:bg-obsidian-800 rounded-2xl p-5 border-2 border-gold-500/40 shadow-md">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">🎁 OFFER COMBO BUILDER</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Bundle multiple services into a discounted combo package</p>
+              </div>
+            </div>
+            <form onsubmit="saveComboPackage(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Combo Package Title *</label>
+                <input type="text" id="comboTitle" required placeholder="e.g., He Royal Grooming Combo" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Select Services to Bundle (Check 2 or more)</label>
+                <div id="comboServiceChecklist" class="max-h-40 overflow-y-auto p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 space-y-1.5 text-xs">
+                  <!-- Checkboxes populated dynamically -->
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-between text-xs">
+                <span>Combined Regular Value:</span>
+                <strong id="comboAutoRegularValue" class="text-sm font-bold text-gold-600 dark:text-gold-400">₹0</strong>
+              </div>
+              <div class="grid grid-cols-2 gap-3 items-end">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Combo Offer Price (₹) *</label>
+                  <input type="number" id="comboOfferPrice" required min="1" oninput="updateComboSavingsPreview()" placeholder="799" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+                <div class="pb-2 text-right">
+                  <span id="comboDiscountBadge" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-xs">0% OFF</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Offer Tagline / Validity Note</label>
+                <input type="text" id="comboTagline" placeholder="e.g., Festive Special • Valid All Week" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm focus:outline-none focus:border-gold-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl gold-btn text-xs uppercase tracking-wider">Publish Combo to POS</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right (7 cols): Active Menu & Combos Management Table -->
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-800 rounded-2xl p-5 border border-slate-200 dark:border-obsidian-700 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif font-bold text-base text-slate-900 dark:text-gold-400">SALON MENU &amp; ACTIVE OFFERS</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Toggle availability, edit prices, or remove items</p>
+            </div>
+            <input type="text" id="manageCatalogSearch" oninput="renderCatalogManagerTable()" placeholder="Filter menu..." class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs focus:outline-none focus:border-gold-500" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-obsidian-700 text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  <th class="py-3 px-2">Service / Combo</th>
+                  <th class="py-3 px-2">Category</th>
+                  <th class="py-3 px-2">Regular</th>
+                  <th class="py-3 px-2">Offer Price</th>
+                  <th class="py-3 px-2">Status</th>
+                  <th class="py-3 px-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="catalogManagerBody" class="divide-y divide-slate-100 dark:divide-obsidian-700/70">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: BUSINESS ANALYTICS & INVOICE HISTORY
+         ========================================================= -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <!-- Top Filter & Export Bar -->
+      <div class="bg-white dark:bg-obsidian-800 rounded-2xl p-4 border border-slate-200 dark:border-obsidian-700 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Period:</span>
+          <button onclick="setAnalyticsPeriod('today')" data-period="today" class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Today</button>
+          <button onclick="setAnalyticsPeriod('week')" data-period="week" class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">This Week</button>
+          <button onclick="setAnalyticsPeriod('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">This Month</button>
+          <button onclick="setAnalyticsPeriod('all')" data-period="all" class="period-btn active-period px-3 py-1.5 rounded-lg text-xs font-semibold border transition">All Time</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportBillsCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
+            <span>📥</span> Export CSV Report
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white dark:bg-obsidian-800 p-4 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Gross Revenue</p>
+          <h4 id="kpiRevenue" class="text-2xl font-extrabold text-gold-600 dark:text-gold-400 mt-1">₹0</h4>
+          <p id="kpiPaymentSplit" class="text-[11px] text-slate-400 mt-1">Cash: ₹0 • UPI/Card: ₹0</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-800 p-4 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Net Profit (After Expenses)</p>
+          <h4 id="kpiNetProfit" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">₹0</h4>
+          <p id="kpiExpensesSub" class="text-[11px] text-slate-400 mt-1">Expenses: ₹0</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-800 p-4 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Bills / Clients</p>
+          <h4 id="kpiTotalBills" class="text-2xl font-extrabold mt-1">0</h4>
+          <p class="text-[11px] text-slate-400 mt-1">Completed checkouts</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-800 p-4 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Avg. Ticket Value</p>
+          <h4 id="kpiAvgTicket" class="text-2xl font-extrabold mt-1">₹0</h4>
+          <p class="text-[11px] text-slate-400 mt-1">Revenue per client</p>
+        </div>
+        <div class="bg-white dark:bg-obsidian-800 p-4 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Offer &amp; Combo Discounts</p>
+          <h4 id="kpiSavingsGiven" class="text-2xl font-extrabold text-amber-500 mt-1">₹0</h4>
+          <p class="text-[11px] text-slate-400 mt-1">Client value unlocked</p>
+        </div>
+      </div>
+
+      <!-- Visual Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Revenue Trend Bar Chart -->
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <h3 class="font-serif font-bold text-sm text-slate-900 dark:text-gold-400 mb-1">DAILY REVENUE TREND (LAST 7 DAYS)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Visual daily billing performance</p>
+          <div class="w-full h-56 relative">
+            <canvas id="revenueChartCanvas" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Split & Top Stylists -->
+        <div class="lg:col-span-5 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700 flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="font-serif font-bold text-sm text-slate-900 dark:text-gold-400 mb-3">REVENUE BY SEGMENT</h3>
+            <div id="segmentBreakdownBars" class="space-y-2.5 text-xs">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200 dark:border-obsidian-700">
+            <h3 class="font-serif font-bold text-sm text-slate-900 dark:text-gold-400 mb-2.5">STYLIST LEADERBOARD</h3>
+            <div id="stylistLeaderboard" class="space-y-2 text-xs">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Services + Full Invoice Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <h3 class="font-serif font-bold text-sm text-slate-900 dark:text-gold-400 mb-3">TOP SELLING SERVICES &amp; COMBOS</h3>
+          <div id="topServicesList" class="space-y-2.5 text-xs">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-serif font-bold text-sm text-slate-900 dark:text-gold-400">INVOICE HISTORY LOG</h3>
+            <input type="text" id="invoiceSearchInput" oninput="renderAnalytics()" placeholder="Search invoice #, client, phone..." class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs focus:outline-none focus:border-gold-500" />
+          </div>
+          <div class="overflow-x-auto max-h-80">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-obsidian-700 text-slate-500 dark:text-slate-400 uppercase">
+                  <th class="py-2.5 px-2">Invoice</th>
+                  <th class="py-2.5 px-2">Date</th>
+                  <th class="py-2.5 px-2">Client</th>
+                  <th class="py-2.5 px-2">Stylist</th>
+                  <th class="py-2.5 px-2">Mode</th>
+                  <th class="py-2.5 px-2">Total</th>
+                  <th class="py-2.5 px-2 text-right">Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceHistoryBody" class="divide-y divide-slate-100 dark:divide-obsidian-700/70">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: SALON OPERATIONS (QUEUE, CRM, EXPENSES, STAFF & BACKUP)
+         ========================================================= -->
+    <section id="view-operations" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Walk-in / Appointment Queue (6 cols) -->
+        <div class="lg:col-span-6 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">🪑 CHAIR QUEUE &amp; APPOINTMENTS</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Track waiting clients &amp; move directly to billing</p>
+            </div>
+          </div>
+          <form onsubmit="addAppointment(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input type="text" id="apptName" required placeholder="Client Name" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs" />
+            <input type="tel" id="apptPhone" placeholder="Phone" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs" />
+            <input type="text" id="apptService" required placeholder="Service / Time" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs" />
+            <button type="submit" class="py-2 px-3 rounded-xl gold-btn text-xs">+ Add Queue</button>
+          </form>
+          <div id="appointmentListContainer" class="space-y-2.5 max-h-72 overflow-y-auto">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Daily Salon Expense Tracker (6 cols) -->
+        <div class="lg:col-span-6 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700 space-y-4">
+          <div>
+            <h3 class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">💸 DAILY SALON EXPENSE LOG</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Track cosmetics stock, utility bills, tea/snacks &amp; staff payouts</p>
+          </div>
+          <form onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input type="text" id="expTitle" required placeholder="Expense description" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs" />
+            <input type="number" id="expAmount" required min="1" placeholder="Amount (₹)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs" />
+            <button type="submit" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs">+ Log Expense</button>
+          </form>
+          <div id="expenseListContainer" class="space-y-2 max-h-72 overflow-y-auto">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Customer Loyalty Directory (7 cols) -->
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">👑 VIP CLIENT LOYALTY DIRECTORY</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Auto-tracked repeat visitors &amp; reward points (1 pt per ₹100 spent)</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-72">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-obsidian-700 text-slate-500 dark:text-slate-400 uppercase">
+                  <th class="py-2 px-2">Client Name</th>
+                  <th class="py-2 px-2">Phone</th>
+                  <th class="py-2 px-2">Visits</th>
+                  <th class="py-2 px-2">Total Spend</th>
+                  <th class="py-2 px-2">Loyalty Pts</th>
+                </tr>
+              </thead>
+              <tbody id="crmDirectoryBody" class="divide-y divide-slate-100 dark:divide-obsidian-700/70">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Stylist Staff Manager & Data Backup (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700 space-y-3">
+            <h3 class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">✂️ STYLISTS &amp; STAFF</h3>
+            <form onsubmit="addStylist(event)" class="flex gap-2">
+              <input type="text" id="newStylistName" required placeholder="Add stylist name..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-xl gold-btn text-xs">Add</button>
+            </form>
+            <div id="stylistTagsContainer" class="flex flex-wrap gap-2 pt-1">
+              <!-- Stylist pills -->
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-obsidian-800 p-5 rounded-2xl border border-slate-200 dark:border-obsidian-700 space-y-3">
+            <h3 class="font-serif font-bold text-base text-gold-600 dark:text-gold-400">💾 BACKUP &amp; DATA SAFETY</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Download a complete JSON backup of all bills, services, combos, and client records.</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-obsidian-700 text-white text-xs font-semibold border border-gold-500/30 hover:border-gold-500 transition">
+                ⬇️ Download Backup
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-obsidian-900 text-xs font-semibold border border-slate-300 dark:border-obsidian-600 cursor-pointer hover:border-gold-500 transition">
+                ⬆️ Restore JSON
+                <input type="file" accept=".json" onchange="restoreJsonBackup(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: PRINTABLE RECEIPT & WHATSAPP SHARE
+       ========================================================= -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-800 rounded-2xl max-w-md w-full border border-gold-500/40 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3 bg-obsidian-950 text-gold-400 flex items-center justify-between no-print">
+        <span class="font-serif font-bold text-sm tracking-wider">TAX / SERVICE RECEIPT</span>
+        <button onclick="closeReceiptModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      
+      <!-- Printable Receipt Paper -->
+      <div id="receiptPrintArea" class="p-6 bg-white text-slate-900 overflow-y-auto font-mono text-xs space-y-3">
+        <div class="text-center border-b border-dashed border-slate-400 pb-3">
+          <h2 class="font-serif font-extrabold text-lg tracking-wider text-slate-900">HE &amp; SHE</h2>
+          <p class="text-[10px] font-bold tracking-[0.18em] uppercase">PREMIUM SALON &amp; STUDIO</p>
+          <p class="text-[11px] mt-1">Style • Beauty • Expert Hair &amp; Grooming</p>
+          <p class="text-[11px]">Ph: +91 86109 47770 | PIN: 625601</p>
+          <p class="text-[10px] text-slate-600">Founder: Thamim | IG: @he_she_salons</p>
+        </div>
+
+        <div id="receiptMetaBlock" class="space-y-1 text-[11px] border-b border-dashed border-slate-400 pb-2.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <table class="w-full text-[11px]">
+          <thead>
+            <tr class="border-b border-slate-300 text-left">
+              <th class="py-1">Service / Combo</th>
+              <th class="py-1 text-center">Qty</th>
+              <th class="py-1 text-right">Amt</th>
+            </tr>
+          </thead>
+          <tbody id="receiptItemsTable" class="divide-y divide-slate-200">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+
+        <div id="receiptTotalsBlock" class="border-t border-dashed border-slate-400 pt-2.5 space-y-1 text-[11px]">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="text-center border-t border-dashed border-slate-400 pt-3 text-[10px] text-slate-600 space-y-1">
+          <p class="font-bold text-slate-800">Thank you for visiting HE &amp; SHE!</p>
+          <p>Franchise Enquiry: he.shesalons1984@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="p-4 bg-slate-100 dark:bg-obsidian-950 border-t border-slate-200 dark:border-obsidian-700 grid grid-cols-2 gap-2.5 no-print">
+        <button onclick="window.print()" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+          <span>🖨️</span> Print Receipt
+        </button>
+        <button onclick="shareReceiptWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+          <span>💬</span> WhatsApp Bill
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: UPI QR PAYMENT PREVIEW
+       ========================================================= -->
+  <div id="upiQrModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-800 rounded-2xl max-w-sm w-full p-6 border border-gold-500/40 text-center space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif font-bold text-sm text-gold-600 dark:text-gold-400">SCAN &amp; PAY VIA UPI</h3>
+        <button onclick="document.getElementById('upiQrModal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="bg-white p-4 rounded-2xl inline-block mx-auto border-2 border-gold-500">
+        <!-- Clean Generated SVG QR Pattern -->
+        <svg viewBox="0 0 120 120" class="w-44 h-44 mx-auto" fill="#0B0D10">
+          <rect x="10" y="10" width="30" height="30" fill="none" stroke="#0B0D10" stroke-width="6"/>
+          <rect x="18" y="18" width="14" height="14"/>
+          <rect x="80" y="10" width="30" height="30" fill="none" stroke="#0B0D10" stroke-width="6"/>
+          <rect x="88" y="18" width="14" height="14"/>
+          <rect x="10" y="80" width="30" height="30" fill="none" stroke="#0B0D10" stroke-width="6"/>
+          <rect x="18" y="88" width="14" height="14"/>
+          <rect x="50" y="14" width="8" height="8"/><rect x="64" y="22" width="8" height="16"/>
+          <rect x="48" y="48" width="24" height="24" rx="4" fill="#D4AF37"/>
+          <rect x="14" y="52" width="16" height="8"/><rect x="86" y="52" width="20" height="8"/>
+          <rect x="52" y="84" width="12" height="12"/><rect x="74" y="78" width="10" height="24"/>
+          <rect x="92" y="88" width="16" height="16"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-bold text-base">HE &amp; SHE PREMIUM SALON</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">UPI / Mobile: <strong class="text-gold-600 dark:text-gold-400">8610947770@upi</strong></p>
+        <p id="upiModalAmount" class="text-xl font-extrabold text-emerald-500 mt-2">₹0</p>
+      </div>
+      <button onclick="setPaymentMode('UPI'); document.getElementById('upiQrModal').classList.add('hidden');" class="w-full py-2.5 rounded-xl gold-btn text-xs uppercase">Mark as Paid via UPI</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: ADD CUSTOM CHARGE TO CART
+       ========================================================= -->
+  <div id="customItemModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-800 rounded-2xl max-w-sm w-full p-5 border border-slate-200 dark:border-obsidian-700 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif font-bold text-sm text-gold-600 dark:text-gold-400">ADD CUSTOM SERVICE / PRODUCT</h3>
+        <button onclick="document.getElementById('customItemModal').classList.add('hidden')" class="text-slate-400">✕</button>
+      </div>
+      <form onsubmit="addCustomItemToCart(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Description</label>
+          <input type="text" id="customChargeName" required placeholder="e.g., Hair Serum Bottle / Bridal Advance" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Amount (₹)</label>
+          <input type="number" id="customChargePrice" required min="1" placeholder="450" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-btn text-xs uppercase">Add to Bill</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       STATE & DEFAULT DATA FOR HE & SHE PREMIUM SALON & STUDIO
+       ===================================================================== */
+    const STORAGE_KEY = 'he_she_salon_pos_v1';
+
+    const DEFAULT_CATALOG = [
+      // Men (He)
+      { id: 'srv-1', name: 'Executive Haircut & Styling', category: 'Men (He)', regularPrice: 300, offerPrice: 249, duration: 30, isCombo: false, active: true },
+      { id: 'srv-2', name: 'Royal Beard Sculpting & Hot Towel', category: 'Men (He)', regularPrice: 200, offerPrice: 149, duration: 20, isCombo: false, active: true },
+      { id: 'srv-3', name: 'Men Anti-Tan Charcoal Facial', category: 'Men (He)', regularPrice: 900, offerPrice: 699, duration: 45, isCombo: false, active: true },
+      { id: 'srv-4', name: 'Head Oil Massage & Steam', category: 'Men (He)', regularPrice: 350, offerPrice: 350, duration: 30, isCombo: false, active: true },
+      // Women (She)
+      { id: 'srv-5', name: 'Layer / Feather Haircut & Blowdry', category: 'Women (She)', regularPrice: 650, offerPrice: 499, duration: 45, isCombo: false, active: true },
+      { id: 'srv-6', name: '24K Gold Radiance Facial', category: 'Women (She)', regularPrice: 1500, offerPrice: 1199, duration: 60, isCombo: false, active: true },
+      { id: 'srv-7', name: 'Eyebrow Threading & Upper Lip', category: 'Women (She)', regularPrice: 120, offerPrice: 99, duration: 15, isCombo: false, active: true },
+      { id: 'srv-8', name: 'Full Arms & Legs Rica Waxing', category: 'Women (She)', regularPrice: 1100, offerPrice: 899, duration: 50, isCombo: false, active: true },
+      // Unisex / Hair & Spa
+      { id: 'srv-9', name: 'L’Oréal Deep Nourishing Hair Spa', category: 'Unisex / Hair & Spa', regularPrice: 1200, offerPrice: 899, duration: 50, isCombo: false, active: true },
+      { id: 'srv-10', name: 'Keratin Smooth Hair Treatment', category: 'Unisex / Hair & Spa', regularPrice: 3500, offerPrice: 2799, duration: 120, isCombo: false, active: true },
+      { id: 'srv-11', name: 'Global Root Touch-Up Color', category: 'Unisex / Hair & Spa', regularPrice: 1400, offerPrice: 1099, duration: 60, isCombo: false, active: true },
+      // Bridal & Grooming
+      { id: 'srv-12', name: 'HD Bridal / Party Makeup Studio', category: 'Bridal & Grooming', regularPrice: 4500, offerPrice: 3499, duration: 90, isCombo: false, active: true },
+      // Combos & Offers
+      { id: 'cmb-1', name: 'He Royal Grooming Combo', category: 'Combos & Offers', regularPrice: 1400, offerPrice: 949, duration: 85, isCombo: true, tagline: 'Haircut + Beard Styling + Charcoal Facial', bundledIds: ['srv-1', 'srv-2', 'srv-3'], active: true },
+      { id: 'cmb-2', name: 'She Bridal Glow Package', category: 'Combos & Offers', regularPrice: 2820, offerPrice: 1999, duration: 120, isCombo: true, tagline: '24K Gold Facial + Hair Spa + Eyebrow', bundledIds: ['srv-6', 'srv-9', 'srv-7'], active: true },
+      { id: 'cmb-3', name: 'Weekend Refresh Hair & Spa Duo', category: 'Combos & Offers', regularPrice: 1500, offerPrice: 1099, duration: 80, isCombo: true, tagline: 'Haircut + L’Oréal Hair Spa Special', bundledIds: ['srv-1', 'srv-9'], active: true }
+    ];
+
+    const DEFAULT_STYLISTS = ['Thamim (Founder)', 'Karthik', 'Priya', 'Divya'];
+
+    function generateSampleInvoices() {
+      const now = Date.now();
+      const day = 86400000;
+      return [
+        {
+          id: 'HS-1001',
+          timestamp: now - day * 5,
+          customerName: 'Vikram S.',
+          customerPhone: '9842155102',
+          segment: 'He',
+          stylist: 'Thamim (Founder)',
+          paymentMode: 'UPI',
+          items: [{ id: 'cmb-1', name: 'He Royal Grooming Combo', regularPrice: 1400, price: 949, qty: 1, category: 'Combos & Offers' }],
+          regularTotal: 1400,
+          offerSavings: 451,
+          extraDiscount: 0,
+          gstAmount: 0,
+          grandTotal: 949
+        },
+        {
+          id: 'HS-1002',
+          timestamp: now - day * 3,
+          customerName: 'Ananya R.',
+          customerPhone: '9789012345',
+          segment: 'She',
+          stylist: 'Priya',
+          paymentMode: 'Card',
+          items: [{ id: 'cmb-2', name: 'She Bridal Glow Package', regularPrice: 2820, price: 1999, qty: 1, category: 'Combos & Offers' }],
+          regularTotal: 2820,
+          offerSavings: 821,
+          extraDiscount: 0,
+          gstAmount: 0,
+          grandTotal: 1999
+        },
+        {
+          id: 'HS-1003',
+          timestamp: now - day * 1,
+          customerName: 'Suresh Babu',
+          customerPhone: '9443219876',
+          segment: 'He',
+          stylist: 'Karthik',
+          paymentMode: 'Cash',
+          items: [
+            { id: 'srv-1', name: 'Executive Haircut & Styling', regularPrice: 300, price: 249, qty: 1, category: 'Men (He)' },
+            { id: 'srv-2', name: 'Royal Beard Sculpting & Hot Towel', regularPrice: 200, price: 149, qty: 1, category: 'Men (He)' }
+          ],
+          regularTotal: 500,
+          offerSavings: 102,
+          extraDiscount: 0,
+          gstAmount: 0,
+          grandTotal: 398
+        },
+        {
+          id: 'HS-1004',
+          timestamp: now - 3600000 * 2,
+          customerName: 'Meera Nair',
+          customerPhone: '9842155102',
+          segment: 'She',
+          stylist: 'Divya',
+          paymentMode: 'UPI',
+          items: [
+            { id: 'srv-5', name: 'Layer / Feather Haircut & Blowdry', regularPrice: 650, price: 499, qty: 1, category: 'Women (She)' },
+            { id: 'srv-7', name: 'Eyebrow Threading & Upper Lip', regularPrice: 120, price: 99, qty: 1, category: 'Women (She)' }
+          ],
+          regularTotal: 770,
+          offerSavings: 172,
+          extraDiscount: 0,
+          gstAmount: 0,
+          grandTotal: 598
+        }
+      ];
+    }
+
+    let appState = {
+      catalog: [],
+      invoices: [],
+      stylists: [],
+      appointments: [],
+      expenses: [],
+      nextInvoiceNum: 1005
+    };
+
+    let currentCart = [];
+    let selectedPosCategory = 'All';
+    let selectedPaymentMode = 'Cash';
+    let analyticsPeriod = 'all';
+    let activeReceiptInvoice = null;
+
+    /* =====================================================================
+       INITIALIZATION & STORAGE
+       ===================================================================== */
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = JSON.parse(saved);
+        } else {
+          appState.catalog = DEFAULT_CATALOG;
+          appState.stylists = DEFAULT_STYLISTS;
+          appState.invoices = generateSampleInvoices();
+          appState.appointments = [
+            { id: 'apt-1', name: 'Rahul Dev', phone: '9003122455', service: 'Haircut & Beard (4:30 PM)', status: 'Waiting' },
+            { id: 'apt-2', name: 'Kavya Krishnan', phone: '9894112233', service: 'Keratin Spa (5:00 PM)', status: 'In Chair' }
+          ];
+          appState.expenses = [
+            { id: 'exp-1', title: 'L’Oréal Shampoo & Serum Restock', amount: 1250, timestamp: Date.now() - 86400000 },
+            { id: 'exp-2', title: 'Salon Refreshments & Tea', amount: 180, timestamp: Date.now() }
+          ];
+          appState.nextInvoiceNum = 1005;
+          saveState();
+        }
+      } catch (e) {
+        console.error('Failed to load storage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Storage limit reached', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600 text-white' : 'bg-obsidian-950 text-gold-400 border border-gold-500/40';
+      toast.className = `${bg} px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✨'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    /* =====================================================================
+       NAVIGATION & THEME TOGGLE
+       ===================================================================== */
+    function switchTab(tabName) {
+      ['pos', 'catalog', 'analytics', 'operations'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('bg-gold-500', 'text-obsidian-950', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'dark:text-slate-300');
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+      activeBtn.classList.add('bg-gold-500', 'text-obsidian-950', 'shadow-sm');
+
+      if (tabName === 'analytics') renderAnalytics();
+      if (tabName === 'catalog') {
+        renderComboChecklist();
+        renderCatalogManagerTable();
+      }
+      if (tabName === 'operations') renderOperationsView();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      if (!document.getElementById('view-analytics').classList.contains('hidden')) {
+        renderAnalytics();
+      }
+    }
+
+    /* =====================================================================
+       POS BILLING COUNTER LOGIC
+       ===================================================================== */
+    function renderPosCategories() {
+      const categories = ['All', 'Combos & Offers', 'Men (He)', 'Women (She)', 'Unisex / Hair & Spa', 'Bridal & Grooming'];
+      const container = document.getElementById('posCategoryTabs');
+      container.innerHTML = categories.map(cat => {
+        const active = selectedPosCategory === cat;
+        const cls = active
+          ? 'bg-gold-500 text-obsidian-950 border-gold-500 shadow-sm'
+          : 'bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-obsidian-700 hover:border-gold-500/50';
+        return `<button onclick="selectPosCategory('${cat}')" class="${cls} px-3.5 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap transition">${cat === 'Combos & Offers' ? '🎁 ' + cat : cat}</button>`;
+      }).join('');
+    }
+
+    function selectPosCategory(cat) {
+      selectedPosCategory = cat;
+      renderPosCategories();
+      renderPosCatalog();
+    }
+
+    function renderPosCatalog() {
+      const query = document.getElementById('posSearchInput').value.toLowerCase().trim();
+      const grid = document.getElementById('posCatalogGrid');
+      const filtered = appState.catalog.filter(item => {
+        if (!item.active) return false;
+        const matchesCat = selectedPosCategory === 'All' || item.category === selectedPosCategory;
+        const matchesQuery = !query || item.name.toLowerCase().includes(query) || (item.tagline && item.tagline.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">No matching services or combos found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const hasDiscount = item.offerPrice && item.offerPrice < item.regularPrice;
+        const effectivePrice = hasDiscount ? item.offerPrice : item.regularPrice;
+        const discountPct = hasDiscount ? Math.round(((item.regularPrice - item.offerPrice) / item.regularPrice) * 100) : 0;
+
+        return `
+          <div onclick="addToCart('${item.id}')" class="group cursor-pointer bg-white dark:bg-obsidian-800 rounded-2xl p-4 border ${item.isCombo ? 'border-gold-500/50 bg-gradient-to-br from-white to-amber-50/40 dark:from-obsidian-800 dark:to-obsidian-900' : 'border-slate-200 dark:border-obsidian-700'} hover:border-gold-500 transition shadow-sm hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${item.isCombo ? 'bg-gold-500/20 text-gold-600 dark:text-gold-400' : 'bg-slate-100 dark:bg-obsidian-700 text-slate-500 dark:text-slate-300'}">
+                  ${item.isCombo ? '🎁 COMBO OFFER' : item.category}
+                </span>
+                ${hasDiscount ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${discountPct}% OFF</span>` : ''}
+              </div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition leading-snug">${item.name}</h4>
+              ${item.tagline ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${item.tagline}</p>` : `<p class="text-[11px] text-slate-400 mt-1">⏱ ${item.duration || 30} mins</p>`}
+            </div>
+            <div class="pt-3 mt-3 border-t border-slate-100 dark:border-obsidian-700/70 flex items-center justify-between">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-base font-extrabold text-slate-900 dark:text-gold-400">₹${effectivePrice}</span>
+                ${hasDiscount ? `<span class="text-xs line-through text-slate-400">₹${item.regularPrice}</span>` : ''}
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-obsidian-700 group-hover:bg-gold-500 group-hover:text-obsidian-950 text-white text-xs font-bold transition">+ Add</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(itemId) {
+      const item = appState.catalog.find(i => i.id === itemId);
+      if (!item) return;
+      const existing = currentCart.find(c => c.id === itemId);
+      const effectivePrice = (item.offerPrice && item.offerPrice < item.regularPrice) ? item.offerPrice : item.regularPrice;
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        currentCart.push({
+          id: item.id,
+          name: item.name,
+          category: item.category,
+          regularPrice: item.regularPrice,
+          price: effectivePrice,
+          qty: 1
+        });
+      }
+      renderCart();
+    }
+
+    function addCustomItemToCart(e) {
+      e.preventDefault();
+      const name = document.getElementById('customChargeName').value.trim();
+      const price = parseFloat(document.getElementById('customChargePrice').value);
+      if (!name || isNaN(price) || price <= 0) return;
+
+      currentCart.push({
+        id: 'custom-' + Date.now(),
+        name,
+        category: 'Custom',
+        regularPrice: price,
+        price,
+        qty: 1
+      });
+      document.getElementById('customChargeName').value = '';
+      document.getElementById('customChargePrice').value = '';
+      document.getElementById('customItemModal').classList.add('hidden');
+      renderCart();
+      showToast('Custom item added to invoice');
+    }
+
+    function openCustomItemModal() {
+      document.getElementById('customItemModal').classList.remove('hidden');
+    }
+
+    function updateCartQty(index, delta) {
+      if (!currentCart[index]) return;
+      currentCart[index].qty += delta;
+      if (currentCart[index].qty <= 0) {
+        currentCart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function clearCart() {
+      currentCart = [];
+      document.getElementById('billCustomerName').value = '';
+      document.getElementById('billCustomerPhone').value = '';
+      document.getElementById('billDiscountValue').value = '0';
+      document.getElementById('crmMatchBadge').classList.add('hidden');
+      renderCart();
+    }
+
+    function setPaymentMode(mode) {
+      selectedPaymentMode = mode;
+      document.querySelectorAll('.pay-mode-btn').forEach(btn => {
+        const isMatch = btn.dataset.mode === mode;
+        btn.className = isMatch
+          ? 'pay-mode-btn py-2 rounded-xl text-xs font-bold border border-gold-500 bg-gold-500/20 text-gold-700 dark:text-gold-400 transition'
+          : 'pay-mode-btn py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 transition';
+      });
+    }
+
+    function calculateCartTotals() {
+      let regularTotal = 0;
+      let offerSubtotal = 0;
+      currentCart.forEach(item => {
+        regularTotal += item.regularPrice * item.qty;
+        offerSubtotal += item.price * item.qty;
+      });
+      const offerSavings = Math.max(0, regularTotal - offerSubtotal);
+
+      const discVal = parseFloat(document.getElementById('billDiscountValue').value) || 0;
+      const discType = document.getElementById('billDiscountType').value;
+      let extraDiscount = discType === 'percent' ? (offerSubtotal * discVal) / 100 : discVal;
+      extraDiscount = Math.min(offerSubtotal, Math.max(0, extraDiscount));
+
+      const taxableAmount = Math.max(0, offerSubtotal - extraDiscount);
+      const gstRate = parseFloat(document.getElementById('billGstRate').value) || 0;
+      const gstAmount = (taxableAmount * gstRate) / 100;
+      const grandTotal = Math.round(taxableAmount + gstAmount);
+
+      return { regularTotal, offerSubtotal, offerSavings, extraDiscount, gstRate, gstAmount, grandTotal };
+    }
+
+    function renderCart() {
+      document.getElementById('invoiceNumberPreview').textContent = `Invoice #HS-${appState.nextInvoiceNum} • Ready to Bill`;
+      const container = document.getElementById('cartItemsContainer');
+
+      if (currentCart.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center space-y-1">
+            <p class="text-2xl">✂️</p>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">No services added yet</p>
+            <p class="text-[11px] text-slate-400">Tap any service or combo on the left to start billing</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = currentCart.map((item, idx) => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold truncate">${item.name}</p>
+              <p class="text-[11px] text-slate-400">₹${item.price} each ${item.regularPrice > item.price ? `<span class="line-through ml-1">₹${item.regularPrice}</span>` : ''}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-obsidian-700 hover:bg-rose-500/20 text-xs font-bold">-</button>
+              <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+              <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-obsidian-700 hover:bg-emerald-500/20 text-xs font-bold">+</button>
+            </div>
+            <div class="w-16 text-right font-bold text-xs text-slate-900 dark:text-gold-400">
+              ₹${item.price * item.qty}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const totals = calculateCartTotals();
+      document.getElementById('summaryRegularTotal').textContent = `₹${totals.regularTotal}`;
+      document.getElementById('summaryOfferSavings').textContent = `- ₹${totals.offerSavings}`;
+      const adjNet = Math.round(totals.gstAmount - totals.extraDiscount);
+      document.getElementById('summaryAdjTotal').textContent = `${adjNet >= 0 ? '+' : '-'} ₹${Math.abs(adjNet)}`;
+      document.getElementById('summaryGrandTotal').textContent = `₹${totals.grandTotal}`;
+      document.getElementById('upiModalAmount').textContent = `₹${totals.grandTotal}`;
+    }
+
+    function openUpiQrModal() {
+      renderCart();
+      document.getElementById('upiQrModal').classList.remove('hidden');
+    }
+
+    function lookupCustomerByPhone(phone) {
+      const clean = phone.replace(/\D/g, '');
+      const badge = document.getElementById('crmMatchBadge');
+      if (clean.length < 10) {
+        badge.classList.add('hidden');
+        return;
+      }
+      const pastBills = appState.invoices.filter(inv => inv.customerPhone && inv.customerPhone.includes(clean));
+      if (pastBills.length > 0) {
+        const latest = pastBills[0];
+        if (!document.getElementById('billCustomerName').value) {
+          document.getElementById('billCustomerName').value = latest.customerName;
+        }
+        const totalSpent = pastBills.reduce((s, b) => s + b.grandTotal, 0);
+        badge.textContent = `👑 Repeat Client: ${pastBills.length} visits • ₹${totalSpent} lifetime spend`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function completeCheckout() {
+      if (currentCart.length === 0) {
+        showToast('Please add at least one service or combo to bill', 'error');
+        return;
+      }
+
+      const totals = calculateCartTotals();
+      const customerName = document.getElementById('billCustomerName').value.trim() || 'Walk-in Guest';
+      const customerPhone = document.getElementById('billCustomerPhone').value.trim();
+      const segment = document.getElementById('billCustomerSegment').value;
+      const stylist = document.getElementById('billStylistSelect').value;
+
+      const invoice = {
+        id: `HS-${appState.nextInvoiceNum}`,
+        timestamp: Date.now(),
+        customerName,
+        customerPhone,
+        segment,
+        stylist,
+        paymentMode: selectedPaymentMode,
+        items: JSON.parse(JSON.stringify(currentCart)),
+        regularTotal: totals.regularTotal,
+        offerSavings: totals.offerSavings,
+        extraDiscount: Math.round(totals.extraDiscount),
+        gstAmount: Math.round(totals.gstAmount),
+        grandTotal: totals.grandTotal
+      };
+
+      appState.invoices.unshift(invoice);
+      appState.nextInvoiceNum += 1;
+      saveState();
+
+      clearCart();
+      openReceiptModal(invoice);
+      showToast(`Invoice ${invoice.id} generated!`);
+    }
+
+    /* =====================================================================
+       RECEIPT MODAL & WHATSAPP SHARE
+       ===================================================================== */
+    function openReceiptModal(invoice) {
+      activeReceiptInvoice = invoice;
+      const dateStr = new Date(invoice.timestamp).toLocaleString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      document.getElementById('receiptMetaBlock').innerHTML = `
+        <div class="flex justify-between"><span>Bill No:</span><strong>${invoice.id}</strong></div>
+        <div class="flex justify-between"><span>Date:</span><span>${dateStr}</span></div>
+        <div class="flex justify-between"><span>Client:</span><strong>${invoice.customerName} ${invoice.customerPhone ? '(' + invoice.customerPhone + ')' : ''}</strong></div>
+        <div class="flex justify-between"><span>Stylist:</span><span>${invoice.stylist}</span></div>
+        <div class="flex justify-between"><span>Payment:</span><strong>${invoice.paymentMode}</strong></div>
+      `;
+
+      document.getElementById('receiptItemsTable').innerHTML = invoice.items.map(item => `
+        <tr>
+          <td class="py-1.5 pr-2 font-medium">${item.name}</td>
+          <td class="py-1.5 text-center">${item.qty}</td>
+          <td class="py-1.5 text-right font-bold">₹${item.price * item.qty}</td>
+        </tr>
+      `).join('');
+
+      const totalSaved = invoice.offerSavings + invoice.extraDiscount;
+      document.getElementById('receiptTotalsBlock').innerHTML = `
+        <div class="flex justify-between"><span>Regular Value:</span><span>₹${invoice.regularTotal}</span></div>
+        ${totalSaved > 0 ? `<div class="flex justify-between font-bold text-emerald-700"><span>You Saved:</span><span>₹${totalSaved}</span></div>` : ''}
+        ${invoice.gstAmount > 0 ? `<div class="flex justify-between"><span>GST Included:</span><span>₹${invoice.gstAmount}</span></div>` : ''}
+        <div class="flex justify-between text-sm font-extrabold border-t border-slate-400 pt-1.5 mt-1">
+          <span>NET PAID:</span><span>₹${invoice.grandTotal}</span>
+        </div>
+      `;
+
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    function shareReceiptWhatsApp() {
+      if (!activeReceiptInvoice) return;
+      const inv = activeReceiptInvoice;
+      const lines = [
+        `*HE & SHE PREMIUM SALON & STUDIO*`,
+        `Invoice: *${inv.id}*`,
+        `Client: ${inv.customerName}`,
+        `Stylist: ${inv.stylist}`,
+        `------------------------`,
+        ...inv.items.map(i => `• ${i.name} x${i.qty} = ₹${i.price * i.qty}`),
+        `------------------------`,
+        (inv.offerSavings + inv.extraDiscount) > 0 ? `Offer Savings: ₹${inv.offerSavings + inv.extraDiscount}` : null,
+        `*Total Paid (${inv.paymentMode}): ₹${inv.grandTotal}*`,
+        `Thank you for choosing HE & SHE! ✨`,
+        `Contact: +91 86109 47770 | @he_she_salons`
+      ].filter(Boolean).join('\n');
+
+      const phoneParam = inv.customerPhone && inv.customerPhone.replace(/\D/g, '').length === 10
+        ? `91${inv.customerPhone.replace(/\D/g, '')}`
+        : '';
+      const url = `https://wa.me/${phoneParam}?text=${encodeURIComponent(lines)}`;
+      window.open(url, '_blank');
+    }
+
+    /* =====================================================================
+       SERVICES & COMBO BUILDER MANAGER
+       ===================================================================== */
+    function saveServiceItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editServiceId').value;
+      const name = document.getElementById('srvName').value.trim();
+      const category = document.getElementById('srvCategory').value;
+      const duration = parseInt(document.getElementById('srvDuration').value) || 30;
+      const regularPrice = parseFloat(document.getElementById('srvRegularPrice').value);
+      const offerRaw = document.getElementById('srvOfferPrice').value;
+      const offerPrice = offerRaw ? parseFloat(offerRaw) : regularPrice;
+
+      if (editId) {
+        const idx = appState.catalog.findIndex(i => i.id === editId);
+        if (idx !== -1) {
+          appState.catalog[idx] = { ...appState.catalog[idx], name, category, duration, regularPrice, offerPrice };
+        }
+        showToast('Service updated!');
+      } else {
+        appState.catalog.unshift({
+          id: 'srv-' + Date.now(),
+          name,
+          category,
+          duration,
+          regularPrice,
+          offerPrice,
+          isCombo: false,
+          active: true
+        });
+        showToast('New service added to POS!');
+      }
+
+      saveState();
+      resetServiceForm();
+      renderCatalogManagerTable();
+      renderComboChecklist();
+      renderPosCatalog();
+    }
+
+    function editServiceItem(id) {
+      const item = appState.catalog.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editServiceId').value = item.id;
+      document.getElementById('srvName').value = item.name;
+      if (!item.isCombo) document.getElementById('srvCategory').value = item.category;
+      document.getElementById('srvDuration').value = item.duration || 30;
+      document.getElementById('srvRegularPrice').value = item.regularPrice;
+      document.getElementById('srvOfferPrice').value = item.offerPrice < item.regularPrice ? item.offerPrice : '';
+      document.getElementById('serviceFormTitle').textContent = 'EDIT SERVICE / ITEM';
+      document.getElementById('cancelEditServiceBtn').classList.remove('hidden');
+    }
+
+    function resetServiceForm() {
+      document.getElementById('editServiceId').value = '';
+      document.getElementById('srvName').value = '';
+      document.getElementById('srvDuration').value = '30';
+      document.getElementById('srvRegularPrice').value = '';
+      document.getElementById('srvOfferPrice').value = '';
+      document.getElementById('serviceFormTitle').textContent = 'ADD INDIVIDUAL SERVICE';
+      document.getElementById('cancelEditServiceBtn').classList.add('hidden');
+    }
+
+    function renderComboChecklist() {
+      const servicesOnly = appState.catalog.filter(i => !i.isCombo && i.active);
+      const container = document.getElementById('comboServiceChecklist');
+      container.innerHTML = servicesOnly.map(s => `
+        <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-slate-200/50 dark:hover:bg-obsidian-800 cursor-pointer">
+          <span class="flex items-center gap-2">
+            <input type="checkbox" value="${s.id}" data-price="${s.regularPrice}" data-name="${s.name}" onchange="updateComboRegularSum()" class="combo-srv-checkbox accent-gold-500 rounded" />
+            <span>${s.name}</span>
+          </span>
+          <span class="font-semibold text-slate-500">₹${s.regularPrice}</span>
+        </label>
+      `).join('');
+      updateComboRegularSum();
+    }
+
+    function updateComboRegularSum() {
+      const checked = Array.from(document.querySelectorAll('.combo-srv-checkbox:checked'));
+      const sum = checked.reduce((acc, cb) => acc + parseFloat(cb.dataset.price || 0), 0);
+      document.getElementById('comboAutoRegularValue').textContent = `₹${sum}`;
+      document.getElementById('comboAutoRegularValue').dataset.sum = sum;
+      updateComboSavingsPreview();
+    }
+
+    function updateComboSavingsPreview() {
+      const reg = parseFloat(document.getElementById('comboAutoRegularValue').dataset.sum || 0);
+      const offer = parseFloat(document.getElementById('comboOfferPrice').value || 0);
+      const badge = document.getElementById('comboDiscountBadge');
+      if (reg > 0 && offer > 0 && offer < reg) {
+        const pct = Math.round(((reg - offer) / reg) * 100);
+        badge.textContent = `${pct}% OFF (Save ₹${reg - offer})`;
+      } else {
+        badge.textContent = '0% OFF';
+      }
+    }
+
+    function saveComboPackage(e) {
+      e.preventDefault();
+      const title = document.getElementById('comboTitle').value.trim();
+      const checked = Array.from(document.querySelectorAll('.combo-srv-checkbox:checked'));
+      if (checked.length < 2) {
+        showToast('Select at least 2 services to build a combo', 'error');
+        return;
+      }
+      const regularPrice = checked.reduce((acc, cb) => acc + parseFloat(cb.dataset.price || 0), 0);
+      const offerPrice = parseFloat(document.getElementById('comboOfferPrice').value);
+      const customTagline = document.getElementById('comboTagline').value.trim();
+      const includedNames = checked.map(cb => cb.dataset.name).join(' + ');
+
+      appState.catalog.unshift({
+        id: 'cmb-' + Date.now(),
+        name: title,
+        category: 'Combos & Offers',
+        regularPrice,
+        offerPrice,
+        duration: checked.length * 30,
+        isCombo: true,
+        tagline: customTagline || includedNames,
+        bundledIds: checked.map(cb => cb.value),
+        active: true
+      });
+
+      saveState();
+      document.getElementById('comboTitle').value = '';
+      document.getElementById('comboOfferPrice').value = '';
+      document.getElementById('comboTagline').value = '';
+      renderComboChecklist();
+      renderCatalogManagerTable();
+      renderPosCatalog();
+      showToast(`Combo "${title}" published to POS!`);
+    }
+
+    function toggleCatalogActive(id) {
+      const item = appState.catalog.find(i => i.id === id);
+      if (item) {
+        item.active = !item.active;
+        saveState();
+        renderCatalogManagerTable();
+        renderPosCatalog();
+      }
+    }
+
+    function deleteCatalogItem(id) {
+      appState.catalog = appState.catalog.filter(i => i.id !== id);
+      saveState();
+      renderCatalogManagerTable();
+      renderComboChecklist();
+      renderPosCatalog();
+      showToast('Item removed from menu');
+    }
+
+    function renderCatalogManagerTable() {
+      const q = document.getElementById('manageCatalogSearch').value.toLowerCase().trim();
+      const tbody = document.getElementById('catalogManagerBody');
+      const list = appState.catalog.filter(i => !q || i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
+
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-obsidian-900/50">
+          <td class="py-3 px-2">
+            <div class="font-bold">${item.isCombo ? '🎁 ' : ''}${item.name}</div>
+            ${item.tagline ? `<div class="text-[11px] text-slate-400">${item.tagline}</div>` : ''}
+          </td>
+          <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-obsidian-700 text-[11px]">${item.category}</span></td>
+          <td class="py-3 px-2 text-slate-400">₹${item.regularPrice}</td>
+          <td class="py-3 px-2 font-bold text-gold-600 dark:text-gold-400">₹${item.offerPrice}</td>
+          <td class="py-3 px-2">
+            <button onclick="toggleCatalogActive('${item.id}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.active ? 'bg-emerald-500/15 text-emerald-500' : 'bg-slate-500/20 text-slate-400'}">
+              ${item.active ? 'Active' : 'Hidden'}
+            </button>
+          </td>
+          <td class="py-3 px-2 text-right space-x-1">
+            <button onclick="editServiceItem('${item.id}')" class="px-2 py-1 rounded bg-slate-100 dark:bg-obsidian-700 hover:text-gold-400">Edit</button>
+            <button onclick="deleteCatalogItem('${item.id}')" class="px-2 py-1 rounded bg-rose-500/10 text-rose-500 hover:bg-rose-500/20">Del</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* =====================================================================
+       BUSINESS ANALYTICS & CHARTS
+       ===================================================================== */
+    function setAnalyticsPeriod(period) {
+      analyticsPeriod = period;
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        const active = btn.dataset.period === period;
+        btn.className = active
+          ? 'period-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gold-500 bg-gold-500 text-obsidian-950 transition'
+          : 'period-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-obsidian-700 text-slate-600 dark:text-slate-300 transition';
+      });
+      renderAnalytics();
+    }
+
+    function filterByPeriod(timestamp) {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      if (analyticsPeriod === 'today') return timestamp >= startOfToday;
+      if (analyticsPeriod === 'week') return timestamp >= startOfToday - 6 * 86400000;
+      if (analyticsPeriod === 'month') return timestamp >= new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      return true;
+    }
+
+    function renderAnalytics() {
+      const invoices = appState.invoices.filter(inv => filterByPeriod(inv.timestamp));
+      const expenses = appState.expenses.filter(exp => filterByPeriod(exp.timestamp));
+
+      const grossRevenue = invoices.reduce((s, i) => s + i.grandTotal, 0);
+      const totalExpenses = expenses.reduce((s, e) => s + e.amount, 0);
+      const netProfit = grossRevenue - totalExpenses;
+      const totalSavings = invoices.reduce((s, i) => s + i.offerSavings + i.extraDiscount, 0);
+      const avgTicket = invoices.length ? Math.round(grossRevenue / invoices.length) : 0;
+
+      const cashTotal = invoices.filter(i => i.paymentMode === 'Cash').reduce((s, i) => s + i.grandTotal, 0);
+      const digitalTotal = grossRevenue - cashTotal;
+
+      document.getElementById('kpiRevenue').textContent = `₹${grossRevenue.toLocaleString('en-IN')}`;
+      document.getElementById('kpiPaymentSplit').textContent = `Cash: ₹${cashTotal.toLocaleString('en-IN')} • UPI/Card: ₹${digitalTotal.toLocaleString('en-IN')}`;
+      document.getElementById('kpiNetProfit').textContent = `₹${netProfit.toLocaleString('en-IN')}`;
+      document.getElementById('kpiExpensesSub').textContent = `Expenses: ₹${totalExpenses.toLocaleString('en-IN')}`;
+      document.getElementById('kpiTotalBills').textContent = invoices.length;
+      document.getElementById('kpiAvgTicket').textContent = `₹${avgTicket.toLocaleString('en-IN')}`;
+      document.getElementById('kpiSavingsGiven').textContent = `₹${totalSavings.toLocaleString('en-IN')}`;
+
+      // Segment Breakdown
+      const segMap = { 'He': 0, 'She': 0, 'Couple / Family': 0, 'Kids': 0 };
+      invoices.forEach(inv => {
+        segMap[inv.segment] = (segMap[inv.segment] || 0) + inv.grandTotal;
+      });
+      document.getElementById('segmentBreakdownBars').innerHTML = Object.entries(segMap).map(([seg, val]) => {
+        const pct = grossRevenue > 0 ? Math.round((val / grossRevenue) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="font-semibold">${seg}</span>
+              <span class="text-slate-400">₹${val.toLocaleString('en-IN')} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-obsidian-900 overflow-hidden">
+              <div class="h-full bg-gold-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Stylist Leaderboard
+      const stylistMap = {};
+      invoices.forEach(inv => {
+        if (!stylistMap[inv.stylist]) stylistMap[inv.stylist] = { count: 0, rev: 0 };
+        stylistMap[inv.stylist].count += 1;
+        stylistMap[inv.stylist].rev += inv.grandTotal;
+      });
+      const sortedStylists = Object.entries(stylistMap).sort((a, b) => b[1].rev - a[1].rev);
+      document.getElementById('stylistLeaderboard').innerHTML = sortedStylists.length
+        ? sortedStylists.map(([name, data], idx) => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-obsidian-900/70">
+            <span><strong>#${idx + 1} ${name}</strong> <span class="text-slate-400">(${data.count} bills)</span></span>
+            <span class="font-bold text-gold-600 dark:text-gold-400">₹${data.rev.toLocaleString('en-IN')}</span>
+          </div>
+        `).join('')
+        : `<p class="text-slate-400">No stylist data in this period</p>`;
+
+      // Top Selling Services
+      const itemMap = {};
+      invoices.forEach(inv => {
+        inv.items.forEach(it => {
+          if (!itemMap[it.name]) itemMap[it.name] = { qty: 0, rev: 0 };
+          itemMap[it.name].qty += it.qty;
+          itemMap[it.name].rev += it.price * it.qty;
+        });
+      });
+      const topItems = Object.entries(itemMap).sort((a, b) => b[1].rev - a[1].rev).slice(0, 6);
+      document.getElementById('topServicesList').innerHTML = topItems.length
+        ? topItems.map(([name, d]) => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-900/60">
+            <div class="pr-2">
+              <p class="font-bold leading-snug">${name}</p>
+              <p class="text-[11px] text-slate-400">${d.qty} sold</p>
+            </div>
+            <span class="font-bold text-emerald-500">₹${d.rev.toLocaleString('en-IN')}</span>
+          </div>
+        `).join('')
+        : `<p class="text-slate-400">No sales recorded yet.</p>`;
+
+      // Invoice History Table
+      const invQuery = document.getElementById('invoiceSearchInput').value.toLowerCase().trim();
+      const filteredInvoices = invoices.filter(i =>
+        !invQuery ||
+        i.id.toLowerCase().includes(invQuery) ||
+        i.customerName.toLowerCase().includes(invQuery) ||
+        (i.customerPhone && i.customerPhone.includes(invQuery))
+      );
+
+      document.getElementById('invoiceHistoryBody').innerHTML = filteredInvoices.map(inv => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-obsidian-900/50">
+          <td class="py-2.5 px-2 font-bold text-gold-600 dark:text-gold-400">${inv.id}</td>
+          <td class="py-2.5 px-2 text-slate-400">${new Date(inv.timestamp).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</td>
+          <td class="py-2.5 px-2 font-medium">${inv.customerName}</td>
+          <td class="py-2.5 px-2">${inv.stylist}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-obsidian-700 text-[10px] font-semibold">${inv.paymentMode}</span></td>
+          <td class="py-2.5 px-2 font-extrabold">₹${inv.grandTotal}</td>
+          <td class="py-2.5 px-2 text-right">
+            <button onclick='openReceiptModal(${JSON.stringify(inv).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-600 dark:text-gold-400 font-semibold hover:bg-gold-500 hover:text-obsidian-950 transition">View</button>
+          </td>
+        </tr>
+      `).join('');
+
+      drawRevenueBarChart();
+    }
+
+    function drawRevenueBarChart() {
+      const canvas = document.getElementById('revenueChartCanvas');
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+      const ctx = canvas.getContext('2d');
+      const isDark = document.documentElement.classList.contains('dark');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Build last 7 days buckets
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const start = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        const end = start + 86400000;
+        const total = appState.invoices
+          .filter(inv => inv.timestamp >= start && inv.timestamp < end)
+          .reduce((s, inv) => s + inv.grandTotal, 0);
+        days.push({
+          label: d.toLocaleDateString('en-IN', { weekday: 'short' }),
+          total
+        });
+      }
+
+      const maxVal = Math.max(...days.map(d => d.total), 1000);
+      const padLeft = 48, padRight = 16, padTop = 20, padBottom = 28;
+      const chartW = canvas.width - padLeft - padRight;
+      const chartH = canvas.height - padTop - padBottom;
+
+      // Grid lines
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+      ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+      ctx.lineWidth = 1;
+
+      for (let step = 0; step <= 4; step++) {
+        const y = padTop + (chartH / 4) * step;
+        const val = Math.round(maxVal - (maxVal / 4) * step);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(canvas.width - padRight, y);
+        ctx.stroke();
+        ctx.fillText('₹' + val, 4, y + 4);
+      }
+
+      // Bars
+      const slotW = chartW / days.length;
+      const barW = Math.min(38, slotW * 0.55);
+
+      days.forEach((d, idx) => {
+        const barH = (d.total / maxVal) * chartH;
+        const x = padLeft + idx * slotW + (slotW - barW) / 2;
+        const y = padTop + chartH - barH;
+
+        const grad = ctx.createLinearGradient(0, y, 0, padTop + chartH);
+        grad.addColorStop(0, '#F3D06B');
+        grad.addColorStop(1, '#B59024');
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+        ctx.textAlign = 'center';
+        ctx.fillText(d.label, x + barW / 2, canvas.height - 8);
+      });
+    }
+
+    function exportBillsCsv() {
+      const headers = ['Invoice ID', 'Date', 'Client Name', 'Phone', 'Segment', 'Stylist', 'Payment Mode', 'Regular Total', 'Savings', 'Grand Total'];
+      const rows = appState.invoices.map(inv => [
+        inv.id,
+        new Date(inv.timestamp).toLocaleDateString('en-IN'),
+        `"${inv.customerName}"`,
+        inv.customerPhone || '',
+        inv.segment,
+        `"${inv.stylist}"`,
+        inv.paymentMode,
+        inv.regularTotal,
+        inv.offerSavings + inv.extraDiscount,
+        inv.grandTotal
+      ]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `HE_AND_SHE_Salon_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      showToast('CSV Revenue Report downloaded!');
+    }
+
+    /* =====================================================================
+       OPERATIONS: QUEUE, EXPENSES, LOYALTY CRM, STAFF & BACKUP
+       ===================================================================== */
+    function renderStylistDropdowns() {
+      const sel = document.getElementById('billStylistSelect');
+      sel.innerHTML = appState.stylists.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      const tags = document.getElementById('stylistTagsContainer');
+      if (tags) {
+        tags.innerHTML = appState.stylists.map((s, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-700 text-xs font-semibold">
+            ✂️ ${s}
+            ${appState.stylists.length > 1 ? `<button onclick="removeStylist(${idx})" class="text-rose-500 hover:text-rose-400 ml-1">✕</button>` : ''}
+          </span>
+        `).join('');
+      }
+    }
+
+    function addStylist(e) {
+      e.preventDefault();
+      const input = document.getElementById('newStylistName');
+      const name = input.value.trim();
+      if (!name) return;
+      appState.stylists.push(name);
+      input.value = '';
+      saveState();
+      renderStylistDropdowns();
+      showToast(`Stylist ${name} added`);
+    }
+
+    function removeStylist(idx) {
+      appState.stylists.splice(idx, 1);
+      saveState();
+      renderStylistDropdowns();
+    }
+
+    function addAppointment(e) {
+      e.preventDefault();
+      const name = document.getElementById('apptName').value.trim();
+      const phone = document.getElementById('apptPhone').value.trim();
+      const service = document.getElementById('apptService').value.trim();
+      appState.appointments.unshift({ id: 'apt-' + Date.now(), name, phone, service, status: 'Waiting' });
+      document.getElementById('apptName').value = '';
+      document.getElementById('apptPhone').value = '';
+      document.getElementById('apptService').value = '';
+      saveState();
+      renderOperationsView();
+      showToast('Added to chair queue');
+    }
+
+    function moveQueueToBill(id) {
+      const apt = appState.appointments.find(a => a.id === id);
+      if (!apt) return;
+      document.getElementById('billCustomerName').value = apt.name;
+      document.getElementById('billCustomerPhone').value = apt.phone || '';
+      appState.appointments = appState.appointments.filter(a => a.id !== id);
+      saveState();
+      switchTab('pos');
+      showToast(`${apt.name} moved to POS billing`);
+    }
+
+    function deleteAppointment(id) {
+      appState.appointments = appState.appointments.filter(a => a.id !== id);
+      saveState();
+      renderOperationsView();
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('expTitle').value.trim();
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      if (!title || isNaN(amount)) return;
+      appState.expenses.unshift({ id: 'exp-' + Date.now(), title, amount, timestamp: Date.now() });
+      document.getElementById('expTitle').value = '';
+      document.getElementById('expAmount').value = '';
+      saveState();
+      renderOperationsView();
+      showToast('Expense recorded');
+    }
+
+    function deleteExpense(id) {
+      appState.expenses = appState.expenses.filter(e => e.id !== id);
+      saveState();
+      renderOperationsView();
+    }
+
+    function renderOperationsView() {
+      renderStylistDropdowns();
+
+      // Appointments
+      document.getElementById('appointmentListContainer').innerHTML = appState.appointments.length
+        ? appState.appointments.map(a => `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-obsidian-900/70 border border-slate-200 dark:border-obsidian-700 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold">${a.name} <span class="text-slate-400 font-normal">${a.phone ? '• ' + a.phone : ''}</span></p>
+              <p class="text-[11px] text-gold-600 dark:text-gold-400">${a.service}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveQueueToBill('${a.id}')" class="px-2.5 py-1.5 rounded-lg gold-btn text-[11px]">Move to Bill</button>
+              <button onclick="deleteAppointment('${a.id}')" class="px-2 py-1.5 rounded-lg bg-rose-500/10 text-rose-500 text-xs">✕</button>
+            </div>
+          </div>
+        `).join('')
+        : `<p class="text-xs text-slate-400 py-4 text-center">No clients currently waiting in queue.</p>`;
+
+      // Expenses
+      document.getElementById('expenseListContainer').innerHTML = appState.expenses.length
+        ? appState.expenses.map(exp => `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-900/70 flex items-center justify-between text-xs">
+            <div>
+              <p class="font-semibold">${exp.title}</p>
+              <p class="text-[10px] text-slate-400">${new Date(exp.timestamp).toLocaleDateString('en-IN')}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-rose-500">- ₹${exp.amount}</span>
+              <button onclick="deleteExpense('${exp.id}')" class="text-slate-400 hover:text-rose-500">✕</button>
+            </div>
+          </div>
+        `).join('')
+        : `<p class="text-xs text-slate-400 py-4 text-center">No expenses logged yet.</p>`;
+
+      // CRM Directory aggregated from invoices
+      const crmMap = {};
+      appState.invoices.forEach(inv => {
+        const key = inv.customerPhone || inv.customerName;
+        if (!crmMap[key]) {
+          crmMap[key] = { name: inv.customerName, phone: inv.customerPhone || '—', visits: 0, spend: 0 };
+        }
+        crmMap[key].visits += 1;
+        crmMap[key].spend += inv.grandTotal;
+      });
+      const clients = Object.values(crmMap).sort((a, b) => b.spend - a.spend);
+      document.getElementById('crmDirectoryBody').innerHTML = clients.map(c => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-obsidian-900/50">
+          <td class="py-2.5 px-2 font-bold">${c.name}</td>
+          <td class="py-2.5 px-2 text-slate-400">${c.phone}</td>
+          <td class="py-2.5 px-2">${c.visits}</td>
+          <td class="py-2.5 px-2 font-bold text-emerald-500">₹${c.spend.toLocaleString('en-IN')}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 font-bold">${Math.floor(c.spend / 100)} pts</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `HE_AND_SHE_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      showToast('Backup JSON downloaded');
+    }
+
+    function restoreJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.catalog && parsed.invoices) {
+            appState = parsed;
+            saveState();
+            renderPosCatalog();
+            renderStylistDropdowns();
+            renderOperationsView();
+            showToast('Salon data restored successfully!');
+          } else {
+            showToast('Invalid backup file format', 'error');
+          }
+        } catch (err) {
+          showToast('Error reading JSON file', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       BOOT APPLICATION ON WINDOW LOAD
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderStylistDropdowns();
+      renderPosCategories();
+      renderPosCatalog();
+      setPaymentMode('Cash');
+      renderCart();
+      switchTab('pos');
+    });
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('view-analytics').classList.contains('hidden')) {
+        drawRevenueBarChart();
+      }
+    });
+  </script>
+</body>
+</html>
