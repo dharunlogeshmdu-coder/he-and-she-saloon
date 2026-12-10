@@ -289,95 +289,69 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- =====================================================================
-       TOP NAVIGATION HEADER
+       TOP NAVIGATION HEADER (COMPACT MOBILE-FIRST WITH THREE-LINE MENU DRAWER)
        ===================================================================== -->
-  <header class="sticky top-0 z-30 theme-surface border-b px-4 py-2.5 shadow-md backdrop-blur-md">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 theme-surface border-b px-3 sm:px-5 py-2.5 shadow-md backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2.5">
       
-      <!-- Brand Identity with Custom HE & SHE Shears ("Sisur") + Comb ("Cheepu") + Silhouettes Emblem -->
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-jet-900 border-2 border-cherry-500/70 flex items-center justify-center shadow-lg shrink-0 p-1" id="brandLogoFrame">
+      <!-- Left: Three-Line Hamburger Button + Brand Emblem -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="toggleNavDrawer()" id="hamburgerMenuBtn" aria-label="Open Navigation Menu" class="p-2.5 rounded-xl theme-elevated border hover:border-cherry-500 transition shrink-0 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Custom HE & SHE Shears ("Sisur") + Comb ("Cheepu") + Silhouettes Emblem -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-jet-900 border-2 border-cherry-500/70 flex items-center justify-center shadow-lg shrink-0 p-1" id="brandLogoFrame">
           <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Precision Barber Shears / Sisur (Left Diagonal) -->
             <path d="M12 22 L42 65 L37 69 L10 26 Z" fill="#D61C26" class="svg-accent-fill"/>
             <circle cx="11" cy="18" r="5" stroke="#D61C26" stroke-width="2.2" class="svg-accent-stroke"/>
-            <!-- Fine Styling Comb / Cheepu (Right Diagonal) -->
             <path d="M108 22 L78 65 L83 69 L110 26 Z" fill="#E5E6E8"/>
             <path d="M102 28 L97 24 M97 35 L92 31 M92 42 L87 38 M87 49 L82 45" stroke="#D61C26" stroke-width="2" stroke-linecap="round" class="svg-accent-stroke"/>
-            <!-- Woman Flowing Hair & Face Silhouette (Left) -->
             <path d="M56 12 C42 16 36 30 41 42 L37 48 L41 51 L40 56 C41 60 45 61 50 60 C55 64 53 74 44 76 C35 78 30 70 33 63 C27 68 29 81 42 83 C56 85 62 72 58 58 C53 45 47 32 56 12 Z" stroke="#F8F8F8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Man Styled Pompadour & Beard Profile (Right) -->
             <path d="M58 22 C66 12 84 13 86 24 C87 29 82 31 77 29 C70 26 61 27 59 35 C58 41 61 45 64 44 C64 38 69 36 72 40 C74 44 71 49 74 52 C78 55 83 52 84 49 C84 56 80 62 74 61 C69 60 66 54 63 50 C63 59 66 68 74 71 C81 73 85 66 84 59" stroke="#D61C26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-accent-stroke"/>
             <path d="M81 32 L85 41 L80 43" stroke="#D61C26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="svg-accent-stroke"/>
-            <!-- Shoulder Arch & Signature Handlebar Mustache -->
             <path d="M22 92 C32 86 42 84 48 86" stroke="#8A8D93" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M98 92 C88 86 78 84 72 86" stroke="#8A8D93" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M60 88 C55 84 47 86 45 91 C43 95 48 98 53 96 C57 94 59 91 60 90 C61 91 63 94 67 96 C72 98 77 95 75 91 C73 86 65 84 60 88 Z" fill="#D61C26" class="svg-accent-fill"/>
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-serif font-extrabold text-lg sm:text-xl tracking-wider leading-none">
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="font-serif font-extrabold text-base sm:text-xl tracking-wider leading-none truncate">
               HE &amp; <span class="theme-accent-text">SHE</span>
             </h1>
-            <span id="headerRoleBadge" class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full theme-accent-soft border font-extrabold">POS &amp; 1-Hr Queue</span>
-            <span id="headerShopStatusPill" class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-extrabold">SHOP OPEN</span>
+            <span id="headerRoleBadge" class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full theme-accent-soft border font-extrabold">POS &amp; 1-Hr Queue</span>
+            <span id="headerShopStatusPill" class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-extrabold">OPEN</span>
           </div>
-          <p id="headerShopHoursSub" class="text-[11px] tracking-[0.14em] theme-muted uppercase font-semibold mt-0.5">Premium Salon &amp; Studio • 09:00 AM – 09:00 PM • PIN 625601</p>
+          <p id="headerShopHoursSub" class="text-[10px] sm:text-[11px] tracking-[0.08em] theme-muted uppercase font-semibold mt-0.5 truncate">09:00 AM – 09:00 PM • PIN 625601</p>
         </div>
       </div>
 
-      <!-- Primary Operator Navigation Tabs (Hidden automatically in Customer Link Mode ?book=1) -->
-      <nav id="operatorNavTabs" class="flex items-center gap-1.5 theme-elevated p-1.5 rounded-2xl border overflow-x-auto max-w-full">
-        <button onclick="switchTab('pos')" id="tab-pos" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><path d="M15 17l2 2 4-4"/>
-          </svg>
-          <span>POS Billing</span>
+      <!-- Right Compact Quick Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Quick Queue Pill (Operator View) -->
+        <button onclick="switchTab('booking')" id="headerQuickQueueBtn" class="px-2.5 py-2 rounded-xl theme-elevated border text-xs font-extrabold flex items-center gap-1.5 hover:border-cherry-500 transition">
+          <svg class="w-3.5 h-3.5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="hidden md:inline">Queue</span>
+          <span id="headerQueueBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold" style="background: var(--accent); color: var(--accent-contrast);">0</span>
         </button>
 
-        <button onclick="switchTab('booking')" id="tab-booking" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-          </svg>
-          <span>1-Hr Online Booking &amp; Live Queue</span>
-          <span id="headerQueueBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-jet-950 text-white border border-white/20">0</span>
-        </button>
-
-        <button onclick="switchTab('catalog')" id="tab-catalog" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
-          </svg>
-          <span>Services &amp; Combos</span>
-        </button>
-
-        <button onclick="switchTab('analytics')" id="tab-analytics" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/>
-          </svg>
-          <span>Analytics &amp; Bills</span>
-        </button>
-
-        <button onclick="switchTab('operations')" id="tab-operations" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/><line x1="2" y1="20" x2="22" y2="20"/>
-          </svg>
-          <span>CRM &amp; Expenses</span>
-        </button>
-      </nav>
-
-      <!-- Right Controls: Copy Customer Booking Link + Palette Switcher + Dark/Light -->
-      <div class="flex items-center gap-2">
-        <button onclick="openShareLinkModal()" id="headerShareLinkBtn" class="px-3 py-2 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5 shadow-sm">
+        <!-- Copy Customer Booking Link CTA -->
+        <button onclick="openShareLinkModal()" id="headerShareLinkBtn" class="px-2.5 sm:px-3 py-2 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5 shadow-sm">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span class="hidden sm:inline">Customer Booking Link</span>
-          <span class="sm:hidden">Live Link</span>
+          <span class="hidden sm:inline">Booking Link</span>
+          <span class="sm:hidden">Link</span>
         </button>
 
         <!-- Palette Switcher: Jet Black & Cherry Red vs Deep Cocoa & Turquoise -->
-        <button onclick="toggleLuxuryPalette()" id="paletteToggleBtn" title="Switch Luxury Color Palette" class="px-3 py-2 rounded-xl deep-pill-btn text-xs font-extrabold flex items-center gap-2 shadow-sm">
+        <button onclick="toggleLuxuryPalette()" id="paletteToggleBtn" title="Switch Luxury Color Palette" class="p-2 sm:px-3 sm:py-2 rounded-xl deep-pill-btn text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
           <span id="paletteSwatchDot" class="w-3 h-3 rounded-full bg-cherry-500 ring-2 ring-white/40"></span>
-          <span id="paletteLabel" class="hidden md:inline">Jet &amp; Cherry</span>
+          <span id="paletteLabel" class="hidden lg:inline">Jet &amp; Cherry</span>
         </button>
 
         <!-- Dark / Light Mode Toggle -->
@@ -391,68 +365,112 @@
   </header>
 
   <!-- =====================================================================
+       COLLAPSIBLE THREE-LINE (☰) SLIDE-OUT NAVIGATION DRAWER
+       ===================================================================== -->
+  <div id="navDrawerBackdrop" onclick="closeNavDrawer()" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs transition-opacity"></div>
+  <aside id="navDrawerPanel" class="fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 theme-surface border-r shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto">
+    <div>
+      <!-- Drawer Header -->
+      <div class="p-4 theme-deep-box border-b flex items-center justify-between">
+        <div>
+          <h2 class="font-serif font-extrabold text-base tracking-wider text-white">HE &amp; <span class="theme-accent-text">SHE</span></h2>
+          <p class="text-[10px] uppercase tracking-widest text-smoke-400">Salon Studio Menu</p>
+        </div>
+        <button onclick="closeNavDrawer()" aria-label="Close Menu" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition font-bold">✕</button>
+      </div>
+
+      <!-- Operator Navigation Links -->
+      <div id="drawerOperatorLinks" class="p-3.5 space-y-1.5">
+        <p class="px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-widest theme-muted">Studio Workspace</p>
+
+        <button onclick="switchTab('pos'); closeNavDrawer();" id="tab-pos" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><path d="M15 17l2 2 4-4"/>
+          </svg>
+          <span>POS Billing Counter</span>
+        </button>
+
+        <button onclick="switchTab('booking'); closeNavDrawer();" id="tab-booking" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 transition text-left">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>1-Hr Booking &amp; Queue</span>
+          </span>
+          <span id="drawerQueueBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-jet-950 text-white border border-white/20">0</span>
+        </button>
+
+        <button onclick="switchTab('catalog'); closeNavDrawer();" id="tab-catalog" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+          </svg>
+          <span>Services &amp; Combos</span>
+        </button>
+
+        <button onclick="switchTab('analytics'); closeNavDrawer();" id="tab-analytics" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/>
+          </svg>
+          <span>Analytics &amp; Bills</span>
+        </button>
+
+        <button onclick="switchTab('operations'); closeNavDrawer();" id="tab-operations" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/><line x1="2" y1="20" x2="22" y2="20"/>
+          </svg>
+          <span>CRM &amp; Expenses</span>
+        </button>
+      </div>
+
+      <!-- Customer Link Mode Info inside Drawer (when ?book=1 is active) -->
+      <div id="drawerCustomerInfo" class="hidden p-4 space-y-3">
+        <div class="p-3.5 rounded-2xl theme-deep-box border" style="border-color: var(--accent-border);">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider theme-accent-text">Online Appointment Portal</p>
+          <p class="text-xs text-smoke-200 mt-1 leading-relaxed">Reserve your dedicated 1-Hour Haircut or Grooming slot and track live chair availability.</p>
+        </div>
+        <button onclick="closeNavDrawer(); document.getElementById('obHourlySlotsGrid').scrollIntoView({behavior:'smooth'});" class="w-full py-2.5 px-3.5 rounded-xl luxury-cta-btn text-xs">
+          Select Green 1-Hr Slot
+        </button>
+        <button onclick="closeNavDrawer(); document.getElementById('liveTimingQueueList').scrollIntoView({behavior:'smooth'});" class="w-full py-2.5 px-3.5 rounded-xl deep-pill-btn text-xs font-extrabold">
+          View Live Waiting Queue
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Controls -->
+    <div class="p-4 border-t theme-divider space-y-2.5 bg-black/5 dark:bg-white/[0.02]">
+      <button onclick="closeNavDrawer(); openShareLinkModal();" id="drawerShareLinkBtn" class="w-full py-2.5 px-3 rounded-xl luxury-cta-btn text-xs flex items-center justify-center gap-2">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Share Customer Booking Link</span>
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="toggleLuxuryPalette()" class="py-2 px-2.5 rounded-xl deep-pill-btn text-[11px] font-extrabold flex items-center justify-center gap-1.5">
+          <span>Switch Theme</span>
+        </button>
+        <button onclick="toggleDarkMode()" class="py-2 px-2.5 rounded-xl theme-elevated border text-[11px] font-extrabold flex items-center justify-center gap-1.5">
+          <span>Dark / Light</span>
+        </button>
+      </div>
+      <p class="text-[10px] text-center theme-muted pt-1">Founder: Thamim • +91 86109 47770</p>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
        MAIN APPLICATION WORKSPACE
        ===================================================================== -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5">
 
     <!-- =========================================================
-         VIEW 1: POS BILLING COUNTER (OPERATOR)
+         VIEW 1: POS BILLING COUNTER
          ========================================================= -->
     <section id="view-pos" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       
-      <!-- Left Column (7 cols): Luxury Studio Hero Banner + Service & Combo Selector -->
-      <div class="lg:col-span-7 flex flex-col gap-4">
-
-        <!-- Hero Banner -->
-        <div class="relative overflow-hidden rounded-2xl luxury-hero-backdrop border theme-divider p-5 shadow-xl">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
-            <div class="space-y-2 max-w-md">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full theme-accent-soft border text-[10px] font-extrabold uppercase tracking-widest">
-                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                <span>1-Hour Slot Queue • Fast Salon Checkout</span>
-              </div>
-              <h2 class="font-serif text-xl sm:text-2xl font-extrabold tracking-wide text-white leading-tight">
-                Crafted to <span class="theme-accent-text">redefine</span> your style.
-              </h2>
-              <p class="text-xs text-smoke-400 leading-relaxed">
-                Tap services below for instant POS billing, or manage your live 1-hour online appointment queue and auto-advance chairs when haircuts finish.
-              </p>
-              <div class="pt-1 flex flex-wrap items-center gap-2">
-                <button onclick="switchTab('booking')" class="px-3.5 py-1.5 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>Live 1-Hr Queue (<span id="posHeroQueueCount">0</span>)</span>
-                </button>
-                <span id="posHeroWaitPill" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-extrabold text-emerald-400">
-                  Next Free Slot: Checking...
-                </span>
-              </div>
-            </div>
-
-            <!-- Decorative Bespoke Salon Tools Crest (Shears "Sisur" + Styling Comb "Cheepu") -->
-            <div class="shrink-0 bg-white/5 border border-white/15 rounded-2xl p-3.5 flex items-center gap-3 backdrop-blur-sm">
-              <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="46" y="10" width="12" height="60" rx="4" transform="rotate(22 46 10)" fill="#E5E6E8"/>
-                <path d="M44 20 L35 16 M41 27 L32 23 M38 34 L29 30 M35 41 L26 37 M32 48 L23 44 M29 55 L20 51" stroke="#0D0D0C" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M22 14 L56 62" stroke="#D61C26" stroke-width="3.2" stroke-linecap="round" class="svg-accent-stroke"/>
-                <path d="M56 14 L22 62" stroke="#EF2B36" stroke-width="3.2" stroke-linecap="round" class="svg-accent-stroke"/>
-                <circle cx="20" cy="64" r="6" stroke="#D61C26" stroke-width="2.6" fill="#0D0D0C" class="svg-accent-stroke"/>
-                <circle cx="58" cy="64" r="6" stroke="#EF2B36" stroke-width="2.6" fill="#0D0D0C" class="svg-accent-stroke"/>
-                <circle cx="39" cy="38" r="2.5" fill="#F8F8F8"/>
-              </svg>
-              <div class="text-left">
-                <p class="text-[10px] uppercase tracking-widest theme-accent-text font-extrabold">Studio Menu</p>
-                <p id="bannerCatalogCount" class="text-lg font-extrabold text-white leading-tight">15 Services</p>
-                <p class="text-[11px] text-smoke-400">Combos &amp; Care</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Search & Custom Charge Bar -->
-        <div class="theme-surface rounded-2xl p-3.5 border shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+      <!-- Left Column (7 cols): Search, Category Filter & 2-Column Mobile Service Grid -->
+      <div class="lg:col-span-7 flex flex-col gap-3.5">
+        <div class="theme-surface rounded-2xl p-3.5 border shadow-sm flex flex-col sm:flex-row gap-2.5 items-center justify-between">
           <div class="relative w-full sm:flex-1">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-accent-text">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
             </span>
@@ -467,12 +485,12 @@
         </div>
 
         <!-- Category Filter Pills -->
-        <div id="posCategoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <div id="posCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
           <!-- Populated dynamically -->
         </div>
 
-        <!-- Services & Combos Grid -->
-        <div id="posCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Services & Combos Grid (2 Compact Boxes Per Row on Mobile) -->
+        <div id="posCatalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
           <!-- Service & Combo cards rendered via JS -->
         </div>
       </div>
@@ -606,9 +624,9 @@
     </section>
 
     <!-- =========================================================
-         VIEW 2: 1-HOUR SLOT ONLINE BOOKING & LIVE WAITING QUEUE
+         VIEW 2: 1-HOUR SLOT ONLINE BOOKING & LIVE WAITING QUEUE (MOBILE-OPTIMIZED)
          ========================================================= -->
-    <section id="view-booking" class="hidden space-y-5">
+    <section id="view-booking" class="hidden space-y-4 sm:space-y-5 pb-16 sm:pb-4">
 
       <!-- Customer Link & Live Sync Banner (Shown in Operator View; hidden in ?book=1 customer link) -->
       <div id="operatorLiveLinkBar" class="theme-surface rounded-2xl p-4 border shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4" style="border-color: var(--accent-border);">
@@ -716,34 +734,34 @@
           </div>
         </div>
 
-        <!-- 4 Live Telemetry KPIs -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- 4 Live Telemetry KPIs (2-Column Grid on Mobile for Clean Glanceability) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           <!-- KPI 1: On Chair Now -->
-          <div class="bg-white/5 border border-cherry-500/40 rounded-xl p-3.5">
-            <p class="text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Currently On Chair</p>
-            <p id="statOnChairTitle" class="text-lg font-extrabold text-white mt-0.5">0 Customers on Chair</p>
-            <p id="statOnChairSub" class="text-xs text-cherry-400 font-semibold mt-0.5">Chair is free right now</p>
+          <div class="bg-white/5 border border-cherry-500/40 rounded-xl p-3 sm:p-3.5">
+            <p class="text-[10px] sm:text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Currently On Chair</p>
+            <p id="statOnChairTitle" class="text-sm sm:text-lg font-extrabold text-white mt-0.5 leading-snug">0 Customers on Chair</p>
+            <p id="statOnChairSub" class="text-[11px] sm:text-xs text-cherry-400 font-semibold mt-0.5 truncate">Chair is free right now</p>
           </div>
 
           <!-- KPI 2: Remaining Waiting Members -->
-          <div class="bg-white/5 border border-amber-500/40 rounded-xl p-3.5">
-            <p class="text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Remaining Waiting Queue</p>
-            <p id="statRemainingWaiting" class="text-lg font-extrabold text-amber-400 mt-0.5">0 Members Waiting</p>
-            <p id="statRemainingSub" class="text-xs text-smoke-300 mt-0.5">0 Online Booked • 0 Walk-in</p>
+          <div class="bg-white/5 border border-amber-500/40 rounded-xl p-3 sm:p-3.5">
+            <p class="text-[10px] sm:text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Waiting Queue</p>
+            <p id="statRemainingWaiting" class="text-sm sm:text-lg font-extrabold text-amber-400 mt-0.5 leading-snug">0 Members Waiting</p>
+            <p id="statRemainingSub" class="text-[11px] sm:text-xs text-smoke-300 mt-0.5 truncate">0 Online • 0 Walk-in</p>
           </div>
 
           <!-- KPI 3: When Will Be Free Next -->
-          <div class="bg-emerald-500/15 border border-emerald-500/50 rounded-xl p-3.5">
-            <p class="text-[11px] text-emerald-300 font-bold uppercase tracking-wider">When Chair Will Be Free</p>
-            <p id="statWhenFreeTime" class="text-lg font-extrabold text-emerald-400 mt-0.5">Free Now</p>
-            <p id="statWhenFreeSub" class="text-xs text-emerald-200/80 mt-0.5">Next 1-hr green slot ready</p>
+          <div class="bg-emerald-500/15 border border-emerald-500/50 rounded-xl p-3 sm:p-3.5">
+            <p class="text-[10px] sm:text-[11px] text-emerald-300 font-bold uppercase tracking-wider">When Chair Free</p>
+            <p id="statWhenFreeTime" class="text-sm sm:text-lg font-extrabold text-emerald-400 mt-0.5 leading-snug">Free Now</p>
+            <p id="statWhenFreeSub" class="text-[11px] sm:text-xs text-emerald-200/80 mt-0.5 truncate">Next 1-hr green slot ready</p>
           </div>
 
           <!-- KPI 4: Green Available 1-Hour Slots Today -->
-          <div class="rounded-xl p-3.5 shadow-lg" style="background: var(--accent); color: var(--accent-contrast);">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider opacity-90">Green Free 1-Hr Slots</p>
-            <p id="statGreenSlotsCount" class="text-lg font-extrabold mt-0.5">0 Slots Available</p>
-            <p id="statShopStatusSummary" class="text-xs font-bold mt-0.5">Shop Open • 1-Hr Gap</p>
+          <div class="rounded-xl p-3 sm:p-3.5 shadow-lg" style="background: var(--accent); color: var(--accent-contrast);">
+            <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider opacity-90">Green Free Slots</p>
+            <p id="statGreenSlotsCount" class="text-sm sm:text-lg font-extrabold mt-0.5 leading-snug">0 Slots Available</p>
+            <p id="statShopStatusSummary" class="text-[11px] sm:text-xs font-bold mt-0.5 truncate">Shop Open • 1-Hr Gap</p>
           </div>
         </div>
       </div>
@@ -1295,7 +1313,7 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: ONLINE BOOKING CONFIRMATION & 1-HOUR PASS
+       MODAL 3: ONLINE BOOKING CONFIRMATION & 1-HOUR PASS (WITH SAVE PASS BUTTON)
        ========================================================= -->
   <div id="bookingTicketModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="theme-surface rounded-2xl max-w-sm w-full border-2 shadow-2xl overflow-hidden" style="border-color: #10B981;">
@@ -1304,11 +1322,15 @@
         <button onclick="document.getElementById('bookingTicketModal').classList.add('hidden')" class="text-smoke-400 hover:text-white font-bold">✕</button>
       </div>
       <div id="bookingTicketContent" class="p-5 space-y-4 text-center"></div>
-      <div class="p-4 theme-deep-box border-t border-white/10 grid grid-cols-2 gap-2.5">
-        <button onclick="shareBookingWhatsApp()" class="py-2.5 px-3 rounded-xl luxury-cta-btn text-xs flex items-center justify-center gap-1.5">
-          <span>WhatsApp Pass</span>
+      <div class="p-3.5 sm:p-4 theme-deep-box border-t border-white/10 grid grid-cols-3 gap-2">
+        <button onclick="saveBookingPassImage()" class="py-2.5 px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-jet-950 font-extrabold text-xs flex items-center justify-center gap-1 shadow transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Save Pass</span>
         </button>
-        <button onclick="document.getElementById('bookingTicketModal').classList.add('hidden')" class="py-2.5 px-3 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20">
+        <button onclick="shareBookingWhatsApp()" class="py-2.5 px-2.5 rounded-xl luxury-cta-btn text-xs flex items-center justify-center gap-1">
+          <span>WhatsApp</span>
+        </button>
+        <button onclick="document.getElementById('bookingTicketModal').classList.add('hidden')" class="py-2.5 px-2.5 rounded-xl bg-white/10 text-white font-bold text-xs hover:bg-white/20">
           Done
         </button>
       </div>
@@ -1916,47 +1938,69 @@
     }
 
     /* =====================================================================
-       CUSTOMER BOOKING LINK (?book=1) & LINK SHARING
+       THREE-LINE MENU DRAWER & CUSTOMER LINK (?book=1)
        ===================================================================== */
-    function getCustomerBookingUrl() {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('book', '1');
-        return url.toString();
-      } catch (e) {
-        return window.location.href.split('?')[0] + '?book=1';
+    function toggleNavDrawer() {
+      const panel = document.getElementById('navDrawerPanel');
+      const isClosed = panel.classList.contains('-translate-x-full');
+      if (isClosed) {
+        openNavDrawer();
+      } else {
+        closeNavDrawer();
       }
+    }
+
+    function openNavDrawer() {
+      document.getElementById('navDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('navDrawerPanel').classList.remove('-translate-x-full');
+    }
+
+    function closeNavDrawer() {
+      document.getElementById('navDrawerBackdrop').classList.add('hidden');
+      document.getElementById('navDrawerPanel').classList.add('-translate-x-full');
+    }
+
+    function getCustomerBookingUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('book', '1');
+      return url.toString();
     }
 
     function populateShareUrlInputs() {
       const link = getCustomerBookingUrl();
-      const barInput = document.getElementById('customerShareUrlInput');
-      const modalInput = document.getElementById('modalShareUrlField');
-      if (barInput) barInput.value = link;
-      if (modalInput) modalInput.value = link;
+      const input1 = document.getElementById('customerShareUrlInput');
+      const input2 = document.getElementById('modalShareUrlField');
+      if (input1) input1.value = link;
+      if (input2) input2.value = link;
+    }
+
+    function copyTextSafely(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Customer Online Booking Link copied!');
+      } catch (err) {
+        showToast('Could not copy link automatically', 'error');
+      }
+      document.body.removeChild(temp);
     }
 
     function copyCustomerBookingLink() {
-      const link = getCustomerBookingUrl();
-      const tempInput = document.createElement('input');
-      tempInput.value = link;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Customer Online Booking Link copied!');
+      populateShareUrlInputs();
+      copyTextSafely(getCustomerBookingUrl());
     }
 
     function shareCustomerLinkWhatsApp() {
       const link = getCustomerBookingUrl();
-      const metrics = computeLiveQueueTimings();
       const msg = [
         `*HE & SHE PREMIUM SALON & STUDIO*`,
-        `Check live waiting queue & book your 1-Hour Haircut / Grooming Slot online:`,
-        `${link}`,
-        `• Currently Waiting: ${metrics.waiting.length} member(s)`,
-        `• Next Free Chair: ${metrics.nextFreeSlotLabel}`,
-        `Location: PIN 625601 | Ph: +91 86109 47770`
+        `Check live chair status & book your dedicated 1-Hour Slot online:`,
+        link
       ].join('\n');
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -1973,7 +2017,16 @@
     function applyCustomerViewLayout() {
       const customerMode = isCustomerViewActive();
 
-      document.getElementById('operatorNavTabs').classList.toggle('hidden', customerMode);
+      const drawerOpLinks = document.getElementById('drawerOperatorLinks');
+      const drawerCustInfo = document.getElementById('drawerCustomerInfo');
+      const drawerShareBtn = document.getElementById('drawerShareLinkBtn');
+      const quickQueueBtn = document.getElementById('headerQuickQueueBtn');
+
+      if (drawerOpLinks) drawerOpLinks.classList.toggle('hidden', customerMode);
+      if (drawerCustInfo) drawerCustInfo.classList.toggle('hidden', !customerMode);
+      if (drawerShareBtn) drawerShareBtn.classList.toggle('hidden', isDedicatedCustomerLink);
+      if (quickQueueBtn) quickQueueBtn.classList.toggle('hidden', customerMode);
+
       document.getElementById('headerShareLinkBtn').classList.toggle('hidden', isDedicatedCustomerLink);
       document.getElementById('operatorLiveLinkBar').classList.toggle('hidden', customerMode);
       document.getElementById('operatorShopHoursPanel').classList.toggle('hidden', customerMode);
@@ -2105,6 +2158,9 @@
     function updateHeaderQueueBadge() {
       const badge = document.getElementById('headerQueueBadge');
       if (badge) badge.textContent = appState.appointments.length;
+
+      const drawerBadge = document.getElementById('drawerQueueBadge');
+      if (drawerBadge) drawerBadge.textContent = appState.appointments.length;
 
       const heroQueueCount = document.getElementById('posHeroQueueCount');
       if (heroQueueCount) heroQueueCount.textContent = appState.appointments.length;
@@ -2417,17 +2473,138 @@
       window.open(`https://wa.me/${phoneParam}?text=${encodeURIComponent(lines)}`, '_blank');
     }
 
-    /* =====================================================================
-       OPERATOR "FINISH & BILL" AUTO-ADVANCE QUEUE ENGINE
-       ===================================================================== */
-    function seatClientInChair(id) {
-      const apt = appState.appointments.find(a => a.id === id);
-      if (!apt) return;
-      apt.status = 'In Chair';
-      apt.startedAt = Date.now();
-      saveState();
-      renderOnlineBookingView();
-      showToast(`${apt.name} (#${apt.token}) is now ON CHAIR!`);
+    /* Generate High-Resolution Luxury Salon Pass PNG & Download */
+    function saveBookingPassImage() {
+      if (!activeTicketBooking) return;
+      const b = activeTicketBooking;
+      const metrics = computeLiveQueueTimings();
+      const c = getActiveColors();
+
+      const canvas = document.createElement('canvas');
+      const w = 720;
+      const h = 920;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      // Outer Dark Luxury Card Background
+      ctx.fillStyle = c.deepBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Emerald Outer Border Frame
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 8;
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(22, 22, w - 44, h - 44, 34);
+        ctx.stroke();
+      } else {
+        ctx.strokeRect(22, 22, w - 44, h - 44);
+      }
+
+      // Top Header Bar
+      ctx.fillStyle = '#10B981';
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('1-HOUR SLOT CONFIRMED', 56, 84);
+
+      ctx.fillStyle = c.lightText;
+      ctx.textAlign = 'right';
+      ctx.font = '800 22px "Cinzel", serif';
+      ctx.fillText('HE & SHE SALON', w - 56, 84);
+
+      // Divider
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(48, 112);
+      ctx.lineTo(w - 48, 112);
+      ctx.stroke();
+
+      // Status Pill
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.5)';
+      ctx.lineWidth = 2;
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(w / 2 - 165, 148, 330, 46, 23);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#34D399';
+      ctx.textAlign = 'center';
+      ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('1-HOUR SLOT RESERVED', w / 2, 178);
+
+      // Booking Token Label & Big Number
+      ctx.fillStyle = c.mutedText;
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('BOOKING TOKEN', w / 2, 252);
+
+      ctx.fillStyle = '#34D399';
+      ctx.font = '800 78px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`#${b.token}`, w / 2, 334);
+
+      // Details Inner Card
+      const boxX = 56, boxY = 382, boxW = w - 112, boxH = 340;
+      ctx.fillStyle = c.deepCard;
+      ctx.strokeStyle = c.accent;
+      ctx.lineWidth = 2.5;
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 24);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.strokeRect(boxX, boxY, boxW, boxH);
+      }
+
+      const rows = [
+        { label: 'Customer:', value: b.name, valColor: c.lightText },
+        { label: '1-Hour Slot:', value: b.slotLabel, valColor: '#34D399' },
+        { label: 'Service:', value: b.service.length > 28 ? b.service.slice(0, 26) + '…' : b.service, valColor: c.lightText },
+        { label: 'Stylist:', value: b.stylist, valColor: c.lightText },
+        { label: 'Live Queue Status:', value: `${metrics.inChair.length} On Chair • ${metrics.waiting.length} Waiting`, valColor: c.lightText }
+      ];
+
+      rows.forEach((row, idx) => {
+        const y = boxY + 56 + idx * 60;
+        if (idx === 4) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(boxX + 24, y - 34);
+          ctx.lineTo(boxX + boxW - 24, y - 34);
+          ctx.stroke();
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = c.mutedText;
+        ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(row.label, boxX + 28, y);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = row.valColor;
+        ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(row.value, boxX + boxW - 28, y);
+      });
+
+      // Salon Footer Info
+      ctx.textAlign = 'center';
+      ctx.fillStyle = c.lightText;
+      ctx.font = '700 20px "Cinzel", serif';
+      ctx.fillText('HE & SHE PREMIUM SALON & STUDIO', w / 2, 795);
+
+      ctx.fillStyle = c.mutedText;
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Ph: +91 86109 47770 • PIN: 625601 • @he_she_salons', w / 2, 832);
+
+      // Trigger PNG Download
+      const link = document.createElement('a');
+      link.download = `HE_SHE_Pass_${b.token}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`Pass #${b.token} saved as PNG image!`);
     }
 
     function finishAndBillCustomer(id) {
@@ -2491,6 +2668,22 @@
       updateHeaderQueueBadge();
       renderOnlineBookingView();
       showToast('Booking removed & 1-hour slot freed (Green)');
+    }
+
+    function seatClientInChair(id) {
+      const target = appState.appointments.find(a => a.id === id);
+      if (!target) return;
+      appState.appointments.forEach(a => {
+        if (a.id === id) {
+          a.status = 'In Chair';
+          a.startedAt = Date.now();
+        } else if (a.status === 'In Chair') {
+          a.status = 'Waiting';
+        }
+      });
+      saveState();
+      renderOnlineBookingView();
+      showToast(`${target.name} is now seated ON CHAIR`);
     }
 
     function renderLiveTimingQueue(metrics) {
@@ -2628,39 +2821,39 @@
         const discountPct = hasDiscount ? Math.round(((item.regularPrice - item.offerPrice) / item.regularPrice) * 100) : 0;
 
         return `
-          <div onclick="addToCart('${item.id}')" class="group cursor-pointer theme-surface rounded-2xl overflow-hidden border transition-all duration-200 shadow-sm hover:shadow-xl hover:-translate-y-0.5 flex flex-col justify-between" style="${item.isCombo ? 'border-color: var(--accent-border);' : ''}">
-            <div class="relative h-20 w-full overflow-hidden border-b theme-divider">
+          <div onclick="addToCart('${item.id}')" class="group cursor-pointer theme-surface rounded-2xl overflow-hidden border transition-all duration-200 shadow-sm hover:shadow-xl active:scale-[0.98] flex flex-col justify-between" style="${item.isCombo ? 'border-color: var(--accent-border);' : ''}">
+            <div class="relative h-14 sm:h-20 w-full overflow-hidden border-b theme-divider">
               ${getServiceArtworkSVG(item.artwork, item.isCombo)}
-              <div class="absolute top-2 left-2.5 flex items-center gap-1.5">
-                <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md backdrop-blur-md" style="${item.isCombo ? 'background: var(--accent); color: var(--accent-contrast);' : 'background: rgba(13,13,12,0.85); color: #F8F8F8; border: 1px solid rgba(255,255,255,0.18);'}">
-                  ${item.isCombo ? 'COMBO OFFER' : item.category}
+              <div class="absolute top-1.5 left-1.5 sm:top-2 sm:left-2.5 flex items-center gap-1">
+                <span class="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded backdrop-blur-md" style="${item.isCombo ? 'background: var(--accent); color: var(--accent-contrast);' : 'background: rgba(13,13,12,0.85); color: #F8F8F8; border: 1px solid rgba(255,255,255,0.18);'}">
+                  ${item.isCombo ? 'COMBO' : item.category.split(' ')[0]}
                 </span>
               </div>
               ${hasDiscount ? `
-                <span class="absolute top-2 right-2.5 text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow" style="background: var(--accent); color: var(--accent-contrast);">
+                <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2.5 text-[8px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded shadow" style="background: var(--accent); color: var(--accent-contrast);">
                   ${discountPct}% OFF
                 </span>
               ` : ''}
             </div>
 
-            <div class="p-3.5 flex-1 flex flex-col justify-between">
+            <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <h4 class="font-extrabold text-sm leading-snug group-hover:opacity-90 transition">${item.name}</h4>
+                <h4 class="font-extrabold text-xs sm:text-sm leading-snug line-clamp-2 group-hover:opacity-90 transition">${item.name}</h4>
                 ${item.tagline
-                  ? `<p class="text-[11px] theme-muted mt-1 line-clamp-2">${item.tagline}</p>`
-                  : `<p class="text-[11px] theme-muted mt-1 flex items-center gap-1">
-                      <svg class="w-3 h-3 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      <span>${item.duration || 60} mins slot</span>
+                  ? `<p class="text-[10px] sm:text-[11px] theme-muted mt-1 line-clamp-1 sm:line-clamp-2">${item.tagline}</p>`
+                  : `<p class="text-[10px] sm:text-[11px] theme-muted mt-1 flex items-center gap-1">
+                      <svg class="w-3 h-3 theme-accent-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      <span>${item.duration || 60}m slot</span>
                     </p>`}
               </div>
 
-              <div class="pt-3 mt-3 border-t theme-divider flex items-center justify-between">
-                <div class="flex items-baseline gap-1.5">
-                  <span class="text-base font-extrabold theme-accent-text">₹${effectivePrice}</span>
-                  ${hasDiscount ? `<span class="text-xs line-through theme-muted">₹${item.regularPrice}</span>` : ''}
+              <div class="pt-2 mt-2 sm:pt-3 sm:mt-3 border-t theme-divider flex items-center justify-between gap-1">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm sm:text-base font-extrabold theme-accent-text">₹${effectivePrice}</span>
+                  ${hasDiscount ? `<span class="text-[10px] sm:text-xs line-through theme-muted">₹${item.regularPrice}</span>` : ''}
                 </div>
-                <span class="px-3 py-1 rounded-xl deep-pill-btn text-xs font-extrabold transition flex items-center gap-1">
-                  <span>+ Add</span>
+                <span class="px-2 py-1 sm:px-3 sm:py-1 rounded-lg sm:rounded-xl deep-pill-btn text-[10px] sm:text-xs font-extrabold transition shrink-0">
+                  + Add
                 </span>
               </div>
             </div>
