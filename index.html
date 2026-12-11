@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" data-palette="jet-cherry">
+<html lang="en" class="dark" data-palette="jet-cherry" data-font="editorial">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,15 +7,16 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Load Luxury Display & UI Fonts: Cinzel, Cormorant Garamond, Space Grotesk, Plus Jakarta Sans & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Cinzel"', 'serif'],
+            sans: ['var(--font-ui)', '"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            serif: ['var(--font-display)', '"Cinzel"', 'serif'],
           },
           colors: {
             jet: {
@@ -58,6 +59,12 @@
               500: '#19D3C5',
               600: '#12B5A8',
               700: '#0D8E84',
+            },
+            volt: {
+              300: '#D9FF70',
+              400: '#C4F83E',
+              500: '#AEE619',
+              600: '#8AB80E',
             }
           }
         }
@@ -66,9 +73,32 @@
   </script>
   <style>
     /* =====================================================================
-       DUAL LUXURY PALETTE VARIABLES:
+       TYPOGRAPHY & FONT PAIRING TOKENS (FIXED & ANTI-ALIASED)
+       ===================================================================== */
+    :root,
+    html[data-font="editorial"] {
+      --font-display: "Cinzel", Georgia, serif;
+      --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --display-tracking: 0.05em;
+    }
+
+    html[data-font="modern-luxury"] {
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-ui: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --display-tracking: 0.02em;
+    }
+
+    html[data-font="tech-pos"] {
+      --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      --font-ui: "Plus Jakarta Sans", "Inter", sans-serif;
+      --display-tracking: -0.01em;
+    }
+
+    /* =====================================================================
+       TRIPLE LUXURY PALETTE VARIABLES:
        1) Jet Black (#0D0D0C) + Smoke Grey (#8A8D93) + Cherry Red (#D61C26)
        2) Deep Cocoa (#281710) + Warm Sand (#EADBC8) + Bright Turquoise (#19D3C5)
+       3) Obsidian Carbon (#0B0D0C) + Frosted Glass + Electric Volt (#B9F227)
        ===================================================================== */
     :root,
     html[data-palette="jet-cherry"] {
@@ -77,12 +107,16 @@
       --bg-elevated: #E5E6E8;
       --bg-deep: #0D0D0C;
       --bg-deep-card: #161615;
+      --glass-sidebar-bg: rgba(255, 255, 255, 0.78);
+      --glass-sidebar-border: rgba(13, 13, 12, 0.12);
+      --glass-pill-active: rgba(214, 28, 38, 0.14);
+      --glass-hover: rgba(13, 13, 12, 0.06);
       --border-subtle: #D1D3D8;
       --border-deep: #2A2A28;
       --text-primary: #0D0D0C;
-      --text-secondary: #64676C;
+      --text-secondary: #5E6166;
       --text-on-deep: #F8F8F8;
-      --text-muted-deep: #8A8D93;
+      --text-muted-deep: #9CA0A6;
       --accent: #D61C26;
       --accent-hover: #EF2B36;
       --accent-dark: #941017;
@@ -98,12 +132,16 @@
       --bg-elevated: #222220;
       --bg-deep: #070706;
       --bg-deep-card: #161615;
+      --glass-sidebar-bg: rgba(24, 24, 23, 0.72);
+      --glass-sidebar-border: rgba(255, 255, 255, 0.12);
+      --glass-pill-active: rgba(255, 255, 255, 0.12);
+      --glass-hover: rgba(255, 255, 255, 0.07);
       --border-subtle: #2A2A28;
       --border-deep: #2E2E2B;
       --text-primary: #F8F8F8;
-      --text-secondary: #8A8D93;
+      --text-secondary: #9CA0A6;
       --text-on-deep: #F8F8F8;
-      --text-muted-deep: #8A8D93;
+      --text-muted-deep: #9CA0A6;
       --accent: #D61C26;
       --accent-hover: #EF2B36;
       --accent-dark: #941017;
@@ -119,6 +157,10 @@
       --bg-elevated: #DCC7AE;
       --bg-deep: #281710;
       --bg-deep-card: #341E15;
+      --glass-sidebar-bg: rgba(245, 236, 224, 0.80);
+      --glass-sidebar-border: rgba(40, 23, 16, 0.14);
+      --glass-pill-active: rgba(25, 211, 197, 0.22);
+      --glass-hover: rgba(40, 23, 16, 0.06);
       --border-subtle: #C5AC8E;
       --border-deep: #46291D;
       --text-primary: #281710;
@@ -129,8 +171,8 @@
       --accent-hover: #3CE0D3;
       --accent-dark: #0D8E84;
       --accent-contrast: #281710;
-      --accent-soft: rgba(25, 211, 197, 0.16);
-      --accent-border: rgba(25, 211, 197, 0.5);
+      --accent-soft: rgba(25, 211, 197, 0.18);
+      --accent-border: rgba(25, 211, 197, 0.52);
       --accent-glow: rgba(25, 211, 197, 0.42);
     }
 
@@ -140,6 +182,10 @@
       --bg-elevated: #46291D;
       --bg-deep: #1A0E09;
       --bg-deep-card: #341E15;
+      --glass-sidebar-bg: rgba(38, 22, 15, 0.74);
+      --glass-sidebar-border: rgba(234, 219, 200, 0.15);
+      --glass-pill-active: rgba(25, 211, 197, 0.18);
+      --glass-hover: rgba(234, 219, 200, 0.08);
       --border-subtle: #46291D;
       --border-deep: #5C3728;
       --text-primary: #EADBC8;
@@ -155,9 +201,98 @@
       --accent-glow: rgba(25, 211, 197, 0.42);
     }
 
+    /* 3) Obsidian Carbon + Frosted Glass + Electric Volt (Inspired by Frosted Glass Sidebar) */
+    html[data-palette="obsidian-volt"] {
+      --bg-page: #EFF2EC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E3E8DE;
+      --bg-deep: #111310;
+      --bg-deep-card: #1A1D18;
+      --glass-sidebar-bg: rgba(255, 255, 255, 0.78);
+      --glass-sidebar-border: rgba(17, 19, 16, 0.12);
+      --glass-pill-active: rgba(185, 242, 39, 0.28);
+      --glass-hover: rgba(17, 19, 16, 0.06);
+      --border-subtle: #CFD6C9;
+      --border-deep: #2B3028;
+      --text-primary: #111310;
+      --text-secondary: #535A4E;
+      --text-on-deep: #F6F8F4;
+      --text-muted-deep: #9DA696;
+      --accent: #9CD60E;
+      --accent-hover: #B9F227;
+      --accent-dark: #74A304;
+      --accent-contrast: #111310;
+      --accent-soft: rgba(185, 242, 39, 0.20);
+      --accent-border: rgba(156, 214, 14, 0.55);
+      --accent-glow: rgba(185, 242, 39, 0.45);
+    }
+
+    html.dark[data-palette="obsidian-volt"] {
+      --bg-page: #0B0D0A;
+      --bg-surface: #141713;
+      --bg-elevated: #1E221C;
+      --bg-deep: #070806;
+      --bg-deep-card: #141713;
+      --glass-sidebar-bg: rgba(28, 31, 26, 0.68);
+      --glass-sidebar-border: rgba(255, 255, 255, 0.13);
+      --glass-pill-active: rgba(255, 255, 255, 0.11);
+      --glass-hover: rgba(255, 255, 255, 0.07);
+      --border-subtle: #272C24;
+      --border-deep: #2D3329;
+      --text-primary: #F5F7F3;
+      --text-secondary: #9DA696;
+      --text-on-deep: #F5F7F3;
+      --text-muted-deep: #9DA696;
+      --accent: #B9F227;
+      --accent-hover: #CEFF52;
+      --accent-dark: #8AB80E;
+      --accent-contrast: #111310;
+      --accent-soft: rgba(185, 242, 39, 0.16);
+      --accent-border: rgba(185, 242, 39, 0.48);
+      --accent-glow: rgba(185, 242, 39, 0.40);
+    }
+
+    /* =====================================================================
+       GLOBAL FONT FIXES & CRISP TYPOGRAPHY HIERARCHY
+       ===================================================================== */
+    html {
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
+      font-family: var(--font-ui);
+      line-height: 1.45;
+    }
+
+    .font-serif {
+      font-family: var(--font-display) !important;
+      letter-spacing: var(--display-tracking);
+    }
+
+    .font-sans {
+      font-family: var(--font-ui) !important;
+    }
+
+    /* Tabular numbers prevent layout shifting on prices, queue timers & KPI counters */
+    .tabular-nums,
+    #summaryGrandTotal,
+    #summaryRegularTotal,
+    #summaryOfferSavings,
+    #summaryAdjTotal,
+    #kpiRevenue,
+    #kpiNetProfit,
+    #kpiTotalBills,
+    #kpiAvgTicket,
+    #kpiSavingsGiven,
+    #headerQueueBadge,
+    #sidebarQueueBadgeExpanded,
+    #sidebarQueueDotCollapsed {
+      font-variant-numeric: tabular-nums;
     }
 
     .theme-surface {
@@ -173,6 +308,7 @@
       background-color: var(--bg-page);
       border-color: var(--border-subtle);
       color: var(--text-primary);
+      font-family: var(--font-ui);
     }
     .theme-input:focus {
       outline: none;
@@ -199,7 +335,162 @@
       border-color: var(--border-subtle);
     }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    /* =====================================================================
+       FROSTED GLASS FLOATING SIDEBAR (INSPIRED BY CLEVR AI / NUVIO GLASS UI)
+       ===================================================================== */
+    .frosted-glass-dock {
+      background: var(--glass-sidebar-bg);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--glass-sidebar-border);
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .frosted-glass-card {
+      background: var(--glass-sidebar-bg);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid var(--glass-sidebar-border);
+    }
+
+    /* Desktop Floating Rail Collapsed (68px) vs Expanded (268px) */
+    @media (min-width: 768px) {
+      #floatingGlassSidebar {
+        width: 68px;
+        transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      }
+      #floatingGlassSidebar.sidebar-expanded {
+        width: 268px;
+      }
+      #floatingGlassSidebar:not(.sidebar-expanded) .sb-expanded-only {
+        display: none !important;
+      }
+      #floatingGlassSidebar.sidebar-expanded .sb-collapsed-only {
+        display: none !important;
+      }
+      #floatingGlassSidebar:not(.sidebar-expanded) .sb-nav-item {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 9999px;
+      }
+      #floatingGlassSidebar.sidebar-expanded .sb-nav-item {
+        justify-content: flex-start;
+        padding-left: 14px;
+        padding-right: 14px;
+        height: 42px;
+        border-radius: 14px;
+      }
+
+      /* Workspace left offset synced to sidebar width */
+      #appWorkspaceShell {
+        padding-left: 88px;
+        transition: padding-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      body.sidebar-is-expanded #appWorkspaceShell {
+        padding-left: 288px;
+      }
+      body.customer-preview-active #appWorkspaceShell {
+        padding-left: 0 !important;
+      }
+    }
+
+    .sb-nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .sb-nav-item:hover {
+      background: var(--glass-hover);
+    }
+
+    .sb-nav-item.sb-active {
+      background: var(--glass-pill-active);
+      border-color: var(--glass-sidebar-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.12);
+      font-weight: 700;
+    }
+
+    .sb-nav-item.sb-active .sb-icon {
+      color: var(--accent);
+    }
+
+    /* Floating Glass Tooltip on Hover when Collapsed */
+    .sb-tooltip {
+      position: absolute;
+      left: 58px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-6px);
+      background: var(--glass-sidebar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-sidebar-border);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      transition: all 0.18s ease;
+      z-index: 60;
+    }
+
+    #floatingGlassSidebar:not(.sidebar-expanded) .sb-nav-item:hover .sb-tooltip,
+    #floatingGlassSidebar:not(.sidebar-expanded) .sb-tool-btn:hover .sb-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+    #floatingGlassSidebar.sidebar-expanded .sb-tooltip {
+      display: none !important;
+    }
+
+    /* iOS-style Night Mode Switch in Frosted Sidebar */
+    .glass-toggle-track {
+      width: 40px;
+      height: 22px;
+      border-radius: 9999px;
+      background: rgba(138, 141, 147, 0.35);
+      border: 1px solid var(--glass-sidebar-border);
+      position: relative;
+      transition: background 0.25s ease;
+      cursor: pointer;
+    }
+    html.dark .glass-toggle-track {
+      background: var(--accent);
+    }
+    .glass-toggle-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark .glass-toggle-thumb {
+      transform: translateX(18px);
+      background: var(--accent-contrast);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--accent-border); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
@@ -289,927 +580,1131 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- =====================================================================
-       TOP NAVIGATION HEADER (COMPACT MOBILE-FIRST WITH THREE-LINE MENU DRAWER)
+       FROSTED GLASS FLOATING SIDEBAR (COLLAPSIBLE RAIL <-> EXPANDED PANEL)
+       Inspired by Modern Frosted Glass Dock UI
        ===================================================================== -->
-  <header class="sticky top-0 z-30 theme-surface border-b px-3 sm:px-5 py-2.5 shadow-md backdrop-blur-md">
-    <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2.5">
-      
-      <!-- Left: Three-Line Hamburger Button + Brand Emblem -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button onclick="toggleNavDrawer()" id="hamburgerMenuBtn" aria-label="Open Navigation Menu" class="p-2.5 rounded-xl theme-elevated border hover:border-cherry-500 transition shrink-0 flex items-center justify-center shadow-sm">
-          <svg class="w-5 h-5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
+  <div id="mobileGlassBackdrop" onclick="closeMobileGlassSidebar()" class="fixed inset-0 z-40 hidden md:hidden bg-black/70 backdrop-blur-xs transition-opacity"></div>
 
-        <!-- Custom HE & SHE Shears ("Sisur") + Comb ("Cheepu") + Silhouettes Emblem -->
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-jet-900 border-2 border-cherry-500/70 flex items-center justify-center shadow-lg shrink-0 p-1" id="brandLogoFrame">
-          <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 22 L42 65 L37 69 L10 26 Z" fill="#D61C26" class="svg-accent-fill"/>
-            <circle cx="11" cy="18" r="5" stroke="#D61C26" stroke-width="2.2" class="svg-accent-stroke"/>
-            <path d="M108 22 L78 65 L83 69 L110 26 Z" fill="#E5E6E8"/>
-            <path d="M102 28 L97 24 M97 35 L92 31 M92 42 L87 38 M87 49 L82 45" stroke="#D61C26" stroke-width="2" stroke-linecap="round" class="svg-accent-stroke"/>
-            <path d="M56 12 C42 16 36 30 41 42 L37 48 L41 51 L40 56 C41 60 45 61 50 60 C55 64 53 74 44 76 C35 78 30 70 33 63 C27 68 29 81 42 83 C56 85 62 72 58 58 C53 45 47 32 56 12 Z" stroke="#F8F8F8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M58 22 C66 12 84 13 86 24 C87 29 82 31 77 29 C70 26 61 27 59 35 C58 41 61 45 64 44 C64 38 69 36 72 40 C74 44 71 49 74 52 C78 55 83 52 84 49 C84 56 80 62 74 61 C69 60 66 54 63 50 C63 59 66 68 74 71 C81 73 85 66 84 59" stroke="#D61C26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-accent-stroke"/>
-            <path d="M81 32 L85 41 L80 43" stroke="#D61C26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="svg-accent-stroke"/>
-            <path d="M22 92 C32 86 42 84 48 86" stroke="#8A8D93" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M98 92 C88 86 78 84 72 86" stroke="#8A8D93" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M60 88 C55 84 47 86 45 91 C43 95 48 98 53 96 C57 94 59 91 60 90 C61 91 63 94 67 96 C72 98 77 95 75 91 C73 86 65 84 60 88 Z" fill="#D61C26" class="svg-accent-fill"/>
-          </svg>
+  <aside id="floatingGlassSidebar" aria-label="Salon Workspace Sidebar" class="frosted-glass-dock fixed top-3 bottom-3 left-3 z-50 rounded-[32px] flex flex-col justify-between py-3.5 px-2.5 select-none transform -translate-x-[120%] md:translate-x-0 transition-transform duration-300">
+    
+    <!-- Floating Circular Collapse / Expand Chevron Pill on Right Edge (Desktop) -->
+    <button onclick="toggleGlassSidebar()" id="sidebarChevronBtn" title="Expand / Collapse Sidebar" class="hidden md:flex items-center justify-center w-6 h-6 rounded-full bg-white text-jet-950 shadow-lg border border-black/15 hover:scale-110 active:scale-95 transition-transform absolute -right-3 top-6 z-50 cursor-pointer">
+      <svg id="sidebarChevronIcon" class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+
+    <!-- TOP SECTION: Brand Header + Quick Search -->
+    <div class="space-y-3">
+      <!-- Brand Identity Header -->
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Accent Brand Emblem Circle -->
+          <div onclick="toggleGlassSidebar()" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md cursor-pointer transition-transform hover:scale-105" style="background: var(--accent); color: var(--accent-contrast);">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div class="sb-expanded-only min-w-0">
+            <h2 class="font-serif font-extrabold text-sm tracking-wider leading-tight truncate">HE &amp; <span class="theme-accent-text">SHE</span></h2>
+            <p class="text-[11px] theme-muted truncate">Luxury POS &amp; 1-Hr Studio</p>
+          </div>
         </div>
 
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="font-serif font-extrabold text-base sm:text-xl tracking-wider leading-none truncate">
-              HE &amp; <span class="theme-accent-text">SHE</span>
-            </h1>
-            <span id="headerRoleBadge" class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full theme-accent-soft border font-extrabold">POS &amp; 1-Hr Queue</span>
-            <span id="headerShopStatusPill" class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-extrabold">OPEN</span>
-          </div>
-          <p id="headerShopHoursSub" class="text-[10px] sm:text-[11px] tracking-[0.08em] theme-muted uppercase font-semibold mt-0.5 truncate">09:00 AM – 09:00 PM • PIN 625601</p>
+        <!-- Mobile Close Button -->
+        <button onclick="closeMobileGlassSidebar()" class="md:hidden p-1.5 rounded-full theme-elevated text-xs font-bold">✕</button>
+      </div>
+
+      <!-- Search Tools Bar (Collapsed Icon vs Expanded Input with ⌘K badge) -->
+      <div>
+        <!-- Collapsed Search Trigger -->
+        <button onclick="expandAndFocusSidebarSearch()" class="sb-collapsed-only sb-tool-btn relative w-10 h-10 mx-auto rounded-full flex items-center justify-center hover:bg-white/10 transition">
+          <svg class="w-4 h-4 theme-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="sb-tooltip">Quick Jump (⌘K)</span>
+        </button>
+
+        <!-- Expanded Search Input -->
+        <div class="sb-expanded-only relative px-1">
+          <svg class="w-3.5 h-3.5 theme-muted absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="sidebarQuickSearchInput" oninput="filterSidebarNavItems(this.value)" placeholder="Search views..." class="w-full pl-8 pr-11 py-2 rounded-2xl text-xs bg-black/10 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 focus:outline-none focus:border-current" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-black/10 dark:bg-white/10 theme-muted">⌘K</span>
         </div>
       </div>
 
-      <!-- Right Compact Quick Action Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Quick Queue Pill (Operator View) -->
-        <button onclick="switchTab('booking')" id="headerQuickQueueBtn" class="px-2.5 py-2 rounded-xl theme-elevated border text-xs font-extrabold flex items-center gap-1.5 hover:border-cherry-500 transition">
-          <svg class="w-3.5 h-3.5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span class="hidden md:inline">Queue</span>
-          <span id="headerQueueBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold" style="background: var(--accent); color: var(--accent-contrast);">0</span>
+      <!-- Divider Line -->
+      <div class="h-px mx-2 bg-black/10 dark:bg-white/10"></div>
+
+      <!-- MAIN NAVIGATION GROUP -->
+      <div class="space-y-1">
+        <p class="sb-expanded-only px-3.5 pb-1 text-[10px] font-extrabold uppercase tracking-widest theme-muted">Main</p>
+
+        <!-- 1-Hr Booking & Live Queue -->
+        <button onclick="switchTab('booking'); closeMobileGlassSidebar();" id="tab-booking" data-label="1-Hr Booking & Queue" class="sb-nav-item w-full cursor-pointer">
+          <span class="sb-icon relative flex items-center justify-center shrink-0">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <!-- Collapsed Live Notification Dot -->
+            <span id="sidebarQueueDotCollapsed" class="sb-collapsed-only absolute -top-1 -right-1 w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+          </span>
+          <span class="sb-expanded-only flex-1 text-left truncate">1-Hr Booking &amp; Queue</span>
+          <span id="sidebarQueueBadgeExpanded" class="sb-expanded-only px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background: var(--accent); color: var(--accent-contrast);">0</span>
+          <span class="sb-tooltip">1-Hr Booking &amp; Queue</span>
         </button>
 
-        <!-- Copy Customer Booking Link CTA -->
-        <button onclick="openShareLinkModal()" id="headerShareLinkBtn" class="px-2.5 sm:px-3 py-2 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5 shadow-sm">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span class="hidden sm:inline">Booking Link</span>
-          <span class="sm:hidden">Link</span>
+        <!-- POS Billing Counter -->
+        <button onclick="switchTab('pos'); closeMobileGlassSidebar();" id="tab-pos" data-label="POS Billing Counter" class="sb-nav-item w-full cursor-pointer">
+          <span class="sb-icon flex items-center justify-center shrink-0">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </span>
+          <span class="sb-expanded-only flex-1 text-left truncate">POS Billing Counter</span>
+          <span class="sb-tooltip">POS Billing Counter</span>
         </button>
 
-        <!-- Palette Switcher: Jet Black & Cherry Red vs Deep Cocoa & Turquoise -->
-        <button onclick="toggleLuxuryPalette()" id="paletteToggleBtn" title="Switch Luxury Color Palette" class="p-2 sm:px-3 sm:py-2 rounded-xl deep-pill-btn text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-          <span id="paletteSwatchDot" class="w-3 h-3 rounded-full bg-cherry-500 ring-2 ring-white/40"></span>
-          <span id="paletteLabel" class="hidden lg:inline">Jet &amp; Cherry</span>
+        <!-- Services & Combos -->
+        <button onclick="switchTab('catalog'); closeMobileGlassSidebar();" id="tab-catalog" data-label="Services & Combos" class="sb-nav-item w-full cursor-pointer">
+          <span class="sb-icon flex items-center justify-center shrink-0">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/>
+            </svg>
+          </span>
+          <span class="sb-expanded-only flex-1 text-left truncate">Services &amp; Combos</span>
+          <span class="sb-tooltip">Services &amp; Combos</span>
         </button>
 
-        <!-- Dark / Light Mode Toggle -->
-        <button onclick="toggleDarkMode()" title="Toggle Dark / Light Mode" class="p-2 rounded-xl theme-elevated border hover:border-cherry-500 transition">
-          <svg id="darkModeIcon" class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <!-- Analytics & Reports -->
+        <button onclick="switchTab('analytics'); closeMobileGlassSidebar();" id="tab-analytics" data-label="Analytics & Reports" class="sb-nav-item w-full cursor-pointer">
+          <span class="sb-icon flex items-center justify-center shrink-0">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </span>
+          <span class="sb-expanded-only flex-1 text-left truncate">Analytics &amp; Bills</span>
+          <span class="sb-tooltip">Analytics &amp; Bills</span>
+        </button>
+
+        <!-- CRM & Expenses -->
+        <button onclick="switchTab('operations'); closeMobileGlassSidebar();" id="tab-operations" data-label="CRM & Expenses" class="sb-nav-item w-full cursor-pointer">
+          <span class="sb-icon flex items-center justify-center shrink-0">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/><line x1="2" y1="20" x2="22" y2="20"/>
+            </svg>
+          </span>
+          <span class="sb-expanded-only flex-1 text-left truncate">CRM &amp; Expenses</span>
+          <span class="sb-tooltip">CRM &amp; Expenses</span>
+        </button>
+      </div>
+
+      <!-- Divider Line -->
+      <div class="h-px mx-2 bg-black/10 dark:bg-white/10"></div>
+
+      <!-- WORKSPACE QUICK TOOLS TREE (Inspired by Screenshot "Projects" Tree) -->
+      <div class="space-y-1">
+        <p class="sb-expanded-only px-3.5 pb-0.5 text-[10px] font-extrabold uppercase tracking-widest theme-muted">Workspace</p>
+
+        <!-- Collapsed Quick Tool Icons -->
+        <button onclick="openShareLinkModal(); closeMobileGlassSidebar();" class="sb-collapsed-only sb-tool-btn relative w-10 h-10 mx-auto rounded-full flex items-center justify-center hover:bg-white/10 transition">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="sb-tooltip">Customer Booking Link</span>
+        </button>
+
+        <button onclick="openThemeStudioModal(); closeMobileGlassSidebar();" class="sb-collapsed-only sb-tool-btn relative w-10 h-10 mx-auto rounded-full flex items-center justify-center hover:bg-white/10 transition">
+          <svg class="w-[18px] h-[18px] theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="sb-tooltip">Theme &amp; Font Studio</span>
+        </button>
+
+        <!-- Expanded Quick Shortcuts Tree -->
+        <div class="sb-expanded-only px-2 space-y-1">
+          <button onclick="openThemeStudioModal(); closeMobileGlassSidebar();" class="w-full px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/10 transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              <span>Theme &amp; Font Style</span>
+            </span>
+            <span id="sidebarPaletteTag" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded theme-accent-soft border">Jet</span>
+          </button>
+
+          <!-- Sub-tree with vertical connector line and colored dots -->
+          <div class="pl-4 ml-2 border-l border-black/15 dark:border-white/15 space-y-1 py-0.5">
+            <button onclick="openShareLinkModal(); closeMobileGlassSidebar();" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/10 transition text-left">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span class="truncate">Customer Booking Link</span>
+            </button>
+            <button onclick="toggleCustomerPreviewMode(); closeMobileGlassSidebar();" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/10 transition text-left">
+              <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="truncate">Preview Customer View</span>
+            </button>
+            <button onclick="openUpiQrModal(); closeMobileGlassSidebar();" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/10 transition text-left">
+              <span class="w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+              <span class="truncate">Show Counter UPI QR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SECTION: Night Mode Switch + Founder Profile Card -->
+    <div class="space-y-2.5 pt-2">
+      <!-- Night Mode Toggle (Collapsed Sun/Moon Icon vs Expanded iOS Pill Switch) -->
+      <div>
+        <button onclick="toggleDarkMode()" class="sb-collapsed-only sb-tool-btn relative w-10 h-10 mx-auto rounded-full flex items-center justify-center hover:bg-white/10 transition">
+          <svg class="w-[18px] h-[18px] theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- =====================================================================
-       COLLAPSIBLE THREE-LINE (☰) SLIDE-OUT NAVIGATION DRAWER
-       ===================================================================== -->
-  <div id="navDrawerBackdrop" onclick="closeNavDrawer()" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs transition-opacity"></div>
-  <aside id="navDrawerPanel" class="fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 theme-surface border-r shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto">
-    <div>
-      <!-- Drawer Header -->
-      <div class="p-4 theme-deep-box border-b flex items-center justify-between">
-        <div>
-          <h2 class="font-serif font-extrabold text-base tracking-wider text-white">HE &amp; <span class="theme-accent-text">SHE</span></h2>
-          <p class="text-[10px] uppercase tracking-widest text-smoke-400">Salon Studio Menu</p>
-        </div>
-        <button onclick="closeNavDrawer()" aria-label="Close Menu" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition font-bold">✕</button>
-      </div>
-
-      <!-- Operator Navigation Links -->
-      <div id="drawerOperatorLinks" class="p-3.5 space-y-1.5">
-        <p class="px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-widest theme-muted">Studio Workspace</p>
-
-        <button onclick="switchTab('pos'); closeNavDrawer();" id="tab-pos" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><path d="M15 17l2 2 4-4"/>
-          </svg>
-          <span>POS Billing Counter</span>
+          <span class="sb-tooltip">Toggle Night / Day Mode</span>
         </button>
 
-        <button onclick="switchTab('booking'); closeNavDrawer();" id="tab-booking" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 transition text-left">
-          <span class="flex items-center gap-3">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-            <span>1-Hr Booking &amp; Queue</span>
+        <div onclick="toggleDarkMode()" class="sb-expanded-only mx-1 px-3 py-2 rounded-2xl flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/[0.06] cursor-pointer transition">
+          <span class="flex items-center gap-2.5 text-xs font-semibold">
+            <svg class="w-4 h-4 theme-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <span>Night mode</span>
           </span>
-          <span id="drawerQueueBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-jet-950 text-white border border-white/20">0</span>
-        </button>
-
-        <button onclick="switchTab('catalog'); closeNavDrawer();" id="tab-catalog" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
-          </svg>
-          <span>Services &amp; Combos</span>
-        </button>
-
-        <button onclick="switchTab('analytics'); closeNavDrawer();" id="tab-analytics" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/>
-          </svg>
-          <span>Analytics &amp; Bills</span>
-        </button>
-
-        <button onclick="switchTab('operations'); closeNavDrawer();" id="tab-operations" class="nav-tab w-full px-3.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-3 transition text-left">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/><line x1="2" y1="20" x2="22" y2="20"/>
-          </svg>
-          <span>CRM &amp; Expenses</span>
-        </button>
-      </div>
-
-      <!-- Customer Link Mode Info inside Drawer (when ?book=1 is active) -->
-      <div id="drawerCustomerInfo" class="hidden p-4 space-y-3">
-        <div class="p-3.5 rounded-2xl theme-deep-box border" style="border-color: var(--accent-border);">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider theme-accent-text">Online Appointment Portal</p>
-          <p class="text-xs text-smoke-200 mt-1 leading-relaxed">Reserve your dedicated 1-Hour Haircut or Grooming slot and track live chair availability.</p>
+          <div class="glass-toggle-track" role="switch" aria-label="Night mode toggle">
+            <div class="glass-toggle-thumb"></div>
+          </div>
         </div>
-        <button onclick="closeNavDrawer(); document.getElementById('obHourlySlotsGrid').scrollIntoView({behavior:'smooth'});" class="w-full py-2.5 px-3.5 rounded-xl luxury-cta-btn text-xs">
-          Select Green 1-Hr Slot
-        </button>
-        <button onclick="closeNavDrawer(); document.getElementById('liveTimingQueueList').scrollIntoView({behavior:'smooth'});" class="w-full py-2.5 px-3.5 rounded-xl deep-pill-btn text-xs font-extrabold">
-          View Live Waiting Queue
-        </button>
       </div>
-    </div>
 
-    <!-- Drawer Footer Controls -->
-    <div class="p-4 border-t theme-divider space-y-2.5 bg-black/5 dark:bg-white/[0.02]">
-      <button onclick="closeNavDrawer(); openShareLinkModal();" id="drawerShareLinkBtn" class="w-full py-2.5 px-3 rounded-xl luxury-cta-btn text-xs flex items-center justify-center gap-2">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <span>Share Customer Booking Link</span>
-      </button>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="toggleLuxuryPalette()" class="py-2 px-2.5 rounded-xl deep-pill-btn text-[11px] font-extrabold flex items-center justify-center gap-1.5">
-          <span>Switch Theme</span>
-        </button>
-        <button onclick="toggleDarkMode()" class="py-2 px-2.5 rounded-xl theme-elevated border text-[11px] font-extrabold flex items-center justify-center gap-1.5">
-          <span>Dark / Light</span>
-        </button>
+      <div class="h-px mx-2 bg-black/10 dark:bg-white/10"></div>
+
+      <!-- Founder Profile Badge (Collapsed Circular Avatar 'T' with Green Online Dot vs Expanded User Card) -->
+      <div onclick="openThemeStudioModal()" class="cursor-pointer group">
+        <!-- Collapsed Avatar -->
+        <div class="sb-collapsed-only sb-tool-btn relative w-10 h-10 mx-auto rounded-full bg-jet-900 border border-white/20 flex items-center justify-center text-white font-serif font-extrabold text-sm shadow-md">
+          <span>T</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-jet-900 absolute bottom-0 right-0"></span>
+          <span class="sb-tooltip">Thamim • Studio Settings</span>
+        </div>
+
+        <!-- Expanded Profile Card -->
+        <div class="sb-expanded-only mx-1 p-2 rounded-2xl flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/[0.06] transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative w-9 h-9 rounded-full bg-jet-900 border border-white/20 flex items-center justify-center text-white font-serif font-extrabold text-xs shrink-0">
+              <span>T</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-jet-900 absolute bottom-0 right-0"></span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold leading-tight truncate">Thamim</p>
+              <p class="text-[10px] theme-muted truncate">@he_she_salons</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 theme-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
+        </div>
       </div>
-      <p class="text-[10px] text-center theme-muted pt-1">Founder: Thamim • +91 86109 47770</p>
     </div>
   </aside>
 
   <!-- =====================================================================
-       MAIN APPLICATION WORKSPACE
+       MAIN APPLICATION SHELL (SHIFTS SMOOTHLY WITH FLOATING GLASS SIDEBAR)
        ===================================================================== -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5">
+  <div id="appWorkspaceShell" class="flex-1 flex flex-col min-w-0">
 
-    <!-- =========================================================
-         VIEW 1: POS BILLING COUNTER
-         ========================================================= -->
-    <section id="view-pos" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      
-      <!-- Left Column (7 cols): Search, Category Filter & 2-Column Mobile Service Grid -->
-      <div class="lg:col-span-7 flex flex-col gap-3.5">
-        <div class="theme-surface rounded-2xl p-3.5 border shadow-sm flex flex-col sm:flex-row gap-2.5 items-center justify-between">
-          <div class="relative w-full sm:flex-1">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-            </span>
-            <input type="text" id="posSearchInput" oninput="renderPosCatalog()" placeholder="Search haircut, comb spa, beard, facial, bridal, or combo..." class="w-full pl-10 pr-4 py-2.5 rounded-xl theme-input border text-sm transition" />
+    <!-- TOP COMPACT GLASS HEADER BAR -->
+    <header class="sticky top-0 z-30 frosted-glass-card border-b px-3 sm:px-5 py-2.5 shadow-xs">
+      <div class="max-w-[1540px] mx-auto flex items-center justify-between gap-2.5">
+        
+        <!-- Left: Mobile Sidebar Trigger + Brand Emblem -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="openMobileGlassSidebar()" id="mobileMenuTriggerBtn" aria-label="Open Frosted Sidebar" class="md:hidden p-2.5 rounded-xl theme-elevated border hover:border-current transition shrink-0 flex items-center justify-center shadow-xs">
+            <svg class="w-5 h-5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+
+          <!-- Custom HE & SHE Shears + Comb Emblem -->
+          <div class="w-10 h-10 rounded-xl bg-jet-900 border-2 flex items-center justify-center shadow-md shrink-0 p-1" id="brandLogoFrame" style="border-color: var(--accent);">
+            <svg viewBox="0 0 120 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22 L42 65 L37 69 L10 26 Z" fill="#D61C26" class="svg-accent-fill"/>
+              <circle cx="11" cy="18" r="5" stroke="#D61C26" stroke-width="2.2" class="svg-accent-stroke"/>
+              <path d="M108 22 L78 65 L83 69 L110 26 Z" fill="#E5E6E8"/>
+              <path d="M102 28 L97 24 M97 35 L92 31 M92 42 L87 38 M87 49 L82 45" stroke="#D61C26" stroke-width="2" stroke-linecap="round" class="svg-accent-stroke"/>
+              <path d="M56 12 C42 16 36 30 41 42 L37 48 L41 51 L40 56 C41 60 45 61 50 60 C55 64 53 74 44 76 C35 78 30 70 33 63 C27 68 29 81 42 83 C56 85 62 72 58 58 C53 45 47 32 56 12 Z" stroke="#F8F8F8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M58 22 C66 12 84 13 86 24 C87 29 82 31 77 29 C70 26 61 27 59 35 C58 41 61 45 64 44 C64 38 69 36 72 40 C74 44 71 49 74 52 C78 55 83 52 84 49 C84 56 80 62 74 61 C69 60 66 54 63 50 C63 59 66 68 74 71 C81 73 85 66 84 59" stroke="#D61C26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-accent-stroke"/>
+              <path d="M60 88 C55 84 47 86 45 91 C43 95 48 98 53 96 C57 94 59 91 60 90 C61 91 63 94 67 96 C72 98 77 95 75 91 C73 86 65 84 60 88 Z" fill="#D61C26" class="svg-accent-fill"/>
+            </svg>
           </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <button onclick="openCustomItemModal()" class="px-4 py-2.5 rounded-xl deep-pill-btn text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap shadow-sm">
-              <svg class="w-3.5 h-3.5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span>Custom Charge</span>
-            </button>
-          </div>
-        </div>
 
-        <!-- Category Filter Pills -->
-        <div id="posCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Services & Combos Grid (2 Compact Boxes Per Row on Mobile) -->
-        <div id="posCatalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
-          <!-- Service & Combo cards rendered via JS -->
-        </div>
-      </div>
-
-      <!-- Right Column (5 cols): Live Cart & Checkout Terminal -->
-      <div class="lg:col-span-5 theme-surface rounded-2xl border shadow-xl flex flex-col sticky top-20 overflow-hidden">
-        <!-- Cart Header -->
-        <div class="px-5 py-3.5 theme-deep-box border-b flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl theme-accent-soft border flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="font-serif font-extrabold text-base sm:text-xl leading-none truncate">
+                HE &amp; <span class="theme-accent-text">SHE</span>
+              </h1>
+              <span id="headerRoleBadge" class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full theme-accent-soft border font-extrabold">POS &amp; 1-Hr Queue</span>
+              <span id="headerShopStatusPill" class="text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-extrabold">SHOP OPEN</span>
             </div>
-            <div>
-              <h2 class="font-serif font-bold text-sm tracking-wider theme-accent-text">CURRENT INVOICE</h2>
-              <p id="invoiceNumberPreview" class="text-[11px] text-smoke-400">Invoice #HS-1005 • Walk-in Billing</p>
-            </div>
+            <p id="headerShopHoursSub" class="text-[10px] sm:text-[11px] tracking-[0.06em] theme-muted uppercase font-semibold mt-0.5 truncate">09:00 AM – 09:00 PM • PIN 625601</p>
           </div>
-          <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300 font-bold px-2.5 py-1 rounded-lg hover:bg-rose-500/15 transition">
-            Clear All
+        </div>
+
+        <!-- Right Quick Action Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Live Queue Pill -->
+          <button onclick="switchTab('booking')" id="headerQuickQueueBtn" class="px-2.5 py-2 rounded-xl theme-elevated border text-xs font-extrabold flex items-center gap-1.5 hover:border-current transition">
+            <svg class="w-3.5 h-3.5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="hidden md:inline">Queue</span>
+            <span id="headerQueueBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold" style="background: var(--accent); color: var(--accent-contrast);">0</span>
+          </button>
+
+          <!-- Customer Booking Link CTA -->
+          <button onclick="openShareLinkModal()" id="headerShareLinkBtn" class="px-2.5 sm:px-3 py-2 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5 shadow-xs">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span class="hidden sm:inline">Booking Link</span>
+            <span class="sm:hidden">Link</span>
+          </button>
+
+          <!-- Theme, Palette & Font Studio Trigger -->
+          <button onclick="openThemeStudioModal()" id="paletteToggleBtn" title="Customize Theme, Palette & Fonts" class="px-2.5 sm:px-3 py-2 rounded-xl deep-pill-btn text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+            <span id="paletteSwatchDot" class="w-2.5 h-2.5 rounded-full bg-cherry-500 ring-2 ring-white/40"></span>
+            <span id="paletteLabel" class="hidden lg:inline">Theme &amp; Font</span>
+            <span class="lg:hidden">Style</span>
           </button>
         </div>
+      </div>
+    </header>
 
-        <!-- Customer & Stylist Details -->
-        <div class="p-4 border-b theme-divider grid grid-cols-1 sm:grid-cols-2 gap-3 bg-black/5 dark:bg-white/[0.02]">
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Client Name</label>
-            <input type="text" id="billCustomerName" placeholder="e.g., Arjun Kumar" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+    <!-- =====================================================================
+         MAIN WORKSPACE VIEWS
+         ===================================================================== -->
+    <main class="flex-1 max-w-[1540px] w-full mx-auto p-3 sm:p-5">
+
+      <!-- =========================================================
+           VIEW 1: POS BILLING COUNTER
+           ========================================================= -->
+      <section id="view-pos" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- Left Column (7 cols): Search, Category Filter & 2-Column Mobile Service Grid -->
+        <div class="lg:col-span-7 flex flex-col gap-3.5">
+          <div class="theme-surface rounded-2xl p-3.5 border shadow-xs flex flex-col sm:flex-row gap-2.5 items-center justify-between">
+            <div class="relative w-full sm:flex-1">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+              <input type="text" id="posSearchInput" oninput="renderPosCatalog()" placeholder="Search haircut, comb spa, beard, facial, bridal, or combo..." class="w-full pl-10 pr-4 py-2.5 rounded-xl theme-input border text-sm transition" />
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+              <button onclick="openCustomItemModal()" class="px-4 py-2.5 rounded-xl deep-pill-btn text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap shadow-xs">
+                <svg class="w-3.5 h-3.5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Custom Charge</span>
+              </button>
+            </div>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Phone (+91)</label>
-            <input type="tel" id="billCustomerPhone" oninput="lookupCustomerByPhone(this.value)" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
-            <p id="crmMatchBadge" class="text-[11px] theme-accent-text font-bold mt-1 hidden"></p>
+
+          <!-- Category Filter Pills -->
+          <div id="posCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <!-- Populated dynamically -->
           </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Client Segment</label>
-            <select id="billCustomerSegment" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
-              <option value="He">He (Men)</option>
-              <option value="She">She (Women)</option>
-              <option value="Couple / Family">Couple / Family</option>
-              <option value="Kids">Kids</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Assigned Stylist</label>
-            <select id="billStylistSelect" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
-              <!-- Populated from staff list -->
-            </select>
+
+          <!-- Services & Combos Grid -->
+          <div id="posCatalogGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <!-- Service & Combo cards rendered via JS -->
           </div>
         </div>
 
-        <!-- Cart Items List -->
-        <div id="cartItemsContainer" class="p-4 max-h-[290px] overflow-y-auto divide-y theme-divider">
-          <!-- Cart line items rendered via JS -->
-        </div>
-
-        <!-- Discounts, GST & Payment Controls -->
-        <div class="p-4 bg-black/5 dark:bg-black/30 border-t theme-divider space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold theme-muted mb-1">Extra Discount</label>
-              <div class="flex rounded-xl overflow-hidden border theme-divider theme-input">
-                <input type="number" id="billDiscountValue" min="0" value="0" oninput="renderCart()" class="w-full px-2.5 py-1.5 text-sm bg-transparent focus:outline-none" />
-                <select id="billDiscountType" onchange="renderCart()" class="px-2 py-1.5 text-xs font-bold theme-elevated border-l theme-divider focus:outline-none">
-                  <option value="flat">₹</option>
-                  <option value="percent">%</option>
-                </select>
+        <!-- Right Column (5 cols): Live Cart & Checkout Terminal -->
+        <div class="lg:col-span-5 theme-surface rounded-2xl border shadow-xl flex flex-col sticky top-20 overflow-hidden">
+          <!-- Cart Header -->
+          <div class="px-5 py-3.5 theme-deep-box border-b flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl theme-accent-soft border flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div>
+                <h2 class="font-serif font-bold text-sm theme-accent-text">CURRENT INVOICE</h2>
+                <p id="invoiceNumberPreview" class="text-[11px] text-smoke-400">Invoice #HS-1005 • Walk-in Billing</p>
               </div>
             </div>
+            <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300 font-bold px-2.5 py-1 rounded-lg hover:bg-rose-500/15 transition">
+              Clear All
+            </button>
+          </div>
+
+          <!-- Customer & Stylist Details -->
+          <div class="p-4 border-b theme-divider grid grid-cols-1 sm:grid-cols-2 gap-3 bg-black/5 dark:bg-white/[0.02]">
             <div>
-              <label class="block text-[11px] font-bold theme-muted mb-1">GST Tax</label>
-              <select id="billGstRate" onchange="renderCart()" class="w-full px-3 py-1.5 rounded-xl theme-input border text-sm">
-                <option value="0">0% (No GST)</option>
-                <option value="5">5% GST</option>
-                <option value="18">18% GST</option>
+              <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Client Name</label>
+              <input type="text" id="billCustomerName" placeholder="e.g., Arjun Kumar" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Phone (+91)</label>
+              <input type="tel" id="billCustomerPhone" oninput="lookupCustomerByPhone(this.value)" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+              <p id="crmMatchBadge" class="text-[11px] theme-accent-text font-bold mt-1 hidden"></p>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Client Segment</label>
+              <select id="billCustomerSegment" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
+                <option value="He">He (Men)</option>
+                <option value="She">She (Women)</option>
+                <option value="Couple / Family">Couple / Family</option>
+                <option value="Kids">Kids</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider theme-muted mb-1">Assigned Stylist</label>
+              <select id="billStylistSelect" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
+                <!-- Populated from staff list -->
               </select>
             </div>
           </div>
 
-          <!-- Payment Mode Pills -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="text-[11px] font-bold theme-muted">Payment Mode</label>
-              <button type="button" onclick="openUpiQrModal()" class="text-[11px] font-extrabold theme-accent-text hover:underline flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
-                <span>Show UPI QR</span>
-              </button>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5" id="paymentModeGroup">
-              <button type="button" onclick="setPaymentMode('Cash')" data-mode="Cash" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
-                <span>Cash</span>
-              </button>
-              <button type="button" onclick="setPaymentMode('UPI')" data-mode="UPI" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
-                <span>UPI</span>
-              </button>
-              <button type="button" onclick="setPaymentMode('Card')" data-mode="Card" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
-                <span>Card</span>
-              </button>
-              <button type="button" onclick="setPaymentMode('Split')" data-mode="Split" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
-                <span>Split</span>
-              </button>
-            </div>
+          <!-- Cart Items List -->
+          <div id="cartItemsContainer" class="p-4 max-h-[290px] overflow-y-auto divide-y theme-divider">
+            <!-- Cart line items rendered via JS -->
           </div>
 
-          <!-- Totals Breakdown -->
-          <div class="pt-2 border-t theme-divider space-y-1 text-xs">
-            <div class="flex justify-between theme-muted">
-              <span>Regular Value</span>
-              <span id="summaryRegularTotal">₹0</span>
+          <!-- Discounts, GST & Payment Controls -->
+          <div class="p-4 bg-black/5 dark:bg-black/30 border-t theme-divider space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold theme-muted mb-1">Extra Discount</label>
+                <div class="flex rounded-xl overflow-hidden border theme-divider theme-input">
+                  <input type="number" id="billDiscountValue" min="0" value="0" oninput="renderCart()" class="w-full px-2.5 py-1.5 text-sm bg-transparent focus:outline-none tabular-nums" />
+                  <select id="billDiscountType" onchange="renderCart()" class="px-2 py-1.5 text-xs font-bold theme-elevated border-l theme-divider focus:outline-none">
+                    <option value="flat">₹</option>
+                    <option value="percent">%</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold theme-muted mb-1">GST Tax</label>
+                <select id="billGstRate" onchange="renderCart()" class="w-full px-3 py-1.5 rounded-xl theme-input border text-sm">
+                  <option value="0">0% (No GST)</option>
+                  <option value="5">5% GST</option>
+                  <option value="18">18% GST</option>
+                </select>
+              </div>
             </div>
-            <div class="flex justify-between theme-accent-text font-bold">
-              <span>Combo &amp; Offer Savings</span>
-              <span id="summaryOfferSavings">- ₹0</span>
+
+            <!-- Payment Mode Pills -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-bold theme-muted">Payment Mode</label>
+                <button type="button" onclick="openUpiQrModal()" class="text-[11px] font-extrabold theme-accent-text hover:underline flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
+                  <span>Show UPI QR</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5" id="paymentModeGroup">
+                <button type="button" onclick="setPaymentMode('Cash')" data-mode="Cash" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
+                  <span>Cash</span>
+                </button>
+                <button type="button" onclick="setPaymentMode('UPI')" data-mode="UPI" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
+                  <span>UPI</span>
+                </button>
+                <button type="button" onclick="setPaymentMode('Card')" data-mode="Card" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
+                  <span>Card</span>
+                </button>
+                <button type="button" onclick="setPaymentMode('Split')" data-mode="Split" class="pay-mode-btn py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1">
+                  <span>Split</span>
+                </button>
+              </div>
             </div>
-            <div class="flex justify-between theme-muted">
-              <span>Extra Discount &amp; Tax</span>
-              <span id="summaryAdjTotal">₹0</span>
+
+            <!-- Totals Breakdown -->
+            <div class="pt-2 border-t theme-divider space-y-1 text-xs">
+              <div class="flex justify-between theme-muted">
+                <span>Regular Value</span>
+                <span id="summaryRegularTotal">₹0</span>
+              </div>
+              <div class="flex justify-between theme-accent-text font-bold">
+                <span>Combo &amp; Offer Savings</span>
+                <span id="summaryOfferSavings">- ₹0</span>
+              </div>
+              <div class="flex justify-between theme-muted">
+                <span>Extra Discount &amp; Tax</span>
+                <span id="summaryAdjTotal">₹0</span>
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t theme-divider text-base font-bold">
+                <span>Grand Total</span>
+                <span id="summaryGrandTotal" class="text-xl font-extrabold theme-accent-text">₹0</span>
+              </div>
             </div>
-            <div class="flex justify-between items-center pt-2 border-t theme-divider text-base font-bold">
-              <span>Grand Total</span>
-              <span id="summaryGrandTotal" class="text-xl font-extrabold theme-accent-text">₹0</span>
-            </div>
-          </div>
 
-          <!-- Checkout CTA -->
-          <button onclick="completeCheckout()" class="w-full py-3.5 rounded-xl luxury-cta-btn text-sm tracking-wide uppercase shadow-lg flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Generate Bill &amp; Print Receipt</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 2: 1-HOUR SLOT ONLINE BOOKING & LIVE WAITING QUEUE (MOBILE-OPTIMIZED)
-         ========================================================= -->
-    <section id="view-booking" class="hidden space-y-4 sm:space-y-5 pb-16 sm:pb-4">
-
-      <!-- Customer Link & Live Sync Banner (Shown in Operator View; hidden in ?book=1 customer link) -->
-      <div id="operatorLiveLinkBar" class="theme-surface rounded-2xl p-4 border shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4" style="border-color: var(--accent-border);">
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="w-10 h-10 rounded-xl luxury-cta-btn flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="font-serif font-extrabold text-sm tracking-wide theme-accent-text">SHAREABLE CUSTOMER ONLINE BOOKING LINK</h3>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold uppercase">Live Auto-Sync</span>
-            </div>
-            <p class="text-xs theme-muted mt-0.5">Send this link to customers so they see <strong>how many members are waiting</strong>, <strong>green free 1-hour slots</strong>, and when the chair will be free.</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-          <input type="text" id="customerShareUrlInput" readonly class="flex-1 lg:w-72 px-3 py-2 rounded-xl theme-input border text-xs font-mono select-all" />
-          <button onclick="copyCustomerBookingLink()" class="px-3.5 py-2 rounded-xl luxury-cta-btn text-xs whitespace-nowrap">Copy Link</button>
-          <button onclick="shareCustomerLinkWhatsApp()" class="px-3.5 py-2 rounded-xl deep-pill-btn text-xs font-extrabold whitespace-nowrap">WhatsApp Link</button>
-          <button onclick="toggleCustomerPreviewMode()" id="customerPreviewBtn" class="px-3.5 py-2 rounded-xl theme-elevated border text-xs font-extrabold whitespace-nowrap hover:border-emerald-500">
-            Preview Customer Page
-          </button>
-        </div>
-      </div>
-
-      <!-- Exit Customer Preview Banner (Only shown when Operator clicks "Preview Customer Page") -->
-      <div id="exitCustomerPreviewBanner" class="hidden theme-deep-box rounded-2xl p-3.5 border flex flex-wrap items-center justify-between gap-3" style="border-color: var(--accent);">
-        <div class="flex items-center gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full luxury-cta-btn text-[10px] uppercase">Customer View Preview</span>
-          <span class="text-smoke-200">You are viewing the exact public booking page your customers see when they open your link.</span>
-        </div>
-        <button onclick="toggleCustomerPreviewMode()" class="px-3.5 py-1.5 rounded-xl bg-white text-jet-900 font-extrabold text-xs hover:bg-smoke-200">
-          ← Back to Operator POS
-        </button>
-      </div>
-
-      <!-- Operator Shop Opening / Closing Time & Live Status Controller (Hidden on Customer Link) -->
-      <div id="operatorShopHoursPanel" class="theme-surface rounded-2xl p-4 border shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <h3 class="font-serif font-extrabold text-xs sm:text-sm tracking-wider theme-accent-text">SHOP OPENING &amp; CLOSING HOURS CONTROLLER</h3>
-          </div>
-          <span class="text-[11px] theme-muted">Updates 1-hour booking slots &amp; live customer status immediately</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-          <div>
-            <label class="block text-[11px] font-bold theme-muted mb-1">Shop Opening Time</label>
-            <input type="time" id="shopOpenTimeInput" value="09:00" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold theme-muted mb-1">Shop Closing Time</label>
-            <input type="time" id="shopCloseTimeInput" value="21:00" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold theme-muted mb-1">Gap Per Customer</label>
-            <select id="shopSlotGapInput" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold">
-              <option value="60" selected>1 Hour Gap (60 mins)</option>
-              <option value="45">45 Mins Gap</option>
-              <option value="30">30 Mins Gap</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold theme-muted mb-1">Shop Live Status</label>
-            <select id="shopLiveStatusInput" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold">
-              <option value="OPEN">OPEN (Accepting Bookings)</option>
-              <option value="BREAK">LUNCH / SHORT BREAK</option>
-              <option value="CLOSED">CLOSED FOR TODAY</option>
-            </select>
-          </div>
-          <div>
-            <button onclick="saveShopSchedule()" class="w-full py-2 px-4 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">
-              Update Shop Timings
+            <!-- Checkout CTA -->
+            <button onclick="completeCheckout()" class="w-full py-3.5 rounded-xl luxury-cta-btn text-sm tracking-wide uppercase shadow-lg flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Generate Bill &amp; Print Receipt</span>
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- LIVE SALON CHAIR & WAITING QUEUE TELEMETRY STRIP (Visible to Both Customers & Operator) -->
-      <div class="luxury-hero-backdrop rounded-2xl p-4 sm:p-5 border theme-divider shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl theme-accent-soft border flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <!-- =========================================================
+           VIEW 2: 1-HOUR SLOT ONLINE BOOKING & LIVE WAITING QUEUE
+           ========================================================= -->
+      <section id="view-booking" class="hidden space-y-4 sm:space-y-5 pb-16 sm:pb-4">
+
+        <!-- Customer Link & Live Sync Banner (Hidden in ?book=1 customer link) -->
+        <div id="operatorLiveLinkBar" class="theme-surface rounded-2xl p-4 border shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4" style="border-color: var(--accent-border);">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-10 h-10 rounded-xl luxury-cta-btn flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-serif font-extrabold text-base sm:text-lg tracking-wider text-white">LIVE SALON CHAIR &amp; 1-HOUR QUEUE STATUS</h2>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-500/40">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Real-Time Chair Sync
-                </span>
+                <h3 class="font-serif font-extrabold text-sm theme-accent-text">SHAREABLE CUSTOMER ONLINE BOOKING LINK</h3>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold uppercase">Live Auto-Sync</span>
               </div>
-              <p id="liveShopTimingsBannerText" class="text-xs text-smoke-400">Shop Hours: 09:00 AM – 09:00 PM • Every customer has a dedicated 1-Hour Slot</p>
+              <p class="text-xs theme-muted mt-0.5">Send this link to customers so they see <strong>how many members are waiting</strong>, <strong>green free 1-hour slots</strong>, and when the chair will be free.</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Green = Free 1-Hr Slot
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cherry-500/20 border border-cherry-500/40 text-cherry-400 text-xs font-extrabold">
-              <span class="w-2.5 h-2.5 rounded-full bg-cherry-500"></span> Red = Booked / On Chair
-            </span>
+          <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+            <input type="text" id="customerShareUrlInput" readonly class="flex-1 lg:w-72 px-3 py-2 rounded-xl theme-input border text-xs font-mono select-all" />
+            <button onclick="copyCustomerBookingLink()" class="px-3.5 py-2 rounded-xl luxury-cta-btn text-xs whitespace-nowrap">Copy Link</button>
+            <button onclick="shareCustomerLinkWhatsApp()" class="px-3.5 py-2 rounded-xl deep-pill-btn text-xs font-extrabold whitespace-nowrap">WhatsApp Link</button>
+            <button onclick="toggleCustomerPreviewMode()" id="customerPreviewBtn" class="px-3.5 py-2 rounded-xl theme-elevated border text-xs font-extrabold whitespace-nowrap hover:border-emerald-500">
+              Preview Customer Page
+            </button>
           </div>
         </div>
 
-        <!-- 4 Live Telemetry KPIs (2-Column Grid on Mobile for Clean Glanceability) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-          <!-- KPI 1: On Chair Now -->
-          <div class="bg-white/5 border border-cherry-500/40 rounded-xl p-3 sm:p-3.5">
-            <p class="text-[10px] sm:text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Currently On Chair</p>
-            <p id="statOnChairTitle" class="text-sm sm:text-lg font-extrabold text-white mt-0.5 leading-snug">0 Customers on Chair</p>
-            <p id="statOnChairSub" class="text-[11px] sm:text-xs text-cherry-400 font-semibold mt-0.5 truncate">Chair is free right now</p>
+        <!-- Exit Customer Preview Banner (Only shown when Operator clicks "Preview Customer Page") -->
+        <div id="exitCustomerPreviewBanner" class="hidden theme-deep-box rounded-2xl p-3.5 border flex flex-wrap items-center justify-between gap-3" style="border-color: var(--accent);">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full luxury-cta-btn text-[10px] uppercase">Customer View Preview</span>
+            <span class="text-smoke-200">You are viewing the exact public booking page your customers see when they open your link.</span>
           </div>
-
-          <!-- KPI 2: Remaining Waiting Members -->
-          <div class="bg-white/5 border border-amber-500/40 rounded-xl p-3 sm:p-3.5">
-            <p class="text-[10px] sm:text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Waiting Queue</p>
-            <p id="statRemainingWaiting" class="text-sm sm:text-lg font-extrabold text-amber-400 mt-0.5 leading-snug">0 Members Waiting</p>
-            <p id="statRemainingSub" class="text-[11px] sm:text-xs text-smoke-300 mt-0.5 truncate">0 Online • 0 Walk-in</p>
-          </div>
-
-          <!-- KPI 3: When Will Be Free Next -->
-          <div class="bg-emerald-500/15 border border-emerald-500/50 rounded-xl p-3 sm:p-3.5">
-            <p class="text-[10px] sm:text-[11px] text-emerald-300 font-bold uppercase tracking-wider">When Chair Free</p>
-            <p id="statWhenFreeTime" class="text-sm sm:text-lg font-extrabold text-emerald-400 mt-0.5 leading-snug">Free Now</p>
-            <p id="statWhenFreeSub" class="text-[11px] sm:text-xs text-emerald-200/80 mt-0.5 truncate">Next 1-hr green slot ready</p>
-          </div>
-
-          <!-- KPI 4: Green Available 1-Hour Slots Today -->
-          <div class="rounded-xl p-3 sm:p-3.5 shadow-lg" style="background: var(--accent); color: var(--accent-contrast);">
-            <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider opacity-90">Green Free Slots</p>
-            <p id="statGreenSlotsCount" class="text-sm sm:text-lg font-extrabold mt-0.5 leading-snug">0 Slots Available</p>
-            <p id="statShopStatusSummary" class="text-[11px] sm:text-xs font-bold mt-0.5 truncate">Shop Open • 1-Hr Gap</p>
-          </div>
+          <button onclick="toggleCustomerPreviewMode()" class="px-3.5 py-1.5 rounded-xl bg-white text-jet-900 font-extrabold text-xs hover:bg-smoke-200">
+            ← Back to Operator POS
+          </button>
         </div>
-      </div>
 
-      <!-- MAIN SPLIT: Left = 1-Hour Slot Picker & Online Booking Form (6 cols) | Right = Live Chair & Waiting Queue Board (6 cols) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- LEFT (6 cols): 1-Hour Gap Visual Slot Grid + Customer Booking Form -->
-        <div class="lg:col-span-6 theme-surface rounded-2xl border shadow-xl overflow-hidden">
-          <div class="px-5 py-3.5 theme-deep-box border-b flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-emerald-500 text-jet-950 flex items-center justify-center font-extrabold">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              </div>
-              <div>
-                <h3 class="font-serif font-bold text-sm tracking-wider text-white">BOOK YOUR 1-HOUR SALON SLOT</h3>
-                <p class="text-[11px] text-smoke-400">Green slots are FREE • Red slots show 1 customer on chair / booked</p>
-              </div>
+        <!-- Operator Shop Opening / Closing Time & Live Status Controller -->
+        <div id="operatorShopHoursPanel" class="theme-surface rounded-2xl p-4 border shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <h3 class="font-serif font-extrabold text-xs sm:text-sm theme-accent-text">SHOP OPENING &amp; CLOSING HOURS CONTROLLER</h3>
             </div>
+            <span class="text-[11px] theme-muted">Updates 1-hour booking slots &amp; live customer status immediately</span>
           </div>
-
-          <form onsubmit="submitOnlineBooking(event)" class="p-5 space-y-4">
-            <!-- Step 1: Select Green 1-Hour Time Slot -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
             <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-extrabold uppercase tracking-wider theme-muted">1. Tap a Green Available 1-Hour Slot *</label>
-                <span class="text-[11px] font-extrabold text-emerald-500">1 Customer per 1-Hr Gap</span>
-              </div>
-              <div id="obHourlySlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[310px] overflow-y-auto pr-1">
-                <!-- 1-Hour slots rendered dynamically with Green/Red states -->
-              </div>
-              <input type="hidden" id="obSelectedSlotId" required />
+              <label class="block text-[11px] font-bold theme-muted mb-1">Shop Opening Time</label>
+              <input type="time" id="shopOpenTimeInput" value="09:00" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold tabular-nums" />
             </div>
-
-            <!-- Step 2: Choose Service or Combo -->
             <div>
-              <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">2. Select Haircut / Grooming Service *</label>
-              <select id="obServiceSelect" onchange="updateOnlineBookingPreview()" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold">
-                <!-- Populated dynamically -->
+              <label class="block text-[11px] font-bold theme-muted mb-1">Shop Closing Time</label>
+              <input type="time" id="shopCloseTimeInput" value="21:00" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold theme-muted mb-1">Gap Per Customer</label>
+              <select id="shopSlotGapInput" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold">
+                <option value="60" selected>1 Hour Gap (60 mins)</option>
+                <option value="45">45 Mins Gap</option>
+                <option value="30">30 Mins Gap</option>
               </select>
-              <div id="obServiceMeta" class="mt-1 flex items-center justify-between text-[11px] theme-muted px-1">
-                <span>1-Hour Reserved Chair Time</span>
-                <span class="font-extrabold theme-accent-text">Price: ₹249</span>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold theme-muted mb-1">Shop Live Status</label>
+              <select id="shopLiveStatusInput" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold">
+                <option value="OPEN">OPEN (Accepting Bookings)</option>
+                <option value="BREAK">LUNCH / SHORT BREAK</option>
+                <option value="CLOSED">CLOSED FOR TODAY</option>
+              </select>
+            </div>
+            <div>
+              <button onclick="saveShopSchedule()" class="w-full py-2 px-4 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">
+                Update Shop Timings
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE SALON CHAIR & WAITING QUEUE TELEMETRY STRIP -->
+        <div class="luxury-hero-backdrop rounded-2xl p-4 sm:p-5 border theme-divider shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl theme-accent-soft border flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="font-serif font-extrabold text-base sm:text-lg text-white">LIVE SALON CHAIR &amp; 1-HOUR QUEUE STATUS</h2>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-500/40">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Real-Time Chair Sync
+                  </span>
+                </div>
+                <p id="liveShopTimingsBannerText" class="text-xs text-smoke-400">Shop Hours: 09:00 AM – 09:00 PM • Every customer has a dedicated 1-Hour Slot</p>
               </div>
             </div>
 
-            <!-- Step 3: Preferred Stylist & Segment -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Green = Free 1-Hr Slot
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cherry-500/20 border border-cherry-500/40 text-cherry-400 text-xs font-extrabold">
+                <span class="w-2.5 h-2.5 rounded-full bg-cherry-500"></span> Red = Booked / On Chair
+              </span>
+            </div>
+          </div>
+
+          <!-- 4 Live Telemetry KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 tabular-nums">
+            <div class="bg-white/5 border border-cherry-500/40 rounded-xl p-3 sm:p-3.5">
+              <p class="text-[10px] sm:text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Currently On Chair</p>
+              <p id="statOnChairTitle" class="text-sm sm:text-lg font-extrabold text-white mt-0.5 leading-snug">0 Customers on Chair</p>
+              <p id="statOnChairSub" class="text-[11px] sm:text-xs text-cherry-400 font-semibold mt-0.5 truncate">Chair is free right now</p>
+            </div>
+
+            <div class="bg-white/5 border border-amber-500/40 rounded-xl p-3 sm:p-3.5">
+              <p class="text-[10px] sm:text-[11px] text-smoke-400 font-bold uppercase tracking-wider">Waiting Queue</p>
+              <p id="statRemainingWaiting" class="text-sm sm:text-lg font-extrabold text-amber-400 mt-0.5 leading-snug">0 Members Waiting</p>
+              <p id="statRemainingSub" class="text-[11px] sm:text-xs text-smoke-300 mt-0.5 truncate">0 Online • 0 Walk-in</p>
+            </div>
+
+            <div class="bg-emerald-500/15 border border-emerald-500/50 rounded-xl p-3 sm:p-3.5">
+              <p class="text-[10px] sm:text-[11px] text-emerald-300 font-bold uppercase tracking-wider">When Chair Free</p>
+              <p id="statWhenFreeTime" class="text-sm sm:text-lg font-extrabold text-emerald-400 mt-0.5 leading-snug">Free Now</p>
+              <p id="statWhenFreeSub" class="text-[11px] sm:text-xs text-emerald-200/80 mt-0.5 truncate">Next 1-hr green slot ready</p>
+            </div>
+
+            <div class="rounded-xl p-3 sm:p-3.5 shadow-lg" style="background: var(--accent); color: var(--accent-contrast);">
+              <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider opacity-90">Green Free Slots</p>
+              <p id="statGreenSlotsCount" class="text-sm sm:text-lg font-extrabold mt-0.5 leading-snug">0 Slots Available</p>
+              <p id="statShopStatusSummary" class="text-[11px] sm:text-xs font-bold mt-0.5 truncate">Shop Open • 1-Hr Gap</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN SPLIT: Left = 1-Hour Slot Picker & Online Booking Form | Right = Live Chair & Waiting Queue Board -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT (6 cols): 1-Hour Gap Visual Slot Grid + Customer Booking Form -->
+          <div class="lg:col-span-6 theme-surface rounded-2xl border shadow-xl overflow-hidden">
+            <div class="px-5 py-3.5 theme-deep-box border-b flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500 text-jet-950 flex items-center justify-center font-extrabold">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-sm text-white">BOOK YOUR 1-HOUR SALON SLOT</h3>
+                  <p class="text-[11px] text-smoke-400">Green slots are FREE • Red slots show 1 customer on chair / booked</p>
+                </div>
+              </div>
+            </div>
+
+            <form onsubmit="submitOnlineBooking(event)" class="p-5 space-y-4">
               <div>
-                <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">3. Stylist</label>
-                <select id="obStylistSelect" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-extrabold uppercase tracking-wider theme-muted">1. Tap a Green Available 1-Hour Slot *</label>
+                  <span class="text-[11px] font-extrabold text-emerald-500">1 Customer per 1-Hr Gap</span>
+                </div>
+                <div id="obHourlySlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[310px] overflow-y-auto pr-1 tabular-nums">
+                  <!-- 1-Hour slots rendered dynamically -->
+                </div>
+                <input type="hidden" id="obSelectedSlotId" required />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">2. Select Haircut / Grooming Service *</label>
+                <select id="obServiceSelect" onchange="updateOnlineBookingPreview()" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold">
                   <!-- Populated dynamically -->
                 </select>
+                <div id="obServiceMeta" class="mt-1 flex items-center justify-between text-[11px] theme-muted px-1 tabular-nums">
+                  <span>1-Hour Reserved Chair Time</span>
+                  <span class="font-extrabold theme-accent-text">Price: ₹249</span>
+                </div>
               </div>
-              <div>
-                <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">Category</label>
-                <select id="obSegmentSelect" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
-                  <option value="He">He (Men)</option>
-                  <option value="She">She (Women)</option>
-                  <option value="Couple / Family">Couple / Family</option>
-                  <option value="Kids">Kids</option>
-                </select>
-              </div>
-            </div>
 
-            <!-- Step 4: Customer Name & Mobile -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">Your Name *</label>
-                <input type="text" id="obClientName" required placeholder="Enter your name" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">3. Stylist</label>
+                  <select id="obStylistSelect" class="w-full px-3 py-2 rounded-xl theme-input border text-sm"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">Category</label>
+                  <select id="obSegmentSelect" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
+                    <option value="He">He (Men)</option>
+                    <option value="She">She (Women)</option>
+                    <option value="Couple / Family">Couple / Family</option>
+                    <option value="Kids">Kids</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">WhatsApp / Mobile (+91) *</label>
-                <input type="tel" id="obClientPhone" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
-              </div>
-            </div>
 
-            <!-- Selected Slot Summary Box -->
-            <div id="obSelectedSummaryBox" class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-500">Selected 1-Hour Slot</p>
-                <p id="obSelectedSlotText" class="text-sm font-extrabold mt-0.5">Select a green slot above</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">Your Name *</label>
+                  <input type="text" id="obClientName" required placeholder="Enter your name" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wider theme-muted mb-1">WhatsApp / Mobile (+91) *</label>
+                  <input type="tel" id="obClientPhone" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm tabular-nums" />
+                </div>
               </div>
-              <div class="text-right">
-                <p class="text-[10px] theme-muted">Queue Ahead</p>
-                <p id="obQueueAheadText" class="text-xs font-extrabold theme-accent-text">0 Waiting</p>
+
+              <div id="obSelectedSummaryBox" class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-between gap-3 tabular-nums">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-500">Selected 1-Hour Slot</p>
+                  <p id="obSelectedSlotText" class="text-sm font-extrabold mt-0.5">Select a green slot above</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] theme-muted">Queue Ahead</p>
+                  <p id="obQueueAheadText" class="text-xs font-extrabold theme-accent-text">0 Waiting</p>
+                </div>
               </div>
-            </div>
 
-            <button type="submit" id="obConfirmSubmitBtn" class="w-full py-3.5 rounded-xl luxury-cta-btn text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              <span>Confirm 1-Hour Online Booking</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- RIGHT (6 cols): LIVE CHAIR & WAITING QUEUE BOARD (WITH OPERATOR "FINISH & BILL" AUTO-ADVANCE) -->
-        <div class="lg:col-span-6 theme-surface rounded-2xl border shadow-xl overflow-hidden">
-          <div class="px-5 py-4 theme-deep-box border-b flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-serif font-bold text-sm sm:text-base tracking-wider theme-accent-text">LIVE CHAIR &amp; WAITING QUEUE</h3>
-              <p class="text-[11px] text-smoke-400">1 customer on chair + remaining members waiting in queue with 1-hr slot timings</p>
-            </div>
-            <span id="queueBoardCountBadge" class="px-3 py-1 rounded-xl theme-accent-soft border text-xs font-extrabold">
-              0 Active
-            </span>
+              <button type="submit" id="obConfirmSubmitBtn" class="w-full py-3.5 rounded-xl luxury-cta-btn text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Confirm 1-Hour Online Booking</span>
+              </button>
+            </form>
           </div>
 
-          <!-- Live Queue Cards -->
-          <div id="liveTimingQueueList" class="p-4 sm:p-5 space-y-3.5 max-h-[780px] overflow-y-auto">
-            <!-- Rendered via JS -->
+          <!-- RIGHT (6 cols): LIVE CHAIR & WAITING QUEUE BOARD -->
+          <div class="lg:col-span-6 theme-surface rounded-2xl border shadow-xl overflow-hidden">
+            <div class="px-5 py-4 theme-deep-box border-b flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-serif font-bold text-sm sm:text-base theme-accent-text">LIVE CHAIR &amp; WAITING QUEUE</h3>
+                <p class="text-[11px] text-smoke-400">1 customer on chair + remaining members waiting in queue with 1-hr slot timings</p>
+              </div>
+              <span id="queueBoardCountBadge" class="px-3 py-1 rounded-xl theme-accent-soft border text-xs font-extrabold tabular-nums">
+                0 Active
+              </span>
+            </div>
+
+            <div id="liveTimingQueueList" class="p-4 sm:p-5 space-y-3.5 max-h-[780px] overflow-y-auto tabular-nums">
+              <!-- Rendered via JS -->
+            </div>
           </div>
+
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 3: SERVICES, PRICING & OFFER COMBO BUILDER (OPERATOR)
-         ========================================================= -->
-    <section id="view-catalog" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Left (5 cols): Add / Edit Service & Combo Builder Forms -->
-        <div class="lg:col-span-5 space-y-6">
+      <!-- =========================================================
+           VIEW 3: SERVICES, PRICING & OFFER COMBO BUILDER
+           ========================================================= -->
+      <section id="view-catalog" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          <!-- Form 1: Add / Edit Individual Service -->
-          <div class="theme-surface rounded-2xl p-5 border shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg theme-deep-box flex items-center justify-center theme-accent-text">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
-                </span>
-                <h3 id="serviceFormTitle" class="font-serif font-bold text-sm theme-accent-text">ADD INDIVIDUAL SERVICE</h3>
+          <!-- Left (5 cols): Add / Edit Service & Combo Builder Forms -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <!-- Form 1: Add / Edit Individual Service -->
+            <div class="theme-surface rounded-2xl p-5 border shadow-xs">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg theme-deep-box flex items-center justify-center theme-accent-text">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+                  </span>
+                  <h3 id="serviceFormTitle" class="font-serif font-bold text-sm theme-accent-text">ADD INDIVIDUAL SERVICE</h3>
+                </div>
+                <button onclick="resetServiceForm()" id="cancelEditServiceBtn" class="hidden text-xs text-rose-500 font-bold hover:underline">Cancel Edit</button>
               </div>
-              <button onclick="resetServiceForm()" id="cancelEditServiceBtn" class="hidden text-xs text-rose-500 font-bold hover:underline">Cancel Edit</button>
+              <form onsubmit="saveServiceItem(event)" class="space-y-3">
+                <input type="hidden" id="editServiceId" />
+                <div>
+                  <label class="block text-xs font-bold mb-1">Service Name *</label>
+                  <input type="text" id="srvName" required placeholder="e.g., Signature Haircut & Styling" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Category *</label>
+                    <select id="srvCategory" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
+                      <option value="Men (He)">Men (He)</option>
+                      <option value="Women (She)">Women (She)</option>
+                      <option value="Unisex / Hair & Spa">Unisex / Hair &amp; Spa</option>
+                      <option value="Bridal & Grooming">Bridal &amp; Grooming</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Artwork Symbol Theme</label>
+                    <select id="srvArtwork" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
+                      <option value="shears-comb">Scissors &amp; Comb (Cheepu)</option>
+                      <option value="beard-razor">Beard Razor &amp; Brush</option>
+                      <option value="facial-glow">24K Facial &amp; Botanical Glow</option>
+                      <option value="hair-dryer">Blowdry &amp; Styling Brush</option>
+                      <option value="spa-keratin">Keratin &amp; Hair Spa Bottle</option>
+                      <option value="bridal-crown">Bridal Tiara &amp; Mirror</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Mins</label>
+                    <input type="number" id="srvDuration" value="60" min="5" class="w-full px-3 py-2 rounded-xl theme-input border text-sm tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Regular (₹) *</label>
+                    <input type="number" id="srvRegularPrice" required min="1" placeholder="500" class="w-full px-3 py-2 rounded-xl theme-input border text-sm tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Offer (₹)</label>
+                    <input type="number" id="srvOfferPrice" min="0" placeholder="399" class="w-full px-3 py-2 rounded-xl theme-input border text-sm tabular-nums" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">Save Service to Menu</button>
+              </form>
             </div>
-            <form onsubmit="saveServiceItem(event)" class="space-y-3">
-              <input type="hidden" id="editServiceId" />
-              <div>
-                <label class="block text-xs font-bold mb-1">Service Name *</label>
-                <input type="text" id="srvName" required placeholder="e.g., Signature Haircut & Styling" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold mb-1">Category *</label>
-                  <select id="srvCategory" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
-                    <option value="Men (He)">Men (He)</option>
-                    <option value="Women (She)">Women (She)</option>
-                    <option value="Unisex / Hair & Spa">Unisex / Hair &amp; Spa</option>
-                    <option value="Bridal & Grooming">Bridal &amp; Grooming</option>
-                  </select>
+
+            <!-- Form 2: Offer Combo Builder -->
+            <div class="theme-surface rounded-2xl p-5 border-2 shadow-md" style="border-color: var(--accent-border);">
+              <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent); color: var(--accent-contrast);">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold mb-1">Artwork Symbol Theme</label>
-                  <select id="srvArtwork" class="w-full px-3 py-2 rounded-xl theme-input border text-sm">
-                    <option value="shears-comb">Scissors &amp; Comb (Cheepu)</option>
-                    <option value="beard-razor">Beard Razor &amp; Brush</option>
-                    <option value="facial-glow">24K Facial &amp; Botanical Glow</option>
-                    <option value="hair-dryer">Blowdry &amp; Styling Brush</option>
-                    <option value="spa-keratin">Keratin &amp; Hair Spa Bottle</option>
-                    <option value="bridal-crown">Bridal Tiara &amp; Mirror</option>
-                  </select>
+                  <h3 class="font-serif font-bold text-sm theme-accent-text">OFFER COMBO BUILDER</h3>
+                  <p class="text-xs theme-muted">Bundle multiple services into a luxury combo package</p>
                 </div>
               </div>
-              <div class="grid grid-cols-3 gap-2.5">
+              <form onsubmit="saveComboPackage(event)" class="space-y-3">
                 <div>
-                  <label class="block text-xs font-bold mb-1">Mins</label>
-                  <input type="number" id="srvDuration" value="60" min="5" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+                  <label class="block text-xs font-bold mb-1">Combo Package Title *</label>
+                  <input type="text" id="comboTitle" required placeholder="e.g., He Royal Grooming Combo" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold mb-1">Regular (₹) *</label>
-                  <input type="number" id="srvRegularPrice" required min="1" placeholder="500" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+                  <label class="block text-xs font-bold mb-1">Select Services to Bundle (Check 2 or more)</label>
+                  <div id="comboServiceChecklist" class="max-h-40 overflow-y-auto p-2.5 rounded-xl theme-input border space-y-1.5 text-xs">
+                    <!-- Checkboxes populated dynamically -->
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl theme-deep-box border flex items-center justify-between text-xs tabular-nums" style="border-color: var(--accent-border);">
+                  <span>Combined Regular Value:</span>
+                  <strong id="comboAutoRegularValue" class="text-sm font-extrabold theme-accent-text">₹0</strong>
+                </div>
+                <div class="grid grid-cols-2 gap-3 items-end">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Combo Offer Price (₹) *</label>
+                    <input type="number" id="comboOfferPrice" required min="1" oninput="updateComboSavingsPreview()" placeholder="799" class="w-full px-3 py-2 rounded-xl theme-input border text-sm tabular-nums" />
+                  </div>
+                  <div class="pb-2 text-right">
+                    <span id="comboDiscountBadge" class="inline-block px-2.5 py-1 rounded-lg theme-accent-soft border font-extrabold text-xs tabular-nums">0% OFF</span>
+                  </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold mb-1">Offer (₹)</label>
-                  <input type="number" id="srvOfferPrice" min="0" placeholder="399" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+                  <label class="block text-xs font-bold mb-1">Offer Tagline / Validity Note</label>
+                  <input type="text" id="comboTagline" placeholder="e.g., Festive Special • Valid All Week" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
                 </div>
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">Save Service to Menu</button>
-            </form>
+                <button type="submit" class="w-full py-2.5 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">Publish Combo to POS &amp; Booking</button>
+              </form>
+            </div>
           </div>
 
-          <!-- Form 2: Offer Combo Builder -->
-          <div class="theme-surface rounded-2xl p-5 border-2 shadow-md" style="border-color: var(--accent-border);">
-            <div class="flex items-center gap-2.5 mb-3">
-              <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent); color: var(--accent-contrast);">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-              </div>
+          <!-- Right (7 cols): Active Menu & Combos Management Table -->
+          <div class="lg:col-span-7 theme-surface rounded-2xl p-5 border shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 class="font-serif font-bold text-sm theme-accent-text">OFFER COMBO BUILDER</h3>
-                <p class="text-xs theme-muted">Bundle multiple services into a luxury combo package</p>
+                <h3 class="font-serif font-bold text-base theme-accent-text">SALON MENU &amp; ACTIVE OFFERS</h3>
+                <p class="text-xs theme-muted">Toggle availability, edit prices, or remove items</p>
               </div>
+              <input type="text" id="manageCatalogSearch" oninput="renderCatalogManagerTable()" placeholder="Filter menu..." class="px-3 py-1.5 rounded-xl theme-input border text-xs" />
             </div>
-            <form onsubmit="saveComboPackage(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">Combo Package Title *</label>
-                <input type="text" id="comboTitle" required placeholder="e.g., He Royal Grooming Combo" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">Select Services to Bundle (Check 2 or more)</label>
-                <div id="comboServiceChecklist" class="max-h-40 overflow-y-auto p-2.5 rounded-xl theme-input border space-y-1.5 text-xs">
-                  <!-- Checkboxes populated dynamically -->
-                </div>
-              </div>
-              <div class="p-3 rounded-xl theme-deep-box border flex items-center justify-between text-xs" style="border-color: var(--accent-border);">
-                <span>Combined Regular Value:</span>
-                <strong id="comboAutoRegularValue" class="text-sm font-extrabold theme-accent-text">₹0</strong>
-              </div>
-              <div class="grid grid-cols-2 gap-3 items-end">
-                <div>
-                  <label class="block text-xs font-bold mb-1">Combo Offer Price (₹) *</label>
-                  <input type="number" id="comboOfferPrice" required min="1" oninput="updateComboSavingsPreview()" placeholder="799" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
-                </div>
-                <div class="pb-2 text-right">
-                  <span id="comboDiscountBadge" class="inline-block px-2.5 py-1 rounded-lg theme-accent-soft border font-extrabold text-xs">0% OFF</span>
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">Offer Tagline / Validity Note</label>
-                <input type="text" id="comboTagline" placeholder="e.g., Festive Special • Valid All Week" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">Publish Combo to POS &amp; Booking</button>
-            </form>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b theme-divider theme-muted uppercase tracking-wider">
+                    <th class="py-3 px-2">Service / Combo</th>
+                    <th class="py-3 px-2">Category</th>
+                    <th class="py-3 px-2">Regular</th>
+                    <th class="py-3 px-2">Offer Price</th>
+                    <th class="py-3 px-2">Status</th>
+                    <th class="py-3 px-2 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catalogManagerBody" class="divide-y theme-divider tabular-nums">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 4: BUSINESS ANALYTICS & INVOICE HISTORY
+           ========================================================= -->
+      <section id="view-analytics" class="hidden space-y-6">
+        <div class="theme-surface rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold theme-muted mr-1">Period:</span>
+            <button onclick="setAnalyticsPeriod('today')" data-period="today" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Today</button>
+            <button onclick="setAnalyticsPeriod('week')" data-period="week" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">This Week</button>
+            <button onclick="setAnalyticsPeriod('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">This Month</button>
+            <button onclick="setAnalyticsPeriod('all')" data-period="all" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">All Time</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="exportBillsCsv()" class="px-4 py-2 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5 shadow-xs">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV Report</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right (7 cols): Active Menu & Combos Management Table -->
-        <div class="lg:col-span-7 theme-surface rounded-2xl p-5 border shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="theme-deep-box p-4 rounded-2xl border shadow-md" style="border-color: var(--accent-border);">
+            <p class="text-xs text-smoke-400 font-semibold">Gross Revenue</p>
+            <h4 id="kpiRevenue" class="text-2xl font-extrabold theme-accent-text mt-1">₹0</h4>
+            <p id="kpiPaymentSplit" class="text-[11px] text-smoke-300 mt-1 tabular-nums">Cash: ₹0 • UPI/Card: ₹0</p>
+          </div>
+          <div class="theme-surface p-4 rounded-2xl border">
+            <p class="text-xs theme-muted font-semibold">Net Profit (After Expenses)</p>
+            <h4 id="kpiNetProfit" class="text-2xl font-extrabold theme-accent-text mt-1">₹0</h4>
+            <p id="kpiExpensesSub" class="text-[11px] theme-muted mt-1 tabular-nums">Expenses: ₹0</p>
+          </div>
+          <div class="theme-surface p-4 rounded-2xl border">
+            <p class="text-xs theme-muted font-semibold">Total Bills / Clients</p>
+            <h4 id="kpiTotalBills" class="text-2xl font-extrabold mt-1">0</h4>
+            <p class="text-[11px] theme-muted mt-1">Completed checkouts</p>
+          </div>
+          <div class="theme-surface p-4 rounded-2xl border">
+            <p class="text-xs theme-muted font-semibold">Avg. Ticket Value</p>
+            <h4 id="kpiAvgTicket" class="text-2xl font-extrabold mt-1">₹0</h4>
+            <p class="text-[11px] theme-muted mt-1">Revenue per client</p>
+          </div>
+          <div class="theme-surface p-4 rounded-2xl border">
+            <p class="text-xs theme-muted font-semibold">Offer &amp; Combo Discounts</p>
+            <h4 id="kpiSavingsGiven" class="text-2xl font-extrabold mt-1">₹0</h4>
+            <p class="text-[11px] theme-muted mt-1">Client value unlocked</p>
+          </div>
+        </div>
+
+        <!-- Visual Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 theme-surface p-5 rounded-2xl border">
+            <h3 class="font-serif font-bold text-sm theme-accent-text mb-1">DAILY REVENUE TREND (LAST 7 DAYS)</h3>
+            <p class="text-xs theme-muted mb-4">Visual daily billing performance synced to active luxury palette</p>
+            <div class="w-full h-56 relative">
+              <canvas id="revenueChartCanvas" class="w-full h-full"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 theme-surface p-5 rounded-2xl border flex flex-col justify-between gap-4">
             <div>
-              <h3 class="font-serif font-bold text-base theme-accent-text">SALON MENU &amp; ACTIVE OFFERS</h3>
-              <p class="text-xs theme-muted">Toggle availability, edit prices, or remove items</p>
+              <h3 class="font-serif font-bold text-sm theme-accent-text mb-3">REVENUE BY SEGMENT</h3>
+              <div id="segmentBreakdownBars" class="space-y-2.5 text-xs tabular-nums"></div>
             </div>
-            <input type="text" id="manageCatalogSearch" oninput="renderCatalogManagerTable()" placeholder="Filter menu..." class="px-3 py-1.5 rounded-xl theme-input border text-xs" />
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b theme-divider theme-muted uppercase tracking-wider">
-                  <th class="py-3 px-2">Service / Combo</th>
-                  <th class="py-3 px-2">Category</th>
-                  <th class="py-3 px-2">Regular</th>
-                  <th class="py-3 px-2">Offer Price</th>
-                  <th class="py-3 px-2">Status</th>
-                  <th class="py-3 px-2 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="catalogManagerBody" class="divide-y theme-divider">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
+            <div class="pt-3 border-t theme-divider">
+              <h3 class="font-serif font-bold text-sm theme-accent-text mb-2.5">STYLIST LEADERBOARD</h3>
+              <div id="stylistLeaderboard" class="space-y-2 text-xs tabular-nums"></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =========================================================
-         VIEW 4: BUSINESS ANALYTICS & INVOICE HISTORY (OPERATOR)
-         ========================================================= -->
-    <section id="view-analytics" class="hidden space-y-6">
-      <div class="theme-surface rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold theme-muted mr-1">Period:</span>
-          <button onclick="setAnalyticsPeriod('today')" data-period="today" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">Today</button>
-          <button onclick="setAnalyticsPeriod('week')" data-period="week" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">This Week</button>
-          <button onclick="setAnalyticsPeriod('month')" data-period="month" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">This Month</button>
-          <button onclick="setAnalyticsPeriod('all')" data-period="all" class="period-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">All Time</button>
+        <!-- Top Services + Full Invoice Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 theme-surface p-5 rounded-2xl border">
+            <h3 class="font-serif font-bold text-sm theme-accent-text mb-3">TOP SELLING SERVICES &amp; COMBOS</h3>
+            <div id="topServicesList" class="space-y-2.5 text-xs tabular-nums"></div>
+          </div>
+
+          <div class="lg:col-span-8 theme-surface p-5 rounded-2xl border">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-serif font-bold text-sm theme-accent-text">INVOICE HISTORY LOG</h3>
+              <input type="text" id="invoiceSearchInput" oninput="renderAnalytics()" placeholder="Search invoice #, client, phone..." class="px-3 py-1.5 rounded-xl theme-input border text-xs" />
+            </div>
+            <div class="overflow-x-auto max-h-80">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b theme-divider theme-muted uppercase">
+                    <th class="py-2.5 px-2">Invoice</th>
+                    <th class="py-2.5 px-2">Date</th>
+                    <th class="py-2.5 px-2">Client</th>
+                    <th class="py-2.5 px-2">Stylist</th>
+                    <th class="py-2.5 px-2">Mode</th>
+                    <th class="py-2.5 px-2">Total</th>
+                    <th class="py-2.5 px-2 text-right">Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceHistoryBody" class="divide-y theme-divider tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportBillsCsv()" class="px-4 py-2 rounded-xl luxury-cta-btn text-xs flex items-center gap-1.5 shadow-sm">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Export CSV Report</span>
+      </section>
+
+      <!-- =========================================================
+           VIEW 5: CRM, EXPENSES, STYLISTS & BACKUP
+           ========================================================= -->
+      <section id="view-operations" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Daily Salon Expense Tracker (6 cols) -->
+          <div class="lg:col-span-6 theme-surface p-5 rounded-2xl border space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl theme-deep-box flex items-center justify-center theme-accent-text">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm theme-accent-text">DAILY SALON EXPENSE LOG</h3>
+                <p class="text-xs theme-muted">Track cosmetics stock, utility bills, refreshments &amp; payouts</p>
+              </div>
+            </div>
+            <form onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input type="text" id="expTitle" required placeholder="Expense description" class="sm:col-span-2 px-3 py-2 rounded-xl theme-input border text-xs" />
+              <input type="number" id="expAmount" required min="1" placeholder="Amount (₹)" class="px-3 py-2 rounded-xl theme-input border text-xs tabular-nums" />
+              <button type="submit" class="py-2 px-3 rounded-xl deep-pill-btn font-bold text-xs">+ Log Expense</button>
+            </form>
+            <div id="expenseListContainer" class="space-y-2 max-h-72 overflow-y-auto tabular-nums"></div>
+          </div>
+
+          <!-- Stylist Staff Manager & Data Backup (6 cols) -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="theme-surface p-5 rounded-2xl border space-y-3">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+                <h3 class="font-serif font-bold text-sm theme-accent-text">STYLISTS &amp; CHAIRS</h3>
+              </div>
+              <form onsubmit="addStylist(event)" class="flex gap-2">
+                <input type="text" id="newStylistName" required placeholder="Add stylist name..." class="flex-1 px-3 py-2 rounded-xl theme-input border text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl luxury-cta-btn text-xs">Add</button>
+              </form>
+              <div id="stylistTagsContainer" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <div class="theme-surface p-5 rounded-2xl border space-y-3">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <h3 class="font-serif font-bold text-sm theme-accent-text">BACKUP &amp; DATA SAFETY</h3>
+              </div>
+              <p class="text-xs theme-muted">Download a complete JSON backup of all bills, 1-hour bookings, services, combos, and client records.</p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-xl deep-pill-btn text-xs font-bold flex items-center gap-1.5">
+                  <span>Download Backup</span>
+                </button>
+                <label class="px-3.5 py-2 rounded-xl theme-input text-xs font-bold border cursor-pointer hover:border-current transition flex items-center gap-1.5">
+                  <span>Restore JSON</span>
+                  <input type="file" accept=".json" onchange="restoreJsonBackup(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Loyalty Directory (12 cols) -->
+          <div class="lg:col-span-12 theme-surface p-5 rounded-2xl border space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl theme-deep-box flex items-center justify-center theme-accent-text">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-sm theme-accent-text">VIP CLIENT LOYALTY DIRECTORY</h3>
+                <p class="text-xs theme-muted">Auto-tracked repeat visitors &amp; reward points (1 pt per ₹100 spent)</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-72">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b theme-divider theme-muted uppercase">
+                    <th class="py-2 px-2">Client Name</th>
+                    <th class="py-2 px-2">Phone</th>
+                    <th class="py-2 px-2">Visits</th>
+                    <th class="py-2 px-2">Total Spend</th>
+                    <th class="py-2 px-2">Loyalty Pts</th>
+                  </tr>
+                </thead>
+                <tbody id="crmDirectoryBody" class="divide-y theme-divider tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL 0: LUXURY THEME, PALETTE & FONT TYPOGRAPHY STUDIO
+       ========================================================= -->
+  <div id="themeStudioModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-glass-dock rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-extrabold text-sm theme-accent-text">THEME &amp; TYPOGRAPHY STUDIO</h3>
+          <p class="text-[11px] theme-muted">Customize salon color palette, font pairing &amp; night/day mode</p>
+        </div>
+        <button onclick="document.getElementById('themeStudioModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center font-bold hover:opacity-80">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- 1. Color Palette Selector -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider theme-muted">1. Luxury Color Palette</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="applyLuxuryPalette('jet-cherry')" data-palette-opt="jet-cherry" class="palette-opt-btn p-3 rounded-2xl border text-left transition flex flex-col gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-jet-900 border border-white/30"></span>
+                <span class="w-4 h-4 rounded-full bg-cherry-500"></span>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold">Jet &amp; Cherry</p>
+                <p class="text-[10px] theme-muted">Signature Crimson</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="applyLuxuryPalette('cocoa-turquoise')" data-palette-opt="cocoa-turquoise" class="palette-opt-btn p-3 rounded-2xl border text-left transition flex flex-col gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-cocoa-900 border border-sand-200/40"></span>
+                <span class="w-4 h-4 rounded-full bg-turquoise-500"></span>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold">Cocoa &amp; Aqua</p>
+                <p class="text-[10px] theme-muted">Warm Sand &amp; Teal</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="applyLuxuryPalette('obsidian-volt')" data-palette-opt="obsidian-volt" class="palette-opt-btn p-3 rounded-2xl border text-left transition flex flex-col gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-[#111310] border border-white/30"></span>
+                <span class="w-4 h-4 rounded-full bg-[#B9F227]"></span>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold">Obsidian &amp; Volt</p>
+                <p class="text-[10px] theme-muted">Frosted Glass Lime</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Display & UI Font Pairing Selector -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider theme-muted">2. Display &amp; POS Font Pairing</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="applyFontPairing('editorial')" data-font-opt="editorial" class="font-opt-btn p-3 rounded-2xl border text-left transition">
+              <p style="font-family: 'Cinzel', serif;" class="text-sm font-bold">Cinzel</p>
+              <p style="font-family: 'Plus Jakarta Sans', sans-serif;" class="text-[11px] theme-muted mt-0.5">Royal Editorial</p>
+            </button>
+
+            <button type="button" onclick="applyFontPairing('modern-luxury')" data-font-opt="modern-luxury" class="font-opt-btn p-3 rounded-2xl border text-left transition">
+              <p style="font-family: 'Cormorant Garamond', serif;" class="text-base font-bold leading-tight">Cormorant</p>
+              <p style="font-family: 'Inter', sans-serif;" class="text-[11px] theme-muted mt-0.5">Modern Couture</p>
+            </button>
+
+            <button type="button" onclick="applyFontPairing('tech-pos')" data-font-opt="tech-pos" class="font-opt-btn p-3 rounded-2xl border text-left transition">
+              <p style="font-family: 'Space Grotesk', sans-serif;" class="text-sm font-bold">Grotesk</p>
+              <p style="font-family: 'Plus Jakarta Sans', sans-serif;" class="text-[11px] theme-muted mt-0.5">Clean Tech POS</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Night / Day Mode & Sidebar Layout Switch -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div onclick="toggleDarkMode()" class="p-3 rounded-2xl border border-black/10 dark:border-white/10 flex items-center justify-between cursor-pointer hover:bg-black/5 dark:hover:bg-white/5">
+            <span class="text-xs font-bold">Night Mode</span>
+            <div class="glass-toggle-track">
+              <div class="glass-toggle-thumb"></div>
+            </div>
+          </div>
+
+          <button type="button" onclick="toggleGlassSidebar()" class="p-3 rounded-2xl border border-black/10 dark:border-white/10 flex items-center justify-between text-xs font-bold hover:bg-black/5 dark:hover:bg-white/5">
+            <span>Sidebar Width</span>
+            <span id="modalSidebarStateLabel" class="theme-accent-text font-extrabold">Rail / Full</span>
           </button>
         </div>
       </div>
 
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="theme-deep-box p-4 rounded-2xl border shadow-md" style="border-color: var(--accent-border);">
-          <p class="text-xs text-smoke-400 font-semibold">Gross Revenue</p>
-          <h4 id="kpiRevenue" class="text-2xl font-extrabold theme-accent-text mt-1">₹0</h4>
-          <p id="kpiPaymentSplit" class="text-[11px] text-smoke-300 mt-1">Cash: ₹0 • UPI/Card: ₹0</p>
-        </div>
-        <div class="theme-surface p-4 rounded-2xl border">
-          <p class="text-xs theme-muted font-semibold">Net Profit (After Expenses)</p>
-          <h4 id="kpiNetProfit" class="text-2xl font-extrabold theme-accent-text mt-1">₹0</h4>
-          <p id="kpiExpensesSub" class="text-[11px] theme-muted mt-1">Expenses: ₹0</p>
-        </div>
-        <div class="theme-surface p-4 rounded-2xl border">
-          <p class="text-xs theme-muted font-semibold">Total Bills / Clients</p>
-          <h4 id="kpiTotalBills" class="text-2xl font-extrabold mt-1">0</h4>
-          <p class="text-[11px] theme-muted mt-1">Completed checkouts</p>
-        </div>
-        <div class="theme-surface p-4 rounded-2xl border">
-          <p class="text-xs theme-muted font-semibold">Avg. Ticket Value</p>
-          <h4 id="kpiAvgTicket" class="text-2xl font-extrabold mt-1">₹0</h4>
-          <p class="text-[11px] theme-muted mt-1">Revenue per client</p>
-        </div>
-        <div class="theme-surface p-4 rounded-2xl border">
-          <p class="text-xs theme-muted font-semibold">Offer &amp; Combo Discounts</p>
-          <h4 id="kpiSavingsGiven" class="text-2xl font-extrabold mt-1">₹0</h4>
-          <p class="text-[11px] theme-muted mt-1">Client value unlocked</p>
-        </div>
+      <div class="px-5 py-3.5 border-t border-black/10 dark:border-white/10 flex justify-end">
+        <button onclick="document.getElementById('themeStudioModal').classList.add('hidden')" class="px-5 py-2 rounded-xl luxury-cta-btn text-xs uppercase tracking-wider">Done</button>
       </div>
-
-      <!-- Visual Charts Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 theme-surface p-5 rounded-2xl border">
-          <h3 class="font-serif font-bold text-sm theme-accent-text mb-1">DAILY REVENUE TREND (LAST 7 DAYS)</h3>
-          <p class="text-xs theme-muted mb-4">Visual daily billing performance synced to active luxury palette</p>
-          <div class="w-full h-56 relative">
-            <canvas id="revenueChartCanvas" class="w-full h-full"></canvas>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 theme-surface p-5 rounded-2xl border flex flex-col justify-between gap-4">
-          <div>
-            <h3 class="font-serif font-bold text-sm theme-accent-text mb-3">REVENUE BY SEGMENT</h3>
-            <div id="segmentBreakdownBars" class="space-y-2.5 text-xs"></div>
-          </div>
-          <div class="pt-3 border-t theme-divider">
-            <h3 class="font-serif font-bold text-sm theme-accent-text mb-2.5">STYLIST LEADERBOARD</h3>
-            <div id="stylistLeaderboard" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Top Services + Full Invoice Log -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-4 theme-surface p-5 rounded-2xl border">
-          <h3 class="font-serif font-bold text-sm theme-accent-text mb-3">TOP SELLING SERVICES &amp; COMBOS</h3>
-          <div id="topServicesList" class="space-y-2.5 text-xs"></div>
-        </div>
-
-        <div class="lg:col-span-8 theme-surface p-5 rounded-2xl border">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="font-serif font-bold text-sm theme-accent-text">INVOICE HISTORY LOG</h3>
-            <input type="text" id="invoiceSearchInput" oninput="renderAnalytics()" placeholder="Search invoice #, client, phone..." class="px-3 py-1.5 rounded-xl theme-input border text-xs" />
-          </div>
-          <div class="overflow-x-auto max-h-80">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b theme-divider theme-muted uppercase">
-                  <th class="py-2.5 px-2">Invoice</th>
-                  <th class="py-2.5 px-2">Date</th>
-                  <th class="py-2.5 px-2">Client</th>
-                  <th class="py-2.5 px-2">Stylist</th>
-                  <th class="py-2.5 px-2">Mode</th>
-                  <th class="py-2.5 px-2">Total</th>
-                  <th class="py-2.5 px-2 text-right">Receipt</th>
-                </tr>
-              </thead>
-              <tbody id="invoiceHistoryBody" class="divide-y theme-divider"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 5: CRM, EXPENSES, STYLISTS & BACKUP (OPERATOR)
-         ========================================================= -->
-    <section id="view-operations" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Daily Salon Expense Tracker (6 cols) -->
-        <div class="lg:col-span-6 theme-surface p-5 rounded-2xl border space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl theme-deep-box flex items-center justify-center theme-accent-text">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <div>
-              <h3 class="font-serif font-bold text-sm theme-accent-text">DAILY SALON EXPENSE LOG</h3>
-              <p class="text-xs theme-muted">Track cosmetics stock, utility bills, refreshments &amp; payouts</p>
-            </div>
-          </div>
-          <form onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-            <input type="text" id="expTitle" required placeholder="Expense description" class="sm:col-span-2 px-3 py-2 rounded-xl theme-input border text-xs" />
-            <input type="number" id="expAmount" required min="1" placeholder="Amount (₹)" class="px-3 py-2 rounded-xl theme-input border text-xs" />
-            <button type="submit" class="py-2 px-3 rounded-xl deep-pill-btn font-bold text-xs">+ Log Expense</button>
-          </form>
-          <div id="expenseListContainer" class="space-y-2 max-h-72 overflow-y-auto"></div>
-        </div>
-
-        <!-- Stylist Staff Manager & Data Backup (6 cols) -->
-        <div class="lg:col-span-6 space-y-5">
-          <div class="theme-surface p-5 rounded-2xl border space-y-3">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
-              <h3 class="font-serif font-bold text-sm theme-accent-text">STYLISTS &amp; CHAIRS</h3>
-            </div>
-            <form onsubmit="addStylist(event)" class="flex gap-2">
-              <input type="text" id="newStylistName" required placeholder="Add stylist name..." class="flex-1 px-3 py-2 rounded-xl theme-input border text-xs" />
-              <button type="submit" class="px-4 py-2 rounded-xl luxury-cta-btn text-xs">Add</button>
-            </form>
-            <div id="stylistTagsContainer" class="flex flex-wrap gap-2 pt-1"></div>
-          </div>
-
-          <div class="theme-surface p-5 rounded-2xl border space-y-3">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              <h3 class="font-serif font-bold text-sm theme-accent-text">BACKUP &amp; DATA SAFETY</h3>
-            </div>
-            <p class="text-xs theme-muted">Download a complete JSON backup of all bills, 1-hour bookings, services, combos, and client records.</p>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-xl deep-pill-btn text-xs font-bold flex items-center gap-1.5">
-                <span>Download Backup</span>
-              </button>
-              <label class="px-3.5 py-2 rounded-xl theme-input text-xs font-bold border cursor-pointer hover:border-cherry-500 transition flex items-center gap-1.5">
-                <span>Restore JSON</span>
-                <input type="file" accept=".json" onchange="restoreJsonBackup(event)" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Customer Loyalty Directory (12 cols) -->
-        <div class="lg:col-span-12 theme-surface p-5 rounded-2xl border space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl theme-deep-box flex items-center justify-center theme-accent-text">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17l2-11 5 4 3-6 3 6 5-4 2 11H2z"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-            </div>
-            <div>
-              <h3 class="font-serif font-bold text-sm theme-accent-text">VIP CLIENT LOYALTY DIRECTORY</h3>
-              <p class="text-xs theme-muted">Auto-tracked repeat visitors &amp; reward points (1 pt per ₹100 spent)</p>
-            </div>
-          </div>
-          <div class="overflow-x-auto max-h-72">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b theme-divider theme-muted uppercase">
-                  <th class="py-2 px-2">Client Name</th>
-                  <th class="py-2 px-2">Phone</th>
-                  <th class="py-2 px-2">Visits</th>
-                  <th class="py-2 px-2">Total Spend</th>
-                  <th class="py-2 px-2">Loyalty Pts</th>
-                </tr>
-              </thead>
-              <tbody id="crmDirectoryBody" class="divide-y theme-divider"></tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
+    </div>
+  </div>
 
   <!-- =========================================================
        MODAL 1: SHARE CUSTOMER ONLINE BOOKING LINK & QR
@@ -1217,7 +1712,7 @@
   <div id="shareLinkModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="theme-surface rounded-2xl max-w-md w-full border-2 shadow-2xl overflow-hidden" style="border-color: var(--accent);">
       <div class="px-5 py-3.5 theme-deep-box flex items-center justify-between">
-        <span class="font-serif font-extrabold text-xs tracking-widest theme-accent-text">CUSTOMER ONLINE BOOKING LINK</span>
+        <span class="font-serif font-extrabold text-xs theme-accent-text">CUSTOMER ONLINE BOOKING LINK</span>
         <button onclick="document.getElementById('shareLinkModal').classList.add('hidden')" class="text-smoke-400 hover:text-white font-bold">✕</button>
       </div>
       <div class="p-5 space-y-4 text-center">
@@ -1225,7 +1720,6 @@
           Share this direct link on WhatsApp or Instagram bio. Customers can check <strong>how many members are waiting</strong>, see <strong>green 1-hour free slots</strong>, and book their haircut slot online.
         </p>
 
-        <!-- Generated QR Visual for Salon Desk -->
         <div class="bg-white p-3.5 rounded-2xl inline-block mx-auto border-2 shadow-inner" style="border-color: var(--accent);">
           <svg viewBox="0 0 120 120" class="w-36 h-36 mx-auto" fill="#0D0D0C">
             <rect x="10" y="10" width="30" height="30" fill="none" stroke="#0D0D0C" stroke-width="6"/>
@@ -1267,13 +1761,13 @@
   <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="theme-surface rounded-2xl max-w-md w-full border shadow-2xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color: var(--accent-border);">
       <div class="px-5 py-3 theme-deep-box theme-accent-text flex items-center justify-between no-print">
-        <span class="font-serif font-bold text-sm tracking-wider">TAX / SERVICE RECEIPT</span>
+        <span class="font-serif font-bold text-sm">TAX / SERVICE RECEIPT</span>
         <button onclick="closeReceiptModal()" class="text-smoke-400 hover:text-white text-lg font-bold">✕</button>
       </div>
       
-      <div id="receiptPrintArea" class="p-6 bg-white text-jet-900 overflow-y-auto font-mono text-xs space-y-3">
+      <div id="receiptPrintArea" class="p-6 bg-white text-jet-900 overflow-y-auto font-mono text-xs space-y-3 tabular-nums">
         <div class="text-center border-b border-dashed border-smoke-500 pb-3">
-          <h2 class="font-serif font-extrabold text-lg tracking-wider text-jet-900">HE &amp; SHE</h2>
+          <h2 class="font-serif font-extrabold text-lg text-jet-900">HE &amp; SHE</h2>
           <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-smoke-600">PREMIUM SALON &amp; STUDIO</p>
           <p class="text-[11px] mt-1">Style • Beauty • Expert Hair &amp; Grooming</p>
           <p class="text-[11px]">Ph: +91 86109 47770 | PIN: 625601</p>
@@ -1313,15 +1807,15 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: ONLINE BOOKING CONFIRMATION & 1-HOUR PASS (WITH SAVE PASS BUTTON)
+       MODAL 3: ONLINE BOOKING CONFIRMATION & 1-HOUR PASS
        ========================================================= -->
   <div id="bookingTicketModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="theme-surface rounded-2xl max-w-sm w-full border-2 shadow-2xl overflow-hidden" style="border-color: #10B981;">
       <div class="px-5 py-3.5 theme-deep-box flex items-center justify-between">
-        <span class="font-serif font-extrabold text-xs tracking-widest text-emerald-400">1-HOUR SLOT CONFIRMED</span>
+        <span class="font-serif font-extrabold text-xs text-emerald-400">1-HOUR SLOT CONFIRMED</span>
         <button onclick="document.getElementById('bookingTicketModal').classList.add('hidden')" class="text-smoke-400 hover:text-white font-bold">✕</button>
       </div>
-      <div id="bookingTicketContent" class="p-5 space-y-4 text-center"></div>
+      <div id="bookingTicketContent" class="p-5 space-y-4 text-center tabular-nums"></div>
       <div class="p-3.5 sm:p-4 theme-deep-box border-t border-white/10 grid grid-cols-3 gap-2">
         <button onclick="saveBookingPassImage()" class="py-2.5 px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-jet-950 font-extrabold text-xs flex items-center justify-center gap-1 shadow transition">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1364,7 +1858,7 @@
       <div>
         <p class="font-extrabold text-base">HE &amp; SHE PREMIUM SALON</p>
         <p class="text-xs theme-muted">UPI / Mobile: <strong class="theme-accent-text">8610947770@upi</strong></p>
-        <p id="upiModalAmount" class="text-2xl font-extrabold theme-accent-text mt-2">₹0</p>
+        <p id="upiModalAmount" class="text-2xl font-extrabold theme-accent-text mt-2 tabular-nums">₹0</p>
       </div>
       <button onclick="setPaymentMode('UPI'); document.getElementById('upiQrModal').classList.add('hidden');" class="w-full py-2.5 rounded-xl luxury-cta-btn text-xs uppercase">Mark as Paid via UPI</button>
     </div>
@@ -1386,7 +1880,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">Amount (₹)</label>
-          <input type="number" id="customChargePrice" required min="1" placeholder="450" class="w-full px-3 py-2 rounded-xl theme-input border text-sm" />
+          <input type="number" id="customChargePrice" required min="1" placeholder="450" class="w-full px-3 py-2 rounded-xl theme-input border text-sm tabular-nums" />
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl luxury-cta-btn text-xs uppercase">Add to Bill</button>
       </form>
@@ -1395,7 +1889,69 @@
 
   <script>
     /* =====================================================================
-       PALETTE & THEME ENGINE (JET BLACK & CHERRY RED <-> DEEP COCOA & TURQUOISE)
+       FROSTED GLASS SIDEBAR EXPAND / COLLAPSE & QUICK SEARCH ENGINE
+       ===================================================================== */
+    function toggleGlassSidebar() {
+      const sb = document.getElementById('floatingGlassSidebar');
+      const expanded = sb.classList.toggle('sidebar-expanded');
+      document.body.classList.toggle('sidebar-is-expanded', expanded);
+      localStorage.setItem('he_she_sidebar_expanded', expanded ? '1' : '0');
+
+      const chevron = document.getElementById('sidebarChevronIcon');
+      if (chevron) {
+        chevron.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+      const stateLabel = document.getElementById('modalSidebarStateLabel');
+      if (stateLabel) {
+        stateLabel.textContent = expanded ? 'Expanded (268px)' : 'Collapsed Rail (68px)';
+      }
+    }
+
+    function expandAndFocusSidebarSearch() {
+      const sb = document.getElementById('floatingGlassSidebar');
+      if (!sb.classList.contains('sidebar-expanded')) {
+        toggleGlassSidebar();
+      }
+      setTimeout(() => {
+        const inp = document.getElementById('sidebarQuickSearchInput');
+        if (inp) inp.focus();
+      }, 150);
+    }
+
+    function filterSidebarNavItems(query) {
+      const q = (query || '').toLowerCase().trim();
+      document.querySelectorAll('#floatingGlassSidebar .sb-nav-item').forEach(btn => {
+        const label = (btn.dataset.label || '').toLowerCase();
+        btn.style.display = !q || label.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function openMobileGlassSidebar() {
+      const sb = document.getElementById('floatingGlassSidebar');
+      sb.classList.add('sidebar-expanded');
+      sb.classList.remove('-translate-x-[120%]');
+      document.getElementById('mobileGlassBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileGlassSidebar() {
+      if (window.innerWidth < 768) {
+        const sb = document.getElementById('floatingGlassSidebar');
+        sb.classList.add('-translate-x-[120%]');
+        document.getElementById('mobileGlassBackdrop').classList.add('hidden');
+      }
+    }
+
+    // Keyboard shortcut Cmd+K / Ctrl+K to open sidebar quick search
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (window.innerWidth < 768) openMobileGlassSidebar();
+        expandAndFocusSidebarSearch();
+      }
+    });
+
+    /* =====================================================================
+       PALETTE, FONT PAIRING & THEME ENGINE
        ===================================================================== */
     function getActiveColors() {
       const palette = document.documentElement.getAttribute('data-palette') || 'jet-cherry';
@@ -1408,6 +1964,17 @@
           accent: '#19D3C5',
           accentLight: '#6EEBE1',
           accentDark: '#0D8E84'
+        };
+      }
+      if (palette === 'obsidian-volt') {
+        return {
+          deepBg: '#111310',
+          deepCard: '#1A1D18',
+          lightText: '#F5F7F3',
+          mutedText: '#9DA696',
+          accent: '#B9F227',
+          accentLight: '#CEFF52',
+          accentDark: '#8AB80E'
         };
       }
       return {
@@ -1432,30 +1999,58 @@
       }
     }
 
-    function toggleLuxuryPalette() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-palette') || 'jet-cherry';
-      const next = current === 'jet-cherry' ? 'cocoa-turquoise' : 'jet-cherry';
-      html.setAttribute('data-palette', next);
-      localStorage.setItem('he_she_palette', next);
+    function applyLuxuryPalette(paletteKey) {
+      document.documentElement.setAttribute('data-palette', paletteKey);
+      localStorage.setItem('he_she_palette', paletteKey);
 
       const dot = document.getElementById('paletteSwatchDot');
       const label = document.getElementById('paletteLabel');
-      if (next === 'cocoa-turquoise') {
-        dot.className = 'w-3 h-3 rounded-full bg-turquoise-500 ring-2 ring-sand-200/50';
-        label.textContent = 'Cocoa & Turquoise';
-        showToast('Switched to Deep Cocoa, Warm Sand & Turquoise');
+      const sbTag = document.getElementById('sidebarPaletteTag');
+
+      if (paletteKey === 'cocoa-turquoise') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-turquoise-500 ring-2 ring-sand-200/50';
+        label.textContent = 'Cocoa & Aqua';
+        if (sbTag) sbTag.textContent = 'Aqua';
+      } else if (paletteKey === 'obsidian-volt') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#B9F227] ring-2 ring-white/40';
+        label.textContent = 'Obsidian Volt';
+        if (sbTag) sbTag.textContent = 'Volt';
       } else {
-        dot.className = 'w-3 h-3 rounded-full bg-cherry-500 ring-2 ring-white/40';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-cherry-500 ring-2 ring-white/40';
         label.textContent = 'Jet & Cherry';
-        showToast('Switched to Jet Black, Smoke Grey & Cherry Red');
+        if (sbTag) sbTag.textContent = 'Cherry';
       }
+
+      document.querySelectorAll('.palette-opt-btn').forEach(btn => {
+        const active = btn.dataset.paletteOpt === paletteKey;
+        btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-subtle)';
+        btn.style.background = active ? 'var(--accent-soft)' : '';
+      });
 
       syncStaticSvgColors();
       renderPosCatalog();
       if (!document.getElementById('view-analytics').classList.contains('hidden')) {
         drawRevenueBarChart();
       }
+    }
+
+    function applyFontPairing(fontKey) {
+      document.documentElement.setAttribute('data-font', fontKey);
+      localStorage.setItem('he_she_font', fontKey);
+
+      document.querySelectorAll('.font-opt-btn').forEach(btn => {
+        const active = btn.dataset.fontOpt === fontKey;
+        btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-subtle)';
+        btn.style.background = active ? 'var(--accent-soft)' : '';
+      });
+    }
+
+    function openThemeStudioModal() {
+      const currentPal = document.documentElement.getAttribute('data-palette') || 'jet-cherry';
+      const currentFont = document.documentElement.getAttribute('data-font') || 'editorial';
+      applyLuxuryPalette(currentPal);
+      applyFontPairing(currentFont);
+      document.getElementById('themeStudioModal').classList.remove('hidden');
     }
 
     function toggleDarkMode() {
@@ -1468,7 +2063,7 @@
     }
 
     /* =====================================================================
-       BESPOKE LUXURY SALON SVG ARTWORK LIBRARY (SHEARS "SISUR", CHEEPU COMB, RAZOR)
+       BESPOKE LUXURY SALON SVG ARTWORK LIBRARY
        ===================================================================== */
     function getServiceArtworkSVG(artworkKey, isCombo = false) {
       const c = getActiveColors();
@@ -1658,7 +2253,6 @@
       return (h * 60) + (m || 0);
     }
 
-    /* Generate 1-Hour Gap Slots dynamically from Shop Opening to Closing Time */
     function generateHourlySlots() {
       const settings = appState.shopSettings || { openTime: '09:00', closeTime: '21:00', slotGapMins: 60, status: 'OPEN' };
       const openM = parseTimeStrToMins(settings.openTime);
@@ -1684,7 +2278,6 @@
       return slots;
     }
 
-    /* Sample Live Queue matching user scenario: 1 Customer On Chair (1:00 PM - 2:00 PM) + 3 Members Waiting */
     function generateDefaultQueue() {
       const now = Date.now();
       return [
@@ -1938,28 +2531,8 @@
     }
 
     /* =====================================================================
-       THREE-LINE MENU DRAWER & CUSTOMER LINK (?book=1)
+       CUSTOMER LINK (?book=1) & PREVIEW MODE LAYOUT
        ===================================================================== */
-    function toggleNavDrawer() {
-      const panel = document.getElementById('navDrawerPanel');
-      const isClosed = panel.classList.contains('-translate-x-full');
-      if (isClosed) {
-        openNavDrawer();
-      } else {
-        closeNavDrawer();
-      }
-    }
-
-    function openNavDrawer() {
-      document.getElementById('navDrawerBackdrop').classList.remove('hidden');
-      document.getElementById('navDrawerPanel').classList.remove('-translate-x-full');
-    }
-
-    function closeNavDrawer() {
-      document.getElementById('navDrawerBackdrop').classList.add('hidden');
-      document.getElementById('navDrawerPanel').classList.add('-translate-x-full');
-    }
-
     function getCustomerBookingUrl() {
       const url = new URL(window.location.href);
       url.searchParams.set('book', '1');
@@ -2016,15 +2589,13 @@
 
     function applyCustomerViewLayout() {
       const customerMode = isCustomerViewActive();
-
-      const drawerOpLinks = document.getElementById('drawerOperatorLinks');
-      const drawerCustInfo = document.getElementById('drawerCustomerInfo');
-      const drawerShareBtn = document.getElementById('drawerShareLinkBtn');
+      const floatingSidebar = document.getElementById('floatingGlassSidebar');
+      const mobileMenuBtn = document.getElementById('mobileMenuTriggerBtn');
       const quickQueueBtn = document.getElementById('headerQuickQueueBtn');
 
-      if (drawerOpLinks) drawerOpLinks.classList.toggle('hidden', customerMode);
-      if (drawerCustInfo) drawerCustInfo.classList.toggle('hidden', !customerMode);
-      if (drawerShareBtn) drawerShareBtn.classList.toggle('hidden', isDedicatedCustomerLink);
+      document.body.classList.toggle('customer-preview-active', customerMode);
+      if (floatingSidebar) floatingSidebar.classList.toggle('hidden', customerMode);
+      if (mobileMenuBtn) mobileMenuBtn.classList.toggle('hidden', customerMode);
       if (quickQueueBtn) quickQueueBtn.classList.toggle('hidden', customerMode);
 
       document.getElementById('headerShareLinkBtn').classList.toggle('hidden', isDedicatedCustomerLink);
@@ -2120,7 +2691,7 @@
     }
 
     /* =====================================================================
-       NAVIGATION & HEADER QUEUE SYNC
+       NAVIGATION & FROSTED GLASS ACTIVE TAB HIGHLIGHT
        ===================================================================== */
     function switchTab(tabName) {
       if (isCustomerViewActive()) {
@@ -2132,17 +2703,14 @@
         if (viewEl) viewEl.classList.add('hidden');
         const btn = document.getElementById(`tab-${t}`);
         if (btn) {
-          btn.style.background = 'transparent';
-          btn.style.color = '';
-          btn.classList.remove('shadow-md');
+          btn.classList.remove('sb-active');
         }
       });
+
       document.getElementById(`view-${tabName}`).classList.remove('hidden');
       const activeBtn = document.getElementById(`tab-${tabName}`);
       if (activeBtn) {
-        activeBtn.style.background = 'var(--accent)';
-        activeBtn.style.color = 'var(--accent-contrast)';
-        activeBtn.classList.add('shadow-md');
+        activeBtn.classList.add('sb-active');
       }
 
       updateHeaderQueueBadge();
@@ -2156,19 +2724,16 @@
     }
 
     function updateHeaderQueueBadge() {
+      const count = appState.appointments.length;
       const badge = document.getElementById('headerQueueBadge');
-      if (badge) badge.textContent = appState.appointments.length;
+      if (badge) badge.textContent = count;
 
-      const drawerBadge = document.getElementById('drawerQueueBadge');
-      if (drawerBadge) drawerBadge.textContent = appState.appointments.length;
+      const sbExpandedBadge = document.getElementById('sidebarQueueBadgeExpanded');
+      if (sbExpandedBadge) sbExpandedBadge.textContent = count;
 
-      const heroQueueCount = document.getElementById('posHeroQueueCount');
-      if (heroQueueCount) heroQueueCount.textContent = appState.appointments.length;
-
-      const metrics = computeLiveQueueTimings();
-      const posWaitPill = document.getElementById('posHeroWaitPill');
-      if (posWaitPill) {
-        posWaitPill.textContent = `Next Free Slot: ${metrics.nextFreeSlotLabel}`;
+      const sbCollapsedDot = document.getElementById('sidebarQueueDotCollapsed');
+      if (sbCollapsedDot) {
+        sbCollapsedDot.style.display = count > 0 ? 'block' : 'none';
       }
     }
 
@@ -2180,7 +2745,6 @@
       const inChairItems = appState.appointments.filter(a => a.status === 'In Chair');
       const waitingItems = appState.appointments.filter(a => a.status !== 'In Chair');
 
-      // Map booked slots (both In Chair and Waiting)
       const slotBookingMap = {};
       appState.appointments.forEach(apt => {
         if (apt.slotId) {
@@ -2229,7 +2793,6 @@
       syncShopHeaderUI();
       populateShareUrlInputs();
 
-      // Populate services dropdown
       const srvSelect = document.getElementById('obServiceSelect');
       const currentSrvVal = srvSelect.value;
       const activeItems = appState.catalog.filter(i => i.active);
@@ -2241,7 +2804,6 @@
         srvSelect.value = currentSrvVal;
       }
 
-      // Populate stylists dropdown
       const stySelect = document.getElementById('obStylistSelect');
       const currentStyVal = stySelect.value;
       stySelect.innerHTML = appState.stylists.map(s => `<option value="${s}">${s}</option>`).join('');
@@ -2251,7 +2813,6 @@
 
       const metrics = computeLiveQueueTimings();
 
-      // Update Live Telemetry Strip
       const onChairEl = document.getElementById('statOnChairTitle');
       const onChairSubEl = document.getElementById('statOnChairSub');
       if (metrics.inChair.length > 0) {
@@ -2279,7 +2840,6 @@
       const shopStatus = appState.shopSettings?.status || 'OPEN';
       document.getElementById('statShopStatusSummary').textContent = `Shop ${shopStatus} • ${appState.shopSettings?.slotGapMins || 60}-Min Gap`;
 
-      // Render 1-Hour Slots Grid (Green = Available, Red = Booked / On Chair)
       renderHourlySlotsGrid(metrics);
       updateOnlineBookingPreview();
       renderLiveTimingQueue(metrics);
@@ -2291,7 +2851,6 @@
       const hiddenSlotInput = document.getElementById('obSelectedSlotId');
       let selectedId = hiddenSlotInput.value;
 
-      // Auto-select first green free slot if none selected or if selected became booked
       if (!selectedId || !metrics.greenSlots.some(s => s.id === selectedId)) {
         selectedId = metrics.greenSlots[0] ? metrics.greenSlots[0].id : '';
         hiddenSlotInput.value = selectedId;
@@ -2407,7 +2966,7 @@
         service: item.name,
         duration: appState.shopSettings?.slotGapMins || 60,
         stylist,
-        source: isCustomerViewActive() ? 'Online Booking' : 'Online Booking',
+        source: 'Online Booking',
         slotId: chosenSlot.id,
         slotLabel: chosenSlot.label,
         status: 'Waiting',
@@ -2415,7 +2974,6 @@
       };
 
       appState.appointments.push(newBooking);
-      // Sort appointments chronologically by slot start time
       appState.appointments.sort((a, b) => {
         if (a.status === 'In Chair' && b.status !== 'In Chair') return -1;
         if (b.status === 'In Chair' && a.status !== 'In Chair') return 1;
@@ -2473,7 +3031,6 @@
       window.open(`https://wa.me/${phoneParam}?text=${encodeURIComponent(lines)}`, '_blank');
     }
 
-    /* Generate High-Resolution Luxury Salon Pass PNG & Download */
     function saveBookingPassImage() {
       if (!activeTicketBooking) return;
       const b = activeTicketBooking;
@@ -2487,11 +3044,9 @@
       canvas.height = h;
       const ctx = canvas.getContext('2d');
 
-      // Outer Dark Luxury Card Background
       ctx.fillStyle = c.deepBg;
       ctx.fillRect(0, 0, w, h);
 
-      // Emerald Outer Border Frame
       ctx.strokeStyle = '#10B981';
       ctx.lineWidth = 8;
       if (ctx.roundRect) {
@@ -2502,7 +3057,6 @@
         ctx.strokeRect(22, 22, w - 44, h - 44);
       }
 
-      // Top Header Bar
       ctx.fillStyle = '#10B981';
       ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
@@ -2513,7 +3067,6 @@
       ctx.font = '800 22px "Cinzel", serif';
       ctx.fillText('HE & SHE SALON', w - 56, 84);
 
-      // Divider
       ctx.strokeStyle = 'rgba(255,255,255,0.12)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -2521,7 +3074,6 @@
       ctx.lineTo(w - 48, 112);
       ctx.stroke();
 
-      // Status Pill
       ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
       ctx.strokeStyle = 'rgba(16, 185, 129, 0.5)';
       ctx.lineWidth = 2;
@@ -2536,7 +3088,6 @@
       ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('1-HOUR SLOT RESERVED', w / 2, 178);
 
-      // Booking Token Label & Big Number
       ctx.fillStyle = c.mutedText;
       ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('BOOKING TOKEN', w / 2, 252);
@@ -2545,7 +3096,6 @@
       ctx.font = '800 78px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(`#${b.token}`, w / 2, 334);
 
-      // Details Inner Card
       const boxX = 56, boxY = 382, boxW = w - 112, boxH = 340;
       ctx.fillStyle = c.deepCard;
       ctx.strokeStyle = c.accent;
@@ -2589,7 +3139,6 @@
         ctx.fillText(row.value, boxX + boxW - 28, y);
       });
 
-      // Salon Footer Info
       ctx.textAlign = 'center';
       ctx.fillStyle = c.lightText;
       ctx.font = '700 20px "Cinzel", serif';
@@ -2599,7 +3148,6 @@
       ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('Ph: +91 86109 47770 • PIN: 625601 • @he_she_salons', w / 2, 832);
 
-      // Trigger PNG Download
       const link = document.createElement('a');
       link.download = `HE_SHE_Pass_${b.token}.png`;
       link.href = canvas.toDataURL('image/png');
@@ -2611,10 +3159,8 @@
       const finishedApt = appState.appointments.find(a => a.id === id);
       if (!finishedApt) return;
 
-      // 1. Remove finished customer from live queue
       appState.appointments = appState.appointments.filter(a => a.id !== id);
 
-      // 2. Auto-advance the next waiting customer onto the Chair if no one is currently In Chair
       const stillOnChair = appState.appointments.some(a => a.status === 'In Chair');
       let promotedName = '';
       if (!stillOnChair && appState.appointments.length > 0) {
@@ -2626,7 +3172,6 @@
       saveState();
       updateHeaderQueueBadge();
 
-      // 3. Pre-fill POS Billing Cart with the finished customer & service
       document.getElementById('billCustomerName').value = finishedApt.name;
       document.getElementById('billCustomerPhone').value = finishedApt.phone || '';
       if (finishedApt.segment) {
@@ -2643,7 +3188,6 @@
         if (matched) addToCart(matched.id);
       }
 
-      // 4. Switch to POS Billing tab so operator can finalize & print receipt immediately
       switchTab('pos');
       const remainingCount = appState.appointments.filter(a => a.status !== 'In Chair').length;
       showToast(
@@ -2651,15 +3195,6 @@
           ? `Finished ${finishedApt.name}! ${promotedName} moved ON CHAIR (${remainingCount} remaining waiting).`
           : `Finished ${finishedApt.name}! Ready to generate bill.`
       );
-    }
-
-    function delayQueueBooking(id, extraMins = 10) {
-      const apt = appState.appointments.find(a => a.id === id);
-      if (!apt) return;
-      apt.duration = (apt.duration || 60) + extraMins;
-      saveState();
-      renderOnlineBookingView();
-      showToast(`Added +${extraMins} mins buffer for ${apt.name}`);
     }
 
     function deleteAppointment(id) {
@@ -2718,7 +3253,7 @@
           : (item.phone || 'Walk-in');
 
         return `
-          <div class="rounded-2xl p-4 border-2 transition shadow-sm ${isInChair ? 'theme-deep-box' : 'theme-surface'}" style="${isInChair ? 'border-color: var(--accent);' : ''}">
+          <div class="rounded-2xl p-4 border-2 transition shadow-xs ${isInChair ? 'theme-deep-box' : 'theme-surface'}" style="${isInChair ? 'border-color: var(--accent);' : ''}">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b ${isInChair ? 'border-white/10' : 'theme-divider'}">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wider" style="${isInChair ? 'background: var(--accent); color: var(--accent-contrast);' : 'background: rgba(245,158,11,0.2); color: #F59E0B;'}">
@@ -2729,7 +3264,6 @@
                 </span>
               </div>
 
-              <!-- 1-Hour Slot Pill -->
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold ${isInChair ? 'theme-accent-soft border' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/40'}">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>${item.slotLabel || '1-Hr Slot'}</span>
@@ -2748,7 +3282,6 @@
                 </p>
               </div>
 
-              <!-- Operator Controls: Finish & Bill (Auto-Advances Next Customer) | Seat on Chair | Cancel -->
               ${customerMode ? '' : `
                 <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                   ${!isInChair ? `
@@ -2799,9 +3332,6 @@
     function renderPosCatalog() {
       const query = document.getElementById('posSearchInput').value.toLowerCase().trim();
       const grid = document.getElementById('posCatalogGrid');
-      const activeTotal = appState.catalog.filter(i => i.active).length;
-      const countEl = document.getElementById('bannerCatalogCount');
-      if (countEl) countEl.textContent = `${activeTotal} Services`;
 
       const filtered = appState.catalog.filter(item => {
         if (!item.active) return false;
@@ -2821,7 +3351,7 @@
         const discountPct = hasDiscount ? Math.round(((item.regularPrice - item.offerPrice) / item.regularPrice) * 100) : 0;
 
         return `
-          <div onclick="addToCart('${item.id}')" class="group cursor-pointer theme-surface rounded-2xl overflow-hidden border transition-all duration-200 shadow-sm hover:shadow-xl active:scale-[0.98] flex flex-col justify-between" style="${item.isCombo ? 'border-color: var(--accent-border);' : ''}">
+          <div onclick="addToCart('${item.id}')" class="group cursor-pointer theme-surface rounded-2xl overflow-hidden border transition-all duration-200 shadow-xs hover:shadow-xl active:scale-[0.98] flex flex-col justify-between" style="${item.isCombo ? 'border-color: var(--accent-border);' : ''}">
             <div class="relative h-14 sm:h-20 w-full overflow-hidden border-b theme-divider">
               ${getServiceArtworkSVG(item.artwork, item.isCombo)}
               <div class="absolute top-1.5 left-1.5 sm:top-2 sm:left-2.5 flex items-center gap-1">
@@ -2830,7 +3360,7 @@
                 </span>
               </div>
               ${hasDiscount ? `
-                <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2.5 text-[8px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded shadow" style="background: var(--accent); color: var(--accent-contrast);">
+                <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2.5 text-[8px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded shadow tabular-nums" style="background: var(--accent); color: var(--accent-contrast);">
                   ${discountPct}% OFF
                 </span>
               ` : ''}
@@ -2841,13 +3371,13 @@
                 <h4 class="font-extrabold text-xs sm:text-sm leading-snug line-clamp-2 group-hover:opacity-90 transition">${item.name}</h4>
                 ${item.tagline
                   ? `<p class="text-[10px] sm:text-[11px] theme-muted mt-1 line-clamp-1 sm:line-clamp-2">${item.tagline}</p>`
-                  : `<p class="text-[10px] sm:text-[11px] theme-muted mt-1 flex items-center gap-1">
+                  : `<p class="text-[10px] sm:text-[11px] theme-muted mt-1 flex items-center gap-1 tabular-nums">
                       <svg class="w-3 h-3 theme-accent-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                       <span>${item.duration || 60}m slot</span>
                     </p>`}
               </div>
 
-              <div class="pt-2 mt-2 sm:pt-3 sm:mt-3 border-t theme-divider flex items-center justify-between gap-1">
+              <div class="pt-2 mt-2 sm:pt-3 sm:mt-3 border-t theme-divider flex items-center justify-between gap-1 tabular-nums">
                 <div class="flex items-baseline gap-1">
                   <span class="text-sm sm:text-base font-extrabold theme-accent-text">₹${effectivePrice}</span>
                   ${hasDiscount ? `<span class="text-[10px] sm:text-xs line-through theme-muted">₹${item.regularPrice}</span>` : ''}
@@ -2980,7 +3510,7 @@
         `;
       } else {
         container.innerHTML = currentCart.map((item, idx) => `
-          <div class="py-2.5 flex items-center justify-between gap-2">
+          <div class="py-2.5 flex items-center justify-between gap-2 tabular-nums">
             <div class="flex-1 min-w-0">
               <p class="text-xs font-bold truncate">${item.name}</p>
               <p class="text-[11px] theme-muted">₹${item.price} each ${item.regularPrice > item.price ? `<span class="line-through ml-1">₹${item.regularPrice}</span>` : ''}</p>
@@ -3205,7 +3735,7 @@
       const servicesOnly = appState.catalog.filter(i => !i.isCombo && i.active);
       const container = document.getElementById('comboServiceChecklist');
       container.innerHTML = servicesOnly.map(s => `
-        <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer">
+        <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer tabular-nums">
           <span class="flex items-center gap-2">
             <input type="checkbox" value="${s.id}" data-price="${s.regularPrice}" data-name="${s.name}" onchange="updateComboRegularSum()" class="combo-srv-checkbox rounded" />
             <span>${s.name}</span>
@@ -3685,10 +4215,13 @@
        ===================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       const savedPalette = localStorage.getItem('he_she_palette') || 'jet-cherry';
-      document.documentElement.setAttribute('data-palette', savedPalette);
-      if (savedPalette === 'cocoa-turquoise') {
-        document.getElementById('paletteSwatchDot').className = 'w-3 h-3 rounded-full bg-turquoise-500 ring-2 ring-sand-200/50';
-        document.getElementById('paletteLabel').textContent = 'Cocoa & Turquoise';
+      const savedFont = localStorage.getItem('he_she_font') || 'editorial';
+      applyLuxuryPalette(savedPalette);
+      applyFontPairing(savedFont);
+
+      // Restore desktop sidebar expanded state if previously opened
+      if (localStorage.getItem('he_she_sidebar_expanded') === '1' && window.innerWidth >= 768) {
+        toggleGlassSidebar();
       }
 
       loadState();
